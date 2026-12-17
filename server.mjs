@@ -1,8 +1,9 @@
 // Local OpenAI-compatible STT proxy for Paseo Voice Mode:
-// Paseo WAV audio -> whisper.cpp (whisper-server.exe) -> TypeSafe Jev (jev-latest) turn/addressee gate -> { text }.
+// Paseo WAV audio -> CPU speaker guard (CAM++ + TitaNet-Large) -> custom Whisper (whisper-server) -> local Qwen3-1.7B turn gate -> { text }.
 // Usage: node server.mjs
 import http from "node:http";
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { spawn, execFileSync } from "node:child_process";
 import { createRequire } from "node:module";
@@ -27,14 +28,44 @@ import {
 const require = createRequire(import.meta.url);
 
 const ROOT = path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1"));
-const VISION_ROOT = process.env.VISION_TEST_DIR || "C:/Users/brian/vision-test";
+const VISION_ROOT = process.env.VISION_TEST_DIR || path.join(os.homedir(), "vision-test");
+
+function findFirstExisting(paths) {
+  for (const p of paths) {
+    if (p && fs.existsSync(p)) return p;
+  }
+  return null;
+}
+
+function resolveWhisperBin() {
+  if (process.env.WHISPER_BIN) return process.env.WHISPER_BIN;
+  const binName = process.platform === "win32" ? "whisper-server.exe" : "whisper-server";
+  const localHit = findFirstExisting([
+    path.join(ROOT, "bin", binName),
+    path.join(VISION_ROOT, "whisper", "Release", binName),
+  ]);
+  if (localHit) return localHit;
+  // Fall back to whisper-server on PATH (e.g., brew install whisper-cpp on macOS, apt/cmake on Linux)
+  return binName;
+}
+
+function resolveWhisperModel() {
+  if (process.env.PASEO_WHISPER_MODEL) return process.env.PASEO_WHISPER_MODEL;
+  if (process.env.WHISPER_MODEL) return process.env.WHISPER_MODEL;
+  return (
+    findFirstExisting([
+      path.join(ROOT, "models", "whisper", "ggml-large-v3-turbo-paseo-q8_0.bin"),
+      path.join(VISION_ROOT, "models", "whisper", "ggml-large-v3-turbo-paseo-q8_0.bin"),
+      path.join(ROOT, "models", "whisper", "ggml-large-v3-turbo-q8_0.bin"),
+      path.join(VISION_ROOT, "models", "whisper", "ggml-large-v3-turbo-q8_0.bin"),
+    ]) || path.join(ROOT, "models", "whisper", "ggml-large-v3-turbo-paseo-q8_0.bin")
+  );
+}
 
 const PORT = Number(process.env.PASEO_JEV_STT_PORT || 8093);
 const WHISPER_PORT = Number(process.env.WHISPER_PORT || 8092);
-const WHISPER_BIN = process.env.WHISPER_BIN || path.join(VISION_ROOT, "whisper", "Release", "whisper-server.exe");
-const DEFAULT_WHISPER_PASEO = path.join(VISION_ROOT, "models", "whisper", "ggml-large-v3-turbo-paseo-q8_0.bin");
-const DEFAULT_WHISPER_STOCK = path.join(VISION_ROOT, "models", "whisper", "ggml-large-v3-turbo-q8_0.bin");
-const WHISPER_MODEL = process.env.WHISPER_MODEL || (fs.existsSync(DEFAULT_WHISPER_PASEO) ? DEFAULT_WHISPER_PASEO : DEFAULT_WHISPER_STOCK);
+const WHISPER_BIN = resolveWhisperBin();
+const WHISPER_MODEL = resolveWhisperModel();
 const BUFFER_TTL_MS = Number(process.env.BUFFER_TTL_MS || 15_000);
 const WHISPER_IDLE_MS = Number(process.env.WHISPER_IDLE_MS || 3 * 60 * 1000);
 const STT_ENGINE = process.env.STT_ENGINE || "hybrid"; // "hybrid" | "whisper" | "parakeet"
@@ -55,6 +86,7 @@ const GATE_QUESTION = GATE_PROMPT_MODE === "compact" ? COMPACT_TURN_Q : TURN_Q;
 let lastLocalGateStartAttempt = 0;
 
 function ensureLocalGateStarted() {
+  if (process.platform !== "win32") return;
   if (GATE_URL !== LOCAL_GATE_URL || !fs.existsSync(LOCAL_GATE_LAUNCHER)) return;
   const now = Date.now();
   if (now - lastLocalGateStartAttempt < 60_000) return;
@@ -90,7 +122,7 @@ function logLine(level, msg) {
   } catch {}
 }
 
-const PASEO_DAEMON_LOG = process.env.PASEO_DAEMON_LOG || path.join(process.env.USERPROFILE || ".", ".paseo", "daemon.log");
+const PASEO_DAEMON_LOG = process.env.PASEO_DAEMON_LOG || path.join(os.homedir(), ".paseo", "daemon.log");
 
 // Read up to the last 32KB of Paseo's daemon.log to find the assistant's most recent speak text
 // (within the last 2 minutes) so the turn gate has real conversational context for short/no-name replies.
@@ -154,7 +186,8 @@ function ensureWhisper() {
       logLine("info", `[whisper] reusing running server on 127.0.0.1:${WHISPER_PORT}`);
       return;
     }
-    if (!fs.existsSync(WHISPER_BIN)) throw new Error(`whisper-server.exe not found at ${WHISPER_BIN}`);
+    const binHasPath = WHISPER_BIN.includes("/") || WHISPER_BIN.includes("\\");
+    if (binHasPath && !fs.existsSync(WHISPER_BIN)) throw new Error(`whisper-server not found at ${WHISPER_BIN}`);
     if (!fs.existsSync(WHISPER_MODEL)) throw new Error(`whisper model not found at ${WHISPER_MODEL}`);
 
     const tStart = Date.now();
@@ -180,7 +213,7 @@ function ensureWhisper() {
         "--no-speech-thold",
         "0.6",
       ],
-      { cwd: path.dirname(WHISPER_BIN), windowsHide: true },
+      { cwd: binHasPath ? path.dirname(WHISPER_BIN) : ROOT, windowsHide: true },
     );
     whisperProc = c;
     const onData = (d) => {
@@ -224,7 +257,11 @@ function stopWhisper() {
   }
   if (!whisperProc) return false;
   try {
-    execFileSync("taskkill", ["/PID", String(whisperProc.pid), "/T", "/F"]);
+    if (process.platform === "win32") {
+      execFileSync("taskkill", ["/PID", String(whisperProc.pid), "/T", "/F"]);
+    } else {
+      whisperProc.kill("SIGTERM");
+    }
   } catch {}
   whisperProc = null;
   whisperReady = null;
@@ -236,7 +273,9 @@ function getParakeet() {
   if (parakeetCtx) return parakeetCtx;
   try {
     const sherpa = require("sherpa-onnx-node");
-    const modelDir = "C:/Users/brian/.paseo/models/local-speech/sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8";
+    const modelDir =
+      process.env.PARAKEET_MODEL_DIR ||
+      path.join(os.homedir(), ".paseo", "models", "local-speech", "sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8");
     const rec = new sherpa.OfflineRecognizer({
       featConfig: { sampleRate: 16000, featureDim: 80 },
       modelConfig: {
@@ -608,6 +647,32 @@ const server = http.createServer(async (req, res) => {
       const body = JSON.parse((await readRawBody(req)).toString("utf8") || "{}");
       const result = await (gateChain = gateChain.then(() => decideTranscript(String(body.text || ""))));
       return sendJson(res, 200, result);
+    }
+
+    // Ungated Whisper-only endpoint for Paseo Dictation (no speaker guard, no turn gate).
+    // Point Paseo dictation STT baseUrl at http://127.0.0.1:8093/dictation/v1 to use fine-tuned Whisper without dropping non-command text.
+    if (
+      req.method === "POST" &&
+      (urlPath === "/dictation/v1/audio/transcriptions" || urlPath === "/v1/dictation/audio/transcriptions")
+    ) {
+      const raw = await readRawBody(req);
+      const parsedReq = new Request("http://localhost" + req.url, {
+        method: "POST",
+        headers: { "content-type": req.headers["content-type"] || "" },
+        body: raw,
+      });
+      const form = await parsedReq.formData();
+      const file = form.get("file");
+      if (!file || typeof file === "string") {
+        return sendJson(res, 400, { error: { message: "missing multipart audio file" } });
+      }
+      const language = form.get("language") ? String(form.get("language")) : undefined;
+      const prompt = form.get("prompt") ? String(form.get("prompt")) : undefined;
+      const wavBuf = Buffer.from(await file.arrayBuffer());
+      const heard = await transcribeAudio(wavBuf, file.name || "audio.wav", { language, prompt });
+      const text = cleanTranscript(heard.text);
+      logEvent({ action: "dictation", text, whisperMs: heard.ms, sttEngine: heard.engine });
+      return sendJson(res, 200, { text });
     }
 
     if (req.method === "POST" && (urlPath === "/v1/audio/transcriptions" || urlPath === "/audio/transcriptions")) {

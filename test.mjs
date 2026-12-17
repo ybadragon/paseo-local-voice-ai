@@ -1,6 +1,9 @@
 import fs from "node:fs";
+import path from "node:path";
 import assert from "node:assert/strict";
 
+const ROOT = path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1"));
+const WAV_DIR = path.join(ROOT, "tuning", "benchmark-v2", "wavs");
 const BASE = process.env.PASEO_JEV_STT_URL || "http://127.0.0.1:8093";
 
 async function waitHealth() {
@@ -18,7 +21,6 @@ async function waitHealth() {
 const healthBefore = await waitHealth();
 console.log("Health before WAV (expect whisperRunning=false):", healthBefore);
 assert.equal(healthBefore.ok, true);
-assert.equal(healthBefore.hasJevKey, true);
 assert.equal(healthBefore.whisperRunning, false, "Whisper should NOT be loaded at startup (0 VRAM)");
 
 await fetch(`${BASE}/v1/reset`, { method: "POST" });
@@ -44,9 +46,9 @@ for (const c of cases) {
 
 // Now test lazy-start via WAV multipart POST to /v1/audio/transcriptions
 await fetch(`${BASE}/v1/reset`, { method: "POST" });
-const wavPath = "C:/Users/brian/.paseo/models/local-speech/sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8/test_wavs/0.wav";
+const wavPath = path.join(WAV_DIR, "01.wav");
 const fd = new FormData();
-fd.append("file", new Blob([fs.readFileSync(wavPath)], { type: "audio/wav" }), "0.wav");
+fd.append("file", new Blob([fs.readFileSync(wavPath)], { type: "audio/wav" }), "01.wav");
 fd.append("model", "whisper-1");
 fd.append("language", "en");
 
@@ -56,6 +58,17 @@ const tj = await tr.json();
 console.log(`Cold WAV /v1/audio/transcriptions (${Date.now() - t0}ms) ->`, tr.status, tj);
 assert.equal(tr.status, 200);
 assert.equal(typeof tj.text, "string");
+
+// Test ungated dictation endpoint (/dictation/v1/audio/transcriptions) preserves non-command speech
+const dictFd = new FormData();
+dictFd.append("file", new Blob([fs.readFileSync(path.join(WAV_DIR, "02.wav"))], { type: "audio/wav" }), "02.wav");
+dictFd.append("model", "whisper-1");
+dictFd.append("language", "en");
+const dr = await fetch(`${BASE}/dictation/v1/audio/transcriptions`, { method: "POST", body: dictFd });
+const dj = await dr.json();
+console.log("Dictation /dictation/v1/audio/transcriptions ->", dr.status, dj);
+assert.equal(dr.status, 200);
+assert.ok(dj.text.length > 0, "Ungated dictation endpoint should return transcript even for non-command speech");
 
 const healthAfter = await (await fetch(`${BASE}/health`)).json();
 console.log("Health after WAV (expect whisperRunning=true):", healthAfter);
@@ -76,7 +89,7 @@ await fetch(`${BASE}/v1/speaker/enroll-start`, {
   body: JSON.stringify({ count: 1, replace: true }),
 });
 const david1 = new FormData();
-david1.append("file", new Blob([fs.readFileSync("C:/Users/brian/paseo-jev-stt/tuning/benchmark-v2/wavs/01.wav")], { type: "audio/wav" }), "01.wav");
+david1.append("file", new Blob([fs.readFileSync(path.join(WAV_DIR, "01.wav"))], { type: "audio/wav" }), "01.wav");
 const er1 = await (await fetch(`${BASE}/v1/audio/transcriptions`, { method: "POST", body: david1 })).json();
 console.log("Enrolled David_01 ->", er1);
 assert.ok(er1.text.length > 0);
@@ -87,13 +100,13 @@ assert.equal(spkStatus.enrolledClips, 1);
 assert.equal(spkStatus.enrollRemaining, 0);
 
 const david2 = new FormData();
-david2.append("file", new Blob([fs.readFileSync("C:/Users/brian/paseo-jev-stt/tuning/benchmark-v2/wavs/03.wav")], { type: "audio/wav" }), "03.wav");
+david2.append("file", new Blob([fs.readFileSync(path.join(WAV_DIR, "03.wav"))], { type: "audio/wav" }), "03.wav");
 const dr2 = await (await fetch(`${BASE}/v1/audio/transcriptions`, { method: "POST", body: david2 })).json();
 console.log("Same speaker David_03 ->", dr2);
 assert.ok(dr2.text.length > 0, "Same speaker should be accepted");
 
 const zira1 = new FormData();
-zira1.append("file", new Blob([fs.readFileSync("C:/Users/brian/paseo-jev-stt/tuning/benchmark-v2/wavs/02.wav")], { type: "audio/wav" }), "02.wav");
+zira1.append("file", new Blob([fs.readFileSync(path.join(WAV_DIR, "02.wav"))], { type: "audio/wav" }), "02.wav");
 const zr1 = await (await fetch(`${BASE}/v1/audio/transcriptions`, { method: "POST", body: zira1 })).json();
 console.log("Different speaker Zira_02 ->", zr1);
 assert.equal(zr1.text, "", "Different speaker should be rejected before STT/Jev");

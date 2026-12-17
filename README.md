@@ -53,41 +53,105 @@ Model binaries are stored in the **`v1.0.0` GitHub Release** (outside git histor
 
 ### Quick Setup After Cloning
 
-1. **Install Node dependencies** (for CPU speaker verification):
-   ```powershell
-   npm install
-   ```
+> **Important for Paseo (Humans & AI Agents):** Do **NOT** use Paseo's built-in Parakeet dictation! Paseo connects to this proxy (`server.mjs` on port `8093`) by configuring `features.voiceMode.stt` as a **custom OpenAI-compatible STT endpoint** (`provider: "openai"`, `baseUrl: "http://127.0.0.1:8093/v1"`). `server.mjs` then runs all 3 local stages (Speaker Guard → Custom Whisper → Local Qwen3 Turn Gate) and returns `{ "text": "..." }` (or `{ "text": "" }` to ignore side-talk / non-target voices).
 
-2. **Download Release assets** via GitHub CLI (`gh`):
-   ```powershell
-   gh release download v1.0.0 -D .\release-assets
-   ```
+#### 1. Install Node dependencies (Stage 1 CPU Speaker Guard)
+```bash
+npm install
+```
 
-3. **Install Stage 1 Speaker Models** (`0 VRAM`, runs on any CPU):
-   ```powershell
-   Expand-Archive .\release-assets\speaker-models.zip -DestinationPath .\models\speaker -Force
-   ```
+#### 2. Download Release assets (`v1.0.0`)
+```bash
+gh release download v1.0.0 -R ybadragon/paseo-local-voice-ai -D ./release-assets
+```
 
-4. **Install Stage 2 Custom Whisper Model** (works with `whisper.cpp` / `whisper-server.exe` on CPU, Apple Silicon, or CUDA):
-   ```powershell
-   $env:PASEO_WHISPER_MODEL = (Resolve-Path .\release-assets\ggml-large-v3-turbo-paseo-q8_0.bin)
-   ```
+#### 3. Place Stage 1 Speaker Models (`0 VRAM`, runs on any CPU)
+```powershell
+# Windows (PowerShell)
+Expand-Archive .\release-assets\speaker-models.zip -DestinationPath .\models\speaker -Force
+```
+```bash
+# macOS / Linux
+mkdir -p ./models/speaker && unzip -o ./release-assets/speaker-models.zip -d ./models/speaker
+```
 
-5. **Reassemble & Extract Stage 3 Distilled `Qwen3-1.7B` Turn Gate** (in Ubuntu WSL2 / Linux):
-   ```bash
-   mkdir -p ~/models/distill
-   cat release-assets/qwen3-1.7b-lora.tar.gz.part* | tar -xzf - -C ~/models/distill
-   ```
-   Then launch the auto-unloading gate server (requires Docker + NVIDIA Container Toolkit):
-   ```powershell
-   .\tuning\distill\local_qwen_gate.ps1 start
-   ```
+#### 4. Install `whisper-server` + Stage 2 Custom Whisper Model
+`server.mjs` auto-discovers `./models/whisper/ggml-large-v3-turbo-paseo-q8_0.bin` and `./bin/whisper-server[.exe]` (or `whisper-server` on `PATH`, or `WHISPER_BIN` / `WHISPER_MODEL` env vars):
+```powershell
+# Windows: place the model in ./models/whisper/
+New-Item -ItemType Directory -Force .\models\whisper | Out-Null
+Move-Item .\release-assets\ggml-large-v3-turbo-paseo-q8_0.bin .\models\whisper\
+```
+Get `whisper-server` from [`ggml-org/whisper.cpp` Releases](https://github.com/ggml-org/whisper.cpp/releases) (CUDA or CPU build on Windows → drop `whisper-server.exe` + its `.dll`s into `./bin/`, or on macOS run `brew install whisper-cpp`).
 
-6. **Run the proxy server**:
-   ```powershell
-   node .\server.mjs
-   ```
-   Check health at `http://127.0.0.1:8093/health`.
+#### 5. Run Stage 3 Distilled Turn Gate (`Qwen3-1.7B` or lighter `Qwen3-0.6B`)
+Reassemble and extract the model:
+```bash
+mkdir -p ./models/distill
+cat ./release-assets/qwen3-1.7b-lora.tar.gz.part* | tar -xzf - -C ./models/distill
+# (Or for laptops / CPU / lighter RAM, use the 0.6B student instead:)
+# tar -xzf ./release-assets/qwen3-0.6b-lora.tar.gz -C ./models/distill
+```
+
+- **Option A — Windows + WSL2 + NVIDIA GPU (Docker, auto-unloads after 3 min silence):**
+  Copy `./models/distill/qwen3-1.7b-lora` to WSL `~/models/distill/qwen3-1.7b-lora` and start:
+  ```powershell
+  .\tuning\distill\local_qwen_gate.ps1 start
+  ```
+- **Option B — Direct Python (NVIDIA CUDA, Apple Silicon MPS, or CPU — no Docker needed):**
+  `local_gate_server.py` auto-detects `cuda`, `mps`, or `cpu`:
+  ```bash
+  pip install torch transformers fastapi uvicorn
+  GATE_MODEL_DIR=./models/distill/qwen3-1.7b-lora python tuning/distill/local_gate_server.py
+  # (Or GATE_MODEL_DIR=./models/distill/qwen3-0.6b-lora on CPU / smaller RAM)
+  ```
+
+#### 6. Start the Paseo Voice Proxy (`http://127.0.0.1:8093`)
+```bash
+node ./server.mjs
+```
+Verify all stages at `http://127.0.0.1:8093/health` (and test text gating with `curl -X POST http://127.0.0.1:8093/v1/decide-text -H "Content-Type: application/json" -d '{"text":"Hey Paseo, check git status"}'`).
+
+#### 7. Wire Paseo (`~/.paseo/config.json`)
+Edit `~/.paseo/config.json` (Windows: `C:\Users\<you>\.paseo\config.json`, macOS/Linux: `~/.paseo/config.json`) so Paseo's **Voice Mode STT** sends audio to `http://127.0.0.1:8093/v1`:
+
+```json
+{
+  "features": {
+    "voiceMode": {
+      "enabled": true,
+      "stt": {
+        "provider": "openai",
+        "apiKey": "local",
+        "baseUrl": "http://127.0.0.1:8093/v1",
+        "model": "whisper-1",
+        "language": "en"
+      }
+    }
+  }
+}
+```
+Apply without restarting the daemon:
+```bash
+paseo reload
+```
+
+> **What about Paseo Dictation?**
+> - **Option 1 (default):** Leave Paseo's built-in local dictation (Parakeet) alone — do **not** point dictation at `/v1`, because the turn gate intentionally drops speech that isn't addressed to Paseo.
+> - **Option 2 (fine-tuned Whisper for Dictation too):** Point dictation's STT `baseUrl` at **`http://127.0.0.1:8093/dictation/v1`** (`provider: "openai"`, `apiKey: "local"`, `model: "whisper-1"`). That endpoint runs the custom fine-tuned Whisper model **without** the speaker guard or turn gate, so normal dictation is never dropped.
+
+*(Works on **Windows + NVIDIA GPU** and **macOS Apple Silicon** via `brew install whisper-cpp` + PyTorch `mps` — ~32 ms speaker check, ~25 ms turn gate once warm, and automatic 3-minute idle memory unload on both platforms.)*
+
+#### 8. Enroll Your Voiceprint (3 Clips — Activates Stage 1 Speaker Guard)
+With Paseo + `server.mjs` running, trigger 3-clip enrollment:
+```bash
+curl -X POST http://127.0.0.1:8093/v1/speaker/enroll-start \
+  -H "Content-Type: application/json" \
+  -d '{"count": 3, "replace": true}'
+```
+Then speak 3 normal voice commands to Paseo (e.g., *"Hey Paseo, check my git status"*). Both `CAM++` and `TitaNet-Large` embeddings are saved locally to `voiceprint.json`, and TV/room voices will be dropped on CPU before Whisper even wakes up.
+
+*(Optional Windows auto-start: `start.cmd` / `launcher.cs` compiles a tiny hidden launcher `paseo-jev-stt.exe` you can shortcut into `shell:startup`.)*
 
 ---
 

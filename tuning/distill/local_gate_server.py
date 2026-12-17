@@ -21,6 +21,21 @@ IDLE_UNLOAD_SEC = float(os.environ.get("GATE_IDLE_UNLOAD_SEC", "180"))
 PORT = int(os.environ.get("GATE_PORT", "8094"))
 HOST = os.environ.get("GATE_HOST", "0.0.0.0")
 
+
+def pick_device() -> str:
+    env_dev = os.environ.get("GATE_DEVICE")
+    if env_dev:
+        return env_dev
+    if torch.cuda.is_available():
+        return "cuda"
+    if hasattr(torch.backends, "mps") and torch.backends.mps.is_available():
+        return "mps"
+    return "cpu"
+
+
+DEVICE = pick_device()
+DTYPE = torch.bfloat16 if DEVICE == "cuda" else (torch.float16 if DEVICE == "mps" else torch.float32)
+
 app = FastAPI(title="Paseo Local Voice Gate")
 
 _lock = threading.Lock()
@@ -52,13 +67,15 @@ def ensure_loaded():
     if _tok is None:
         _tok = AutoTokenizer.from_pretrained(MODEL_DIR)
     _model = AutoModelForSequenceClassification.from_pretrained(
-        MODEL_DIR, dtype=torch.bfloat16
-    ).to("cuda")
+        MODEL_DIR, dtype=DTYPE
+    ).to(DEVICE)
     _model.eval()
-    torch.cuda.synchronize()
+    if DEVICE == "cuda":
+        torch.cuda.synchronize()
     _last_load_ms = (time.perf_counter() - t0) * 1000.0
     _last_used = time.monotonic()
-    print(f"[gate] Loaded {MODEL_DIR} onto GPU in {_last_load_ms:.0f}ms | alloc={torch.cuda.memory_allocated()/1e6:.0f} MB", flush=True)
+    alloc_mb = torch.cuda.memory_allocated() / 1e6 if DEVICE == "cuda" else 0.0
+    print(f"[gate] Loaded {MODEL_DIR} onto {DEVICE} in {_last_load_ms:.0f}ms | gpu_alloc={alloc_mb:.0f} MB", flush=True)
     return True
 
 
@@ -70,9 +87,13 @@ def unload_model():
         del _model
         _model = None
         gc.collect()
-        torch.cuda.empty_cache()
-        torch.cuda.ipc_collect()
-        print(f"[gate] Unloaded model from GPU (idle) | alloc={torch.cuda.memory_allocated()/1e6:.0f} MB", flush=True)
+        if DEVICE == "cuda":
+            torch.cuda.empty_cache()
+            torch.cuda.ipc_collect()
+        elif DEVICE == "mps" and hasattr(torch, "mps"):
+            torch.mps.empty_cache()
+        alloc_mb = torch.cuda.memory_allocated() / 1e6 if DEVICE == "cuda" else 0.0
+        print(f"[gate] Unloaded model from {DEVICE} (idle) | gpu_alloc={alloc_mb:.0f} MB", flush=True)
         return True
 
 
@@ -101,7 +122,8 @@ def health():
         "model_dir": MODEL_DIR,
         "idle_unload_sec": IDLE_UNLOAD_SEC,
         "last_load_ms": round(_last_load_ms, 1),
-        "gpu_alloc_mb": round(torch.cuda.memory_allocated() / 1e6, 1) if torch.cuda.is_available() else 0.0,
+        "device": DEVICE,
+        "gpu_alloc_mb": round(torch.cuda.memory_allocated() / 1e6, 1) if DEVICE == "cuda" else 0.0,
     }
 
 
@@ -118,10 +140,11 @@ def systemone(req: SystemOneReq):
         was_cold = ensure_loaded()
         text = format_state(req.state if isinstance(req.state, dict) else {"said_so_far": str(req.state), "last_part": str(req.state)})
         with torch.inference_mode():
-            enc = _tok(text, truncation=True, max_length=512, return_tensors="pt").to("cuda")
+            enc = _tok(text, truncation=True, max_length=512, return_tensors="pt").to(DEVICE)
             logits = _model(**enc).logits[0].float()
             probs = F.softmax(logits, dim=-1).tolist()
-            torch.cuda.synchronize()
+            if DEVICE == "cuda":
+                torch.cuda.synchronize()
         ms = (time.perf_counter() - t0) * 1000.0
         _last_used = time.monotonic()
 
