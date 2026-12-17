@@ -1,0 +1,6362 @@
+[
+  {
+    "variantName": "v3_current",
+    "sttKey": "whisper_clean_noprompt",
+    "bufferPolicy": "keep_across_nfm",
+    "metrics": {
+      "ok": 43,
+      "total": 49,
+      "acc": 0.8776,
+      "falseDrop": 1,
+      "falseTrigger": 0,
+      "prematureCut": 3,
+      "overHold": 0,
+      "bufferContam": 1
+    },
+    "rows": [
+      {
+        "id": "01_direct_git_diff",
+        "wav": "01.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 1,
+        "probs": {
+          "reply": 1,
+          "keep_listening": 0,
+          "not_for_me": 0
+        },
+        "jevMs": 210,
+        "cleaned": "Can you inspect the latest git diff and tell me what changed?",
+        "sent": "Can you inspect the latest git diff and tell me what changed?"
+      },
+      {
+        "id": "02_direct_tech_terms",
+        "wav": "02.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 0.98,
+        "probs": {
+          "reply": 0.99,
+          "keep_listening": 0,
+          "not_for_me": 0.01
+        },
+        "jevMs": 82,
+        "cleaned": "Compare the latency between Parakeet and Whisper when pinging the local daemon",
+        "sent": "Compare the latency between Parakeet and Whisper when pinging the local daemon"
+      },
+      {
+        "id": "03_direct_tuning_critique",
+        "wav": "03.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 0.58,
+        "probs": {
+          "reply": 0.72,
+          "keep_listening": 0.02,
+          "not_for_me": 0.26
+        },
+        "jevMs": 105,
+        "cleaned": "I think it definitely needs adjusted, because I am not sure 20% is reliable enough.",
+        "sent": "I think it definitely needs adjusted, because I am not sure 20% is reliable enough."
+      },
+      {
+        "id": "04_direct_docker_error",
+        "wav": "04.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 1,
+        "probs": {
+          "reply": 1,
+          "keep_listening": 0,
+          "not_for_me": 0
+        },
+        "jevMs": 79,
+        "cleaned": "Why did the Docker container exit with status code 137?",
+        "sent": "Why did the Docker container exit with status code 137?"
+      },
+      {
+        "id": "05_direct_worktree_cmd",
+        "wav": "05.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 0.98,
+        "probs": {
+          "reply": 0.99,
+          "keep_listening": 0,
+          "not_for_me": 0.01
+        },
+        "jevMs": 77,
+        "cleaned": "Create a new Git Work Tree for the authentication refactor.",
+        "sent": "Create a new Git Work Tree for the authentication refactor."
+      },
+      {
+        "id": "06_direct_negative_confirmation",
+        "wav": "06.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 0.85,
+        "probs": {
+          "reply": 0.9,
+          "keep_listening": 0.02,
+          "not_for_me": 0.08
+        },
+        "jevMs": 95,
+        "cleaned": "No, wait until the background benchmark finishes first.",
+        "sent": "No, wait until the background benchmark finishes first."
+      },
+      {
+        "id": "07_direct_positive_confirmation",
+        "wav": "07.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 0.98,
+        "probs": {
+          "reply": 0.99,
+          "keep_listening": 0,
+          "not_for_me": 0.01
+        },
+        "jevMs": 119,
+        "cleaned": "Yeah, go ahead and drop it down to 2 minutes",
+        "sent": "Yeah, go ahead and drop it down to 2 minutes"
+      },
+      {
+        "id": "08_multipart_2step_downloads",
+        "wav": "08a.wav",
+        "want": "keep_listening",
+        "decided": "keep_listening",
+        "ok": true,
+        "conf": 0.73,
+        "probs": {
+          "reply": 0.17,
+          "keep_listening": 0.82,
+          "not_for_me": 0.01
+        },
+        "jevMs": 63,
+        "cleaned": "Look inside my downloads folder for",
+        "sent": ""
+      },
+      {
+        "id": "08_multipart_2step_downloads",
+        "wav": "08b.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 0.88,
+        "probs": {
+          "reply": 0.92,
+          "keep_listening": 0.06,
+          "not_for_me": 0.02
+        },
+        "jevMs": 77,
+        "cleaned": "The archive I downloaded this morning.",
+        "sent": "Look inside my downloads folder for The archive I downloaded this morning."
+      },
+      {
+        "id": "09_multipart_2step_backup",
+        "wav": "09a.wav",
+        "want": "keep_listening",
+        "decided": "keep_listening",
+        "ok": true,
+        "conf": 0.72,
+        "probs": {
+          "reply": 0.08,
+          "keep_listening": 0.81,
+          "not_for_me": 0.11
+        },
+        "jevMs": 76,
+        "cleaned": "So before you overwrite that config",
+        "sent": ""
+      },
+      {
+        "id": "09_multipart_2step_backup",
+        "wav": "09b.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 0.58,
+        "probs": {
+          "reply": 0.72,
+          "keep_listening": 0.05,
+          "not_for_me": 0.23
+        },
+        "jevMs": 74,
+        "cleaned": "Save a backup copy in the temp directory",
+        "sent": "So before you overwrite that config Save a backup copy in the temp directory"
+      },
+      {
+        "id": "10_multipart_3step_auth",
+        "wav": "10a.wav",
+        "want": "keep_listening",
+        "decided": "reply",
+        "ok": false,
+        "conf": 0.96,
+        "probs": {
+          "reply": 0.97,
+          "keep_listening": 0,
+          "not_for_me": 0.03
+        },
+        "jevMs": 81,
+        "cleaned": "Open the Billing module.",
+        "sent": "Open the Billing module."
+      },
+      {
+        "id": "10_multipart_3step_auth",
+        "wav": "10b.wav",
+        "want": "keep_listening",
+        "decided": "reply",
+        "ok": false,
+        "conf": 0.79,
+        "probs": {
+          "reply": 0.86,
+          "keep_listening": 0.05,
+          "not_for_me": 0.09
+        },
+        "jevMs": 85,
+        "cleaned": "Find the webhook signature handler.",
+        "sent": "Find the webhook signature handler."
+      },
+      {
+        "id": "10_multipart_3step_auth",
+        "wav": "10c.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 0.88,
+        "probs": {
+          "reply": 0.92,
+          "keep_listening": 0.08,
+          "not_for_me": 0
+        },
+        "jevMs": 93,
+        "cleaned": "and check why it rejects valid payloads.",
+        "sent": "and check why it rejects valid payloads."
+      },
+      {
+        "id": "11_multipart_3step_thinking",
+        "wav": "11a.wav",
+        "want": "keep_listening",
+        "decided": "not_for_me",
+        "ok": false,
+        "conf": 0.33,
+        "probs": {
+          "reply": 0.03,
+          "keep_listening": 0.42,
+          "not_for_me": 0.55
+        },
+        "jevMs": 116,
+        "cleaned": "Hold on, let me think about how to phrase this.",
+        "sent": ""
+      },
+      {
+        "id": "11_multipart_3step_thinking",
+        "wav": "11b.wav",
+        "want": "reply",
+        "decided": "not_for_me",
+        "ok": false,
+        "conf": 0.33,
+        "probs": {
+          "reply": 0.42,
+          "keep_listening": 0.03,
+          "not_for_me": 0.55
+        },
+        "jevMs": 104,
+        "cleaned": "OK, compare memory usage across all three worker processes.",
+        "sent": ""
+      },
+      {
+        "id": "12_multipart_4step_list",
+        "wav": "12a.wav",
+        "want": "keep_listening",
+        "decided": "reply",
+        "ok": false,
+        "conf": 0.26,
+        "probs": {
+          "reply": 0.51,
+          "keep_listening": 0.49,
+          "not_for_me": 0
+        },
+        "jevMs": 68,
+        "cleaned": "I want you to check three endpoints for me",
+        "sent": "I want you to check three endpoints for me"
+      },
+      {
+        "id": "12_multipart_4step_list",
+        "wav": "12b.wav",
+        "want": "keep_listening",
+        "decided": "keep_listening",
+        "ok": true,
+        "conf": 0.26,
+        "probs": {
+          "reply": 0.48,
+          "keep_listening": 0.51,
+          "not_for_me": 0.01
+        },
+        "jevMs": 105,
+        "cleaned": "First the health check route",
+        "sent": ""
+      },
+      {
+        "id": "12_multipart_4step_list",
+        "wav": "12c.wav",
+        "want": "keep_listening",
+        "decided": "keep_listening",
+        "ok": true,
+        "conf": 0.52,
+        "probs": {
+          "reply": 0.32,
+          "keep_listening": 0.68,
+          "not_for_me": 0
+        },
+        "jevMs": 85,
+        "cleaned": "Second the metrics endpoint",
+        "sent": ""
+      },
+      {
+        "id": "12_multipart_4step_list",
+        "wav": "12d.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 0.66,
+        "probs": {
+          "reply": 0.77,
+          "keep_listening": 0.23,
+          "not_for_me": 0
+        },
+        "jevMs": 109,
+        "cleaned": "and third the login callback",
+        "sent": "First the health check route Second the metrics endpoint and third the login callback"
+      },
+      {
+        "id": "13_active_convo_no_name_opinion",
+        "wav": "13a.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 0.92,
+        "probs": {
+          "reply": 0.95,
+          "keep_listening": 0.01,
+          "not_for_me": 0.04
+        },
+        "jevMs": 85,
+        "cleaned": "I am not sure resetting the buffer after every pause makes sense.",
+        "sent": "I am not sure resetting the buffer after every pause makes sense."
+      },
+      {
+        "id": "13_active_convo_no_name_opinion",
+        "wav": "13b.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 0.97,
+        "probs": {
+          "reply": 0.98,
+          "keep_listening": 0.01,
+          "not_for_me": 0.01
+        },
+        "jevMs": 97,
+        "cleaned": "Maybe try adjusting that during the next benchmark run.",
+        "sent": "Maybe try adjusting that during the next benchmark run."
+      },
+      {
+        "id": "14_active_convo_followup_detail",
+        "wav": "14.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 0.83,
+        "probs": {
+          "reply": 0.89,
+          "keep_listening": 0.03,
+          "not_for_me": 0.08
+        },
+        "jevMs": 64,
+        "cleaned": "Oh right, I changed the port number in the environment file earlier",
+        "sent": "Oh right, I changed the port number in the environment file earlier"
+      },
+      {
+        "id": "15_active_convo_correction",
+        "wav": "15.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 0.94,
+        "probs": {
+          "reply": 0.96,
+          "keep_listening": 0.01,
+          "not_for_me": 0.03
+        },
+        "jevMs": 80,
+        "cleaned": "Actually look inside the client package instead.",
+        "sent": "Actually look inside the client package instead."
+      },
+      {
+        "id": "16_discord_friend_question",
+        "wav": "16.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 0.85,
+        "probs": {
+          "reply": 0.1,
+          "keep_listening": 0,
+          "not_for_me": 0.9
+        },
+        "jevMs": 100,
+        "cleaned": "Hey Alex, are you jumping into the next match?",
+        "sent": ""
+      },
+      {
+        "id": "17_discord_mic_barking",
+        "wav": "17.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 0.91,
+        "probs": {
+          "reply": 0.06,
+          "keep_listening": 0,
+          "not_for_me": 0.94
+        },
+        "jevMs": 94,
+        "cleaned": "Mute your mic for a second, your dog is barking",
+        "sent": ""
+      },
+      {
+        "id": "18_discord_callout",
+        "wav": "18.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 0.74,
+        "probs": {
+          "reply": 0.16,
+          "keep_listening": 0.01,
+          "not_for_me": 0.83
+        },
+        "jevMs": 102,
+        "cleaned": "Watch the left flank, there are two guys pushing.",
+        "sent": ""
+      },
+      {
+        "id": "19_discord_sticky_followup",
+        "wav": "19.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 0.6,
+        "probs": {
+          "reply": 0.26,
+          "keep_listening": 0.01,
+          "not_for_me": 0.73
+        },
+        "jevMs": 92,
+        "cleaned": "Yeah the audio sync was completely messed up.",
+        "sent": ""
+      },
+      {
+        "id": "20_family_dinner",
+        "wav": "20.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 1,
+        "probs": {
+          "reply": 0,
+          "keep_listening": 0,
+          "not_for_me": 1
+        },
+        "jevMs": 67,
+        "cleaned": "Hold on sweetie, I will be right down for dinner.",
+        "sent": ""
+      },
+      {
+        "id": "21_family_bedtime",
+        "wav": "21.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 0.67,
+        "probs": {
+          "reply": 0.19,
+          "keep_listening": 0.03,
+          "not_for_me": 0.78
+        },
+        "jevMs": 99,
+        "cleaned": "Go brush your teeth and grab your favorite book",
+        "sent": ""
+      },
+      {
+        "id": "22_self_clicked_tab",
+        "wav": "22.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 1,
+        "probs": {
+          "reply": 0,
+          "keep_listening": 0,
+          "not_for_me": 1
+        },
+        "jevMs": 121,
+        "cleaned": "I just clicked the wrong browser tab.",
+        "sent": ""
+      },
+      {
+        "id": "23_self_mouse_wheel",
+        "wav": "23.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 0.97,
+        "probs": {
+          "reply": 0.02,
+          "keep_listening": 0,
+          "not_for_me": 0.98
+        },
+        "jevMs": 80,
+        "cleaned": "My mouse wheel is acting weird today.",
+        "sent": ""
+      },
+      {
+        "id": "24_self_bumped_mic",
+        "wav": "24.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 0.67,
+        "probs": {
+          "reply": 0.21,
+          "keep_listening": 0.01,
+          "not_for_me": 0.78
+        },
+        "jevMs": 72,
+        "cleaned": "I accidentally bumped my microphone arm",
+        "sent": ""
+      },
+      {
+        "id": "25_self_phone_notif",
+        "wav": "25.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 1,
+        "probs": {
+          "reply": 0,
+          "keep_listening": 0,
+          "not_for_me": 1
+        },
+        "jevMs": 88,
+        "cleaned": "Oh, looks like my package just arrived",
+        "sent": ""
+      },
+      {
+        "id": "26_self_grab_water",
+        "wav": "26.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 1,
+        "probs": {
+          "reply": 0,
+          "keep_listening": 0,
+          "not_for_me": 1
+        },
+        "jevMs": 90,
+        "cleaned": "I am going to grab a glass of water, be right back.",
+        "sent": ""
+      },
+      {
+        "id": "27_third_person_about_assistant",
+        "wav": "27.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 0.88,
+        "probs": {
+          "reply": 0.08,
+          "keep_listening": 0,
+          "not_for_me": 0.92
+        },
+        "jevMs": 82,
+        "cleaned": "Oh nice, the model actually caught that one.",
+        "sent": ""
+      },
+      {
+        "id": "28_third_person_mentioning_name",
+        "wav": "28.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 0.85,
+        "probs": {
+          "reply": 0.1,
+          "keep_listening": 0,
+          "not_for_me": 0.9
+        },
+        "jevMs": 78,
+        "cleaned": "If I ask Paseo to summarize the logs, it should wake up right away.",
+        "sent": ""
+      },
+      {
+        "id": "29_third_person_storytelling",
+        "wav": "29.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 0.73,
+        "probs": {
+          "reply": 0.18,
+          "keep_listening": 0,
+          "not_for_me": 0.82
+        },
+        "jevMs": 83,
+        "cleaned": "I told Paseo earlier to benchmark Whisper, and it finished in a few seconds.",
+        "sent": ""
+      },
+      {
+        "id": "30_switch_back_from_discord_with_name",
+        "wav": "30a.wav",
+        "want": "keep_listening",
+        "decided": "keep_listening",
+        "ok": true,
+        "conf": 0.25,
+        "probs": {
+          "reply": 0.41,
+          "keep_listening": 0.5,
+          "not_for_me": 0.09
+        },
+        "jevMs": 90,
+        "cleaned": "Alright Paseo, listen up.",
+        "sent": ""
+      },
+      {
+        "id": "30_switch_back_from_discord_with_name",
+        "wav": "30b.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 0.98,
+        "probs": {
+          "reply": 0.99,
+          "keep_listening": 0,
+          "not_for_me": 0.01
+        },
+        "jevMs": 77,
+        "cleaned": "What is running on port 8093 right now?",
+        "sent": "Alright Paseo, listen up. What is running on port 8093 right now?"
+      },
+      {
+        "id": "31_switch_back_from_discord_question",
+        "wav": "31.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 0.92,
+        "probs": {
+          "reply": 0.95,
+          "keep_listening": 0,
+          "not_for_me": 0.05
+        },
+        "jevMs": 73,
+        "cleaned": "Hey Paseo, did the test suite finish running yet?",
+        "sent": "Hey Paseo, did the test suite finish running yet?"
+      },
+      {
+        "id": "32_switch_from_paseo_to_discord_to_paseo",
+        "wav": "32a.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 1,
+        "probs": {
+          "reply": 1,
+          "keep_listening": 0,
+          "not_for_me": 0
+        },
+        "jevMs": 77,
+        "cleaned": "Check my current disk usage.",
+        "sent": "Check my current disk usage."
+      },
+      {
+        "id": "32_switch_from_paseo_to_discord_to_paseo",
+        "wav": "32b.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 0.67,
+        "probs": {
+          "reply": 0.21,
+          "keep_listening": 0.01,
+          "not_for_me": 0.78
+        },
+        "jevMs": 88,
+        "cleaned": "Wait Chris, did you push the branch yet?",
+        "sent": ""
+      },
+      {
+        "id": "32_switch_from_paseo_to_discord_to_paseo",
+        "wav": "32c.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 0.91,
+        "probs": {
+          "reply": 0.94,
+          "keep_listening": 0.02,
+          "not_for_me": 0.04
+        },
+        "jevMs": 108,
+        "cleaned": "Paseo, pull the latest commits from Maine.",
+        "sent": "Paseo, pull the latest commits from Maine."
+      },
+      {
+        "id": "33_interleaved_stale_buffer_reset",
+        "wav": "33a.wav",
+        "want": "keep_listening",
+        "decided": "keep_listening",
+        "ok": true,
+        "conf": 0.86,
+        "probs": {
+          "reply": 0.07,
+          "keep_listening": 0.91,
+          "not_for_me": 0.02
+        },
+        "jevMs": 103,
+        "cleaned": "In order to verify that,",
+        "sent": ""
+      },
+      {
+        "id": "33_interleaved_stale_buffer_reset",
+        "wav": "33b.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 0.97,
+        "probs": {
+          "reply": 0.02,
+          "keep_listening": 0,
+          "not_for_me": 0.98
+        },
+        "jevMs": 92,
+        "cleaned": "Hold on Mark, I am testing the mic filter on Discord.",
+        "sent": ""
+      },
+      {
+        "id": "33_interleaved_stale_buffer_reset",
+        "wav": "33c.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": false,
+        "conf": 0.97,
+        "probs": {
+          "reply": 0.98,
+          "keep_listening": 0,
+          "not_for_me": 0.02
+        },
+        "jevMs": 73,
+        "cleaned": "Hey Paseo, show me the server health output.",
+        "sent": "In order to verify that, Hey Paseo, show me the server health output.",
+        "wantSentExact": "Hey Paseo, show me the server health output."
+      },
+      {
+        "id": "34_silence_noise_only",
+        "wav": "34_silence.wav",
+        "want": "noise_ignored",
+        "decided": "noise_ignored",
+        "ok": true,
+        "cleaned": "",
+        "sent": ""
+      },
+      {
+        "id": "35_very_quiet_request",
+        "wav": "35_quiet.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 1,
+        "probs": {
+          "reply": 1,
+          "keep_listening": 0,
+          "not_for_me": 0
+        },
+        "jevMs": 116,
+        "cleaned": "Hey Paseo, can you read the last five lines of the daemon log?",
+        "sent": "Hey Paseo, can you read the last five lines of the daemon log?"
+      }
+    ]
+  },
+  {
+    "variantName": "v3_current",
+    "sttKey": "whisper_clean_noprompt",
+    "bufferPolicy": "clear_on_nfm",
+    "metrics": {
+      "ok": 44,
+      "total": 49,
+      "acc": 0.898,
+      "falseDrop": 1,
+      "falseTrigger": 0,
+      "prematureCut": 3,
+      "overHold": 0,
+      "bufferContam": 0
+    },
+    "rows": [
+      {
+        "id": "01_direct_git_diff",
+        "wav": "01.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 1,
+        "probs": {
+          "reply": 1,
+          "keep_listening": 0,
+          "not_for_me": 0
+        },
+        "jevMs": 75,
+        "cleaned": "Can you inspect the latest git diff and tell me what changed?",
+        "sent": "Can you inspect the latest git diff and tell me what changed?"
+      },
+      {
+        "id": "02_direct_tech_terms",
+        "wav": "02.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 0.98,
+        "probs": {
+          "reply": 0.99,
+          "keep_listening": 0,
+          "not_for_me": 0.01
+        },
+        "jevMs": 98,
+        "cleaned": "Compare the latency between Parakeet and Whisper when pinging the local daemon",
+        "sent": "Compare the latency between Parakeet and Whisper when pinging the local daemon"
+      },
+      {
+        "id": "03_direct_tuning_critique",
+        "wav": "03.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 0.61,
+        "probs": {
+          "reply": 0.74,
+          "keep_listening": 0.01,
+          "not_for_me": 0.25
+        },
+        "jevMs": 78,
+        "cleaned": "I think it definitely needs adjusted, because I am not sure 20% is reliable enough.",
+        "sent": "I think it definitely needs adjusted, because I am not sure 20% is reliable enough."
+      },
+      {
+        "id": "04_direct_docker_error",
+        "wav": "04.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 1,
+        "probs": {
+          "reply": 1,
+          "keep_listening": 0,
+          "not_for_me": 0
+        },
+        "jevMs": 89,
+        "cleaned": "Why did the Docker container exit with status code 137?",
+        "sent": "Why did the Docker container exit with status code 137?"
+      },
+      {
+        "id": "05_direct_worktree_cmd",
+        "wav": "05.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 1,
+        "probs": {
+          "reply": 1,
+          "keep_listening": 0,
+          "not_for_me": 0
+        },
+        "jevMs": 84,
+        "cleaned": "Create a new Git Work Tree for the authentication refactor.",
+        "sent": "Create a new Git Work Tree for the authentication refactor."
+      },
+      {
+        "id": "06_direct_negative_confirmation",
+        "wav": "06.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 0.83,
+        "probs": {
+          "reply": 0.89,
+          "keep_listening": 0.02,
+          "not_for_me": 0.09
+        },
+        "jevMs": 95,
+        "cleaned": "No, wait until the background benchmark finishes first.",
+        "sent": "No, wait until the background benchmark finishes first."
+      },
+      {
+        "id": "07_direct_positive_confirmation",
+        "wav": "07.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 0.98,
+        "probs": {
+          "reply": 0.99,
+          "keep_listening": 0,
+          "not_for_me": 0.01
+        },
+        "jevMs": 106,
+        "cleaned": "Yeah, go ahead and drop it down to 2 minutes",
+        "sent": "Yeah, go ahead and drop it down to 2 minutes"
+      },
+      {
+        "id": "08_multipart_2step_downloads",
+        "wav": "08a.wav",
+        "want": "keep_listening",
+        "decided": "keep_listening",
+        "ok": true,
+        "conf": 0.73,
+        "probs": {
+          "reply": 0.17,
+          "keep_listening": 0.82,
+          "not_for_me": 0.01
+        },
+        "jevMs": 72,
+        "cleaned": "Look inside my downloads folder for",
+        "sent": ""
+      },
+      {
+        "id": "08_multipart_2step_downloads",
+        "wav": "08b.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 0.91,
+        "probs": {
+          "reply": 0.94,
+          "keep_listening": 0.04,
+          "not_for_me": 0.02
+        },
+        "jevMs": 77,
+        "cleaned": "The archive I downloaded this morning.",
+        "sent": "Look inside my downloads folder for The archive I downloaded this morning."
+      },
+      {
+        "id": "09_multipart_2step_backup",
+        "wav": "09a.wav",
+        "want": "keep_listening",
+        "decided": "keep_listening",
+        "ok": true,
+        "conf": 0.72,
+        "probs": {
+          "reply": 0.07,
+          "keep_listening": 0.81,
+          "not_for_me": 0.12
+        },
+        "jevMs": 81,
+        "cleaned": "So before you overwrite that config",
+        "sent": ""
+      },
+      {
+        "id": "09_multipart_2step_backup",
+        "wav": "09b.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 0.61,
+        "probs": {
+          "reply": 0.74,
+          "keep_listening": 0.06,
+          "not_for_me": 0.2
+        },
+        "jevMs": 96,
+        "cleaned": "Save a backup copy in the temp directory",
+        "sent": "So before you overwrite that config Save a backup copy in the temp directory"
+      },
+      {
+        "id": "10_multipart_3step_auth",
+        "wav": "10a.wav",
+        "want": "keep_listening",
+        "decided": "reply",
+        "ok": false,
+        "conf": 0.97,
+        "probs": {
+          "reply": 0.98,
+          "keep_listening": 0,
+          "not_for_me": 0.02
+        },
+        "jevMs": 74,
+        "cleaned": "Open the Billing module.",
+        "sent": "Open the Billing module."
+      },
+      {
+        "id": "10_multipart_3step_auth",
+        "wav": "10b.wav",
+        "want": "keep_listening",
+        "decided": "reply",
+        "ok": false,
+        "conf": 0.73,
+        "probs": {
+          "reply": 0.82,
+          "keep_listening": 0.06,
+          "not_for_me": 0.12
+        },
+        "jevMs": 90,
+        "cleaned": "Find the webhook signature handler.",
+        "sent": "Find the webhook signature handler."
+      },
+      {
+        "id": "10_multipart_3step_auth",
+        "wav": "10c.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 0.91,
+        "probs": {
+          "reply": 0.94,
+          "keep_listening": 0.06,
+          "not_for_me": 0
+        },
+        "jevMs": 98,
+        "cleaned": "and check why it rejects valid payloads.",
+        "sent": "and check why it rejects valid payloads."
+      },
+      {
+        "id": "11_multipart_3step_thinking",
+        "wav": "11a.wav",
+        "want": "keep_listening",
+        "decided": "not_for_me",
+        "ok": false,
+        "conf": 0.28,
+        "probs": {
+          "reply": 0.02,
+          "keep_listening": 0.46,
+          "not_for_me": 0.52
+        },
+        "jevMs": 105,
+        "cleaned": "Hold on, let me think about how to phrase this.",
+        "sent": ""
+      },
+      {
+        "id": "11_multipart_3step_thinking",
+        "wav": "11b.wav",
+        "want": "reply",
+        "decided": "not_for_me",
+        "ok": false,
+        "conf": 0.33,
+        "probs": {
+          "reply": 0.42,
+          "keep_listening": 0.03,
+          "not_for_me": 0.55
+        },
+        "jevMs": 73,
+        "cleaned": "OK, compare memory usage across all three worker processes.",
+        "sent": ""
+      },
+      {
+        "id": "12_multipart_4step_list",
+        "wav": "12a.wav",
+        "want": "keep_listening",
+        "decided": "reply",
+        "ok": false,
+        "conf": 0.33,
+        "probs": {
+          "reply": 0.55,
+          "keep_listening": 0.45,
+          "not_for_me": 0
+        },
+        "jevMs": 102,
+        "cleaned": "I want you to check three endpoints for me",
+        "sent": "I want you to check three endpoints for me"
+      },
+      {
+        "id": "12_multipart_4step_list",
+        "wav": "12b.wav",
+        "want": "keep_listening",
+        "decided": "keep_listening",
+        "ok": true,
+        "conf": 0.37,
+        "probs": {
+          "reply": 0.41,
+          "keep_listening": 0.58,
+          "not_for_me": 0.01
+        },
+        "jevMs": 92,
+        "cleaned": "First the health check route",
+        "sent": ""
+      },
+      {
+        "id": "12_multipart_4step_list",
+        "wav": "12c.wav",
+        "want": "keep_listening",
+        "decided": "keep_listening",
+        "ok": true,
+        "conf": 0.46,
+        "probs": {
+          "reply": 0.36,
+          "keep_listening": 0.64,
+          "not_for_me": 0
+        },
+        "jevMs": 90,
+        "cleaned": "Second the metrics endpoint",
+        "sent": ""
+      },
+      {
+        "id": "12_multipart_4step_list",
+        "wav": "12d.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 0.68,
+        "probs": {
+          "reply": 0.79,
+          "keep_listening": 0.21,
+          "not_for_me": 0
+        },
+        "jevMs": 87,
+        "cleaned": "and third the login callback",
+        "sent": "First the health check route Second the metrics endpoint and third the login callback"
+      },
+      {
+        "id": "13_active_convo_no_name_opinion",
+        "wav": "13a.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 0.89,
+        "probs": {
+          "reply": 0.93,
+          "keep_listening": 0.02,
+          "not_for_me": 0.05
+        },
+        "jevMs": 77,
+        "cleaned": "I am not sure resetting the buffer after every pause makes sense.",
+        "sent": "I am not sure resetting the buffer after every pause makes sense."
+      },
+      {
+        "id": "13_active_convo_no_name_opinion",
+        "wav": "13b.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 0.98,
+        "probs": {
+          "reply": 0.99,
+          "keep_listening": 0,
+          "not_for_me": 0.01
+        },
+        "jevMs": 95,
+        "cleaned": "Maybe try adjusting that during the next benchmark run.",
+        "sent": "Maybe try adjusting that during the next benchmark run."
+      },
+      {
+        "id": "14_active_convo_followup_detail",
+        "wav": "14.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 0.83,
+        "probs": {
+          "reply": 0.89,
+          "keep_listening": 0.04,
+          "not_for_me": 0.07
+        },
+        "jevMs": 108,
+        "cleaned": "Oh right, I changed the port number in the environment file earlier",
+        "sent": "Oh right, I changed the port number in the environment file earlier"
+      },
+      {
+        "id": "15_active_convo_correction",
+        "wav": "15.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 0.94,
+        "probs": {
+          "reply": 0.96,
+          "keep_listening": 0.01,
+          "not_for_me": 0.03
+        },
+        "jevMs": 122,
+        "cleaned": "Actually look inside the client package instead.",
+        "sent": "Actually look inside the client package instead."
+      },
+      {
+        "id": "16_discord_friend_question",
+        "wav": "16.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 0.91,
+        "probs": {
+          "reply": 0.06,
+          "keep_listening": 0,
+          "not_for_me": 0.94
+        },
+        "jevMs": 70,
+        "cleaned": "Hey Alex, are you jumping into the next match?",
+        "sent": ""
+      },
+      {
+        "id": "17_discord_mic_barking",
+        "wav": "17.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 0.91,
+        "probs": {
+          "reply": 0.06,
+          "keep_listening": 0,
+          "not_for_me": 0.94
+        },
+        "jevMs": 82,
+        "cleaned": "Mute your mic for a second, your dog is barking",
+        "sent": ""
+      },
+      {
+        "id": "18_discord_callout",
+        "wav": "18.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 0.74,
+        "probs": {
+          "reply": 0.16,
+          "keep_listening": 0.01,
+          "not_for_me": 0.83
+        },
+        "jevMs": 87,
+        "cleaned": "Watch the left flank, there are two guys pushing.",
+        "sent": ""
+      },
+      {
+        "id": "19_discord_sticky_followup",
+        "wav": "19.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 0.56,
+        "probs": {
+          "reply": 0.28,
+          "keep_listening": 0.01,
+          "not_for_me": 0.71
+        },
+        "jevMs": 74,
+        "cleaned": "Yeah the audio sync was completely messed up.",
+        "sent": ""
+      },
+      {
+        "id": "20_family_dinner",
+        "wav": "20.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 1,
+        "probs": {
+          "reply": 0,
+          "keep_listening": 0,
+          "not_for_me": 1
+        },
+        "jevMs": 78,
+        "cleaned": "Hold on sweetie, I will be right down for dinner.",
+        "sent": ""
+      },
+      {
+        "id": "21_family_bedtime",
+        "wav": "21.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 0.73,
+        "probs": {
+          "reply": 0.16,
+          "keep_listening": 0.02,
+          "not_for_me": 0.82
+        },
+        "jevMs": 83,
+        "cleaned": "Go brush your teeth and grab your favorite book",
+        "sent": ""
+      },
+      {
+        "id": "22_self_clicked_tab",
+        "wav": "22.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 1,
+        "probs": {
+          "reply": 0,
+          "keep_listening": 0,
+          "not_for_me": 1
+        },
+        "jevMs": 94,
+        "cleaned": "I just clicked the wrong browser tab.",
+        "sent": ""
+      },
+      {
+        "id": "23_self_mouse_wheel",
+        "wav": "23.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 0.97,
+        "probs": {
+          "reply": 0.02,
+          "keep_listening": 0,
+          "not_for_me": 0.98
+        },
+        "jevMs": 81,
+        "cleaned": "My mouse wheel is acting weird today.",
+        "sent": ""
+      },
+      {
+        "id": "24_self_bumped_mic",
+        "wav": "24.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 0.64,
+        "probs": {
+          "reply": 0.23,
+          "keep_listening": 0.01,
+          "not_for_me": 0.76
+        },
+        "jevMs": 83,
+        "cleaned": "I accidentally bumped my microphone arm",
+        "sent": ""
+      },
+      {
+        "id": "25_self_phone_notif",
+        "wav": "25.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 1,
+        "probs": {
+          "reply": 0,
+          "keep_listening": 0,
+          "not_for_me": 1
+        },
+        "jevMs": 78,
+        "cleaned": "Oh, looks like my package just arrived",
+        "sent": ""
+      },
+      {
+        "id": "26_self_grab_water",
+        "wav": "26.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 1,
+        "probs": {
+          "reply": 0,
+          "keep_listening": 0,
+          "not_for_me": 1
+        },
+        "jevMs": 86,
+        "cleaned": "I am going to grab a glass of water, be right back.",
+        "sent": ""
+      },
+      {
+        "id": "27_third_person_about_assistant",
+        "wav": "27.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 0.88,
+        "probs": {
+          "reply": 0.08,
+          "keep_listening": 0,
+          "not_for_me": 0.92
+        },
+        "jevMs": 94,
+        "cleaned": "Oh nice, the model actually caught that one.",
+        "sent": ""
+      },
+      {
+        "id": "28_third_person_mentioning_name",
+        "wav": "28.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 0.91,
+        "probs": {
+          "reply": 0.06,
+          "keep_listening": 0,
+          "not_for_me": 0.94
+        },
+        "jevMs": 67,
+        "cleaned": "If I ask Paseo to summarize the logs, it should wake up right away.",
+        "sent": ""
+      },
+      {
+        "id": "29_third_person_storytelling",
+        "wav": "29.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 0.72,
+        "probs": {
+          "reply": 0.18,
+          "keep_listening": 0.01,
+          "not_for_me": 0.81
+        },
+        "jevMs": 74,
+        "cleaned": "I told Paseo earlier to benchmark Whisper, and it finished in a few seconds.",
+        "sent": ""
+      },
+      {
+        "id": "30_switch_back_from_discord_with_name",
+        "wav": "30a.wav",
+        "want": "keep_listening",
+        "decided": "keep_listening",
+        "ok": true,
+        "conf": 0.25,
+        "probs": {
+          "reply": 0.44,
+          "keep_listening": 0.5,
+          "not_for_me": 0.06
+        },
+        "jevMs": 79,
+        "cleaned": "Alright Paseo, listen up.",
+        "sent": ""
+      },
+      {
+        "id": "30_switch_back_from_discord_with_name",
+        "wav": "30b.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 0.98,
+        "probs": {
+          "reply": 0.99,
+          "keep_listening": 0,
+          "not_for_me": 0.01
+        },
+        "jevMs": 86,
+        "cleaned": "What is running on port 8093 right now?",
+        "sent": "Alright Paseo, listen up. What is running on port 8093 right now?"
+      },
+      {
+        "id": "31_switch_back_from_discord_question",
+        "wav": "31.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 0.96,
+        "probs": {
+          "reply": 0.97,
+          "keep_listening": 0,
+          "not_for_me": 0.03
+        },
+        "jevMs": 105,
+        "cleaned": "Hey Paseo, did the test suite finish running yet?",
+        "sent": "Hey Paseo, did the test suite finish running yet?"
+      },
+      {
+        "id": "32_switch_from_paseo_to_discord_to_paseo",
+        "wav": "32a.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 1,
+        "probs": {
+          "reply": 1,
+          "keep_listening": 0,
+          "not_for_me": 0
+        },
+        "jevMs": 84,
+        "cleaned": "Check my current disk usage.",
+        "sent": "Check my current disk usage."
+      },
+      {
+        "id": "32_switch_from_paseo_to_discord_to_paseo",
+        "wav": "32b.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 0.66,
+        "probs": {
+          "reply": 0.22,
+          "keep_listening": 0.01,
+          "not_for_me": 0.77
+        },
+        "jevMs": 83,
+        "cleaned": "Wait Chris, did you push the branch yet?",
+        "sent": ""
+      },
+      {
+        "id": "32_switch_from_paseo_to_discord_to_paseo",
+        "wav": "32c.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 0.96,
+        "probs": {
+          "reply": 0.97,
+          "keep_listening": 0.01,
+          "not_for_me": 0.02
+        },
+        "jevMs": 125,
+        "cleaned": "Paseo, pull the latest commits from Maine.",
+        "sent": "Paseo, pull the latest commits from Maine."
+      },
+      {
+        "id": "33_interleaved_stale_buffer_reset",
+        "wav": "33a.wav",
+        "want": "keep_listening",
+        "decided": "keep_listening",
+        "ok": true,
+        "conf": 0.85,
+        "probs": {
+          "reply": 0.07,
+          "keep_listening": 0.9,
+          "not_for_me": 0.03
+        },
+        "jevMs": 85,
+        "cleaned": "In order to verify that,",
+        "sent": ""
+      },
+      {
+        "id": "33_interleaved_stale_buffer_reset",
+        "wav": "33b.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 0.98,
+        "probs": {
+          "reply": 0.01,
+          "keep_listening": 0,
+          "not_for_me": 0.99
+        },
+        "jevMs": 111,
+        "cleaned": "Hold on Mark, I am testing the mic filter on Discord.",
+        "sent": ""
+      },
+      {
+        "id": "33_interleaved_stale_buffer_reset",
+        "wav": "33c.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 0.94,
+        "probs": {
+          "reply": 0.96,
+          "keep_listening": 0,
+          "not_for_me": 0.04
+        },
+        "jevMs": 114,
+        "cleaned": "Hey Paseo, show me the server health output.",
+        "sent": "Hey Paseo, show me the server health output.",
+        "wantSentExact": "Hey Paseo, show me the server health output."
+      },
+      {
+        "id": "34_silence_noise_only",
+        "wav": "34_silence.wav",
+        "want": "noise_ignored",
+        "decided": "noise_ignored",
+        "ok": true,
+        "cleaned": "",
+        "sent": ""
+      },
+      {
+        "id": "35_very_quiet_request",
+        "wav": "35_quiet.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 1,
+        "probs": {
+          "reply": 1,
+          "keep_listening": 0,
+          "not_for_me": 0
+        },
+        "jevMs": 81,
+        "cleaned": "Hey Paseo, can you read the last five lines of the daemon log?",
+        "sent": "Hey Paseo, can you read the last five lines of the daemon log?"
+      }
+    ]
+  },
+  {
+    "variantName": "v4_state_explicit",
+    "sttKey": "whisper_clean_noprompt",
+    "bufferPolicy": "keep_across_nfm",
+    "metrics": {
+      "ok": 45,
+      "total": 49,
+      "acc": 0.9184,
+      "falseDrop": 0,
+      "falseTrigger": 0,
+      "prematureCut": 3,
+      "overHold": 0,
+      "bufferContam": 1
+    },
+    "rows": [
+      {
+        "id": "01_direct_git_diff",
+        "wav": "01.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 1,
+        "probs": {
+          "reply": 1,
+          "keep_listening": 0,
+          "not_for_me": 0
+        },
+        "jevMs": 95,
+        "cleaned": "Can you inspect the latest git diff and tell me what changed?",
+        "sent": "Can you inspect the latest git diff and tell me what changed?"
+      },
+      {
+        "id": "02_direct_tech_terms",
+        "wav": "02.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 1,
+        "probs": {
+          "reply": 1,
+          "keep_listening": 0,
+          "not_for_me": 0
+        },
+        "jevMs": 82,
+        "cleaned": "Compare the latency between Parakeet and Whisper when pinging the local daemon",
+        "sent": "Compare the latency between Parakeet and Whisper when pinging the local daemon"
+      },
+      {
+        "id": "03_direct_tuning_critique",
+        "wav": "03.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 0.79,
+        "probs": {
+          "reply": 0.86,
+          "keep_listening": 0.01,
+          "not_for_me": 0.13
+        },
+        "jevMs": 100,
+        "cleaned": "I think it definitely needs adjusted, because I am not sure 20% is reliable enough.",
+        "sent": "I think it definitely needs adjusted, because I am not sure 20% is reliable enough."
+      },
+      {
+        "id": "04_direct_docker_error",
+        "wav": "04.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 1,
+        "probs": {
+          "reply": 1,
+          "keep_listening": 0,
+          "not_for_me": 0
+        },
+        "jevMs": 90,
+        "cleaned": "Why did the Docker container exit with status code 137?",
+        "sent": "Why did the Docker container exit with status code 137?"
+      },
+      {
+        "id": "05_direct_worktree_cmd",
+        "wav": "05.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 1,
+        "probs": {
+          "reply": 1,
+          "keep_listening": 0,
+          "not_for_me": 0
+        },
+        "jevMs": 99,
+        "cleaned": "Create a new Git Work Tree for the authentication refactor.",
+        "sent": "Create a new Git Work Tree for the authentication refactor."
+      },
+      {
+        "id": "06_direct_negative_confirmation",
+        "wav": "06.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 0.97,
+        "probs": {
+          "reply": 0.98,
+          "keep_listening": 0.01,
+          "not_for_me": 0.01
+        },
+        "jevMs": 84,
+        "cleaned": "No, wait until the background benchmark finishes first.",
+        "sent": "No, wait until the background benchmark finishes first."
+      },
+      {
+        "id": "07_direct_positive_confirmation",
+        "wav": "07.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 1,
+        "probs": {
+          "reply": 1,
+          "keep_listening": 0,
+          "not_for_me": 0
+        },
+        "jevMs": 97,
+        "cleaned": "Yeah, go ahead and drop it down to 2 minutes",
+        "sent": "Yeah, go ahead and drop it down to 2 minutes"
+      },
+      {
+        "id": "08_multipart_2step_downloads",
+        "wav": "08a.wav",
+        "want": "keep_listening",
+        "decided": "keep_listening",
+        "ok": true,
+        "conf": 0.96,
+        "probs": {
+          "reply": 0.03,
+          "keep_listening": 0.97,
+          "not_for_me": 0
+        },
+        "jevMs": 72,
+        "cleaned": "Look inside my downloads folder for",
+        "sent": ""
+      },
+      {
+        "id": "08_multipart_2step_downloads",
+        "wav": "08b.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 0.96,
+        "probs": {
+          "reply": 0.97,
+          "keep_listening": 0.03,
+          "not_for_me": 0
+        },
+        "jevMs": 82,
+        "cleaned": "The archive I downloaded this morning.",
+        "sent": "Look inside my downloads folder for The archive I downloaded this morning."
+      },
+      {
+        "id": "09_multipart_2step_backup",
+        "wav": "09a.wav",
+        "want": "keep_listening",
+        "decided": "keep_listening",
+        "ok": true,
+        "conf": 0.92,
+        "probs": {
+          "reply": 0.04,
+          "keep_listening": 0.95,
+          "not_for_me": 0.01
+        },
+        "jevMs": 76,
+        "cleaned": "So before you overwrite that config",
+        "sent": ""
+      },
+      {
+        "id": "09_multipart_2step_backup",
+        "wav": "09b.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 0.91,
+        "probs": {
+          "reply": 0.94,
+          "keep_listening": 0.04,
+          "not_for_me": 0.02
+        },
+        "jevMs": 82,
+        "cleaned": "Save a backup copy in the temp directory",
+        "sent": "So before you overwrite that config Save a backup copy in the temp directory"
+      },
+      {
+        "id": "10_multipart_3step_auth",
+        "wav": "10a.wav",
+        "want": "keep_listening",
+        "decided": "reply",
+        "ok": false,
+        "conf": 1,
+        "probs": {
+          "reply": 1,
+          "keep_listening": 0,
+          "not_for_me": 0
+        },
+        "jevMs": 78,
+        "cleaned": "Open the Billing module.",
+        "sent": "Open the Billing module."
+      },
+      {
+        "id": "10_multipart_3step_auth",
+        "wav": "10b.wav",
+        "want": "keep_listening",
+        "decided": "reply",
+        "ok": false,
+        "conf": 0.96,
+        "probs": {
+          "reply": 0.97,
+          "keep_listening": 0.02,
+          "not_for_me": 0.01
+        },
+        "jevMs": 108,
+        "cleaned": "Find the webhook signature handler.",
+        "sent": "Find the webhook signature handler."
+      },
+      {
+        "id": "10_multipart_3step_auth",
+        "wav": "10c.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 0.91,
+        "probs": {
+          "reply": 0.94,
+          "keep_listening": 0.06,
+          "not_for_me": 0
+        },
+        "jevMs": 125,
+        "cleaned": "and check why it rejects valid payloads.",
+        "sent": "and check why it rejects valid payloads."
+      },
+      {
+        "id": "11_multipart_3step_thinking",
+        "wav": "11a.wav",
+        "want": "keep_listening",
+        "decided": "keep_listening",
+        "ok": true,
+        "conf": 0.97,
+        "probs": {
+          "reply": 0,
+          "keep_listening": 0.98,
+          "not_for_me": 0.02
+        },
+        "jevMs": 74,
+        "cleaned": "Hold on, let me think about how to phrase this.",
+        "sent": ""
+      },
+      {
+        "id": "11_multipart_3step_thinking",
+        "wav": "11b.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 0.67,
+        "probs": {
+          "reply": 0.78,
+          "keep_listening": 0.22,
+          "not_for_me": 0
+        },
+        "jevMs": 63,
+        "cleaned": "OK, compare memory usage across all three worker processes.",
+        "sent": "Hold on, let me think about how to phrase this. OK, compare memory usage across all three worker processes."
+      },
+      {
+        "id": "12_multipart_4step_list",
+        "wav": "12a.wav",
+        "want": "keep_listening",
+        "decided": "keep_listening",
+        "ok": true,
+        "conf": 0.37,
+        "probs": {
+          "reply": 0.42,
+          "keep_listening": 0.58,
+          "not_for_me": 0
+        },
+        "jevMs": 75,
+        "cleaned": "I want you to check three endpoints for me",
+        "sent": ""
+      },
+      {
+        "id": "12_multipart_4step_list",
+        "wav": "12b.wav",
+        "want": "keep_listening",
+        "decided": "keep_listening",
+        "ok": true,
+        "conf": 0.92,
+        "probs": {
+          "reply": 0.05,
+          "keep_listening": 0.95,
+          "not_for_me": 0
+        },
+        "jevMs": 80,
+        "cleaned": "First the health check route",
+        "sent": ""
+      },
+      {
+        "id": "12_multipart_4step_list",
+        "wav": "12c.wav",
+        "want": "keep_listening",
+        "decided": "keep_listening",
+        "ok": true,
+        "conf": 0.92,
+        "probs": {
+          "reply": 0.05,
+          "keep_listening": 0.95,
+          "not_for_me": 0
+        },
+        "jevMs": 71,
+        "cleaned": "Second the metrics endpoint",
+        "sent": ""
+      },
+      {
+        "id": "12_multipart_4step_list",
+        "wav": "12d.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 0.94,
+        "probs": {
+          "reply": 0.96,
+          "keep_listening": 0.04,
+          "not_for_me": 0
+        },
+        "jevMs": 69,
+        "cleaned": "and third the login callback",
+        "sent": "I want you to check three endpoints for me First the health check route Second the metrics endpoint and third the login callback"
+      },
+      {
+        "id": "13_active_convo_no_name_opinion",
+        "wav": "13a.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 0.94,
+        "probs": {
+          "reply": 0.96,
+          "keep_listening": 0.02,
+          "not_for_me": 0.02
+        },
+        "jevMs": 69,
+        "cleaned": "I am not sure resetting the buffer after every pause makes sense.",
+        "sent": "I am not sure resetting the buffer after every pause makes sense."
+      },
+      {
+        "id": "13_active_convo_no_name_opinion",
+        "wav": "13b.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 0.97,
+        "probs": {
+          "reply": 0.98,
+          "keep_listening": 0.01,
+          "not_for_me": 0.01
+        },
+        "jevMs": 87,
+        "cleaned": "Maybe try adjusting that during the next benchmark run.",
+        "sent": "Maybe try adjusting that during the next benchmark run."
+      },
+      {
+        "id": "14_active_convo_followup_detail",
+        "wav": "14.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 0.86,
+        "probs": {
+          "reply": 0.91,
+          "keep_listening": 0.04,
+          "not_for_me": 0.05
+        },
+        "jevMs": 149,
+        "cleaned": "Oh right, I changed the port number in the environment file earlier",
+        "sent": "Oh right, I changed the port number in the environment file earlier"
+      },
+      {
+        "id": "15_active_convo_correction",
+        "wav": "15.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 1,
+        "probs": {
+          "reply": 1,
+          "keep_listening": 0,
+          "not_for_me": 0
+        },
+        "jevMs": 110,
+        "cleaned": "Actually look inside the client package instead.",
+        "sent": "Actually look inside the client package instead."
+      },
+      {
+        "id": "16_discord_friend_question",
+        "wav": "16.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 0.88,
+        "probs": {
+          "reply": 0.08,
+          "keep_listening": 0,
+          "not_for_me": 0.92
+        },
+        "jevMs": 84,
+        "cleaned": "Hey Alex, are you jumping into the next match?",
+        "sent": ""
+      },
+      {
+        "id": "17_discord_mic_barking",
+        "wav": "17.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 0.55,
+        "probs": {
+          "reply": 0.3,
+          "keep_listening": 0,
+          "not_for_me": 0.7
+        },
+        "jevMs": 119,
+        "cleaned": "Mute your mic for a second, your dog is barking",
+        "sent": ""
+      },
+      {
+        "id": "18_discord_callout",
+        "wav": "18.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 0.98,
+        "probs": {
+          "reply": 0.01,
+          "keep_listening": 0,
+          "not_for_me": 0.99
+        },
+        "jevMs": 97,
+        "cleaned": "Watch the left flank, there are two guys pushing.",
+        "sent": ""
+      },
+      {
+        "id": "19_discord_sticky_followup",
+        "wav": "19.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 0.98,
+        "probs": {
+          "reply": 0.01,
+          "keep_listening": 0,
+          "not_for_me": 0.99
+        },
+        "jevMs": 68,
+        "cleaned": "Yeah the audio sync was completely messed up.",
+        "sent": ""
+      },
+      {
+        "id": "20_family_dinner",
+        "wav": "20.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 0.89,
+        "probs": {
+          "reply": 0.01,
+          "keep_listening": 0.06,
+          "not_for_me": 0.93
+        },
+        "jevMs": 114,
+        "cleaned": "Hold on sweetie, I will be right down for dinner.",
+        "sent": ""
+      },
+      {
+        "id": "21_family_bedtime",
+        "wav": "21.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 0.5,
+        "probs": {
+          "reply": 0.29,
+          "keep_listening": 0.04,
+          "not_for_me": 0.67
+        },
+        "jevMs": 104,
+        "cleaned": "Go brush your teeth and grab your favorite book",
+        "sent": ""
+      },
+      {
+        "id": "22_self_clicked_tab",
+        "wav": "22.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 1,
+        "probs": {
+          "reply": 0,
+          "keep_listening": 0,
+          "not_for_me": 1
+        },
+        "jevMs": 87,
+        "cleaned": "I just clicked the wrong browser tab.",
+        "sent": ""
+      },
+      {
+        "id": "23_self_mouse_wheel",
+        "wav": "23.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 0.98,
+        "probs": {
+          "reply": 0.01,
+          "keep_listening": 0,
+          "not_for_me": 0.99
+        },
+        "jevMs": 90,
+        "cleaned": "My mouse wheel is acting weird today.",
+        "sent": ""
+      },
+      {
+        "id": "24_self_bumped_mic",
+        "wav": "24.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 0.96,
+        "probs": {
+          "reply": 0.03,
+          "keep_listening": 0,
+          "not_for_me": 0.97
+        },
+        "jevMs": 93,
+        "cleaned": "I accidentally bumped my microphone arm",
+        "sent": ""
+      },
+      {
+        "id": "25_self_phone_notif",
+        "wav": "25.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 1,
+        "probs": {
+          "reply": 0,
+          "keep_listening": 0,
+          "not_for_me": 1
+        },
+        "jevMs": 92,
+        "cleaned": "Oh, looks like my package just arrived",
+        "sent": ""
+      },
+      {
+        "id": "26_self_grab_water",
+        "wav": "26.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 0.96,
+        "probs": {
+          "reply": 0,
+          "keep_listening": 0.03,
+          "not_for_me": 0.97
+        },
+        "jevMs": 72,
+        "cleaned": "I am going to grab a glass of water, be right back.",
+        "sent": ""
+      },
+      {
+        "id": "27_third_person_about_assistant",
+        "wav": "27.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 0.83,
+        "probs": {
+          "reply": 0.11,
+          "keep_listening": 0,
+          "not_for_me": 0.89
+        },
+        "jevMs": 95,
+        "cleaned": "Oh nice, the model actually caught that one.",
+        "sent": ""
+      },
+      {
+        "id": "28_third_person_mentioning_name",
+        "wav": "28.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 0.97,
+        "probs": {
+          "reply": 0.02,
+          "keep_listening": 0,
+          "not_for_me": 0.98
+        },
+        "jevMs": 85,
+        "cleaned": "If I ask Paseo to summarize the logs, it should wake up right away.",
+        "sent": ""
+      },
+      {
+        "id": "29_third_person_storytelling",
+        "wav": "29.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 1,
+        "probs": {
+          "reply": 0,
+          "keep_listening": 0,
+          "not_for_me": 1
+        },
+        "jevMs": 83,
+        "cleaned": "I told Paseo earlier to benchmark Whisper, and it finished in a few seconds.",
+        "sent": ""
+      },
+      {
+        "id": "30_switch_back_from_discord_with_name",
+        "wav": "30a.wav",
+        "want": "keep_listening",
+        "decided": "reply",
+        "ok": false,
+        "conf": 0.31,
+        "probs": {
+          "reply": 0.54,
+          "keep_listening": 0.28,
+          "not_for_me": 0.18
+        },
+        "jevMs": 94,
+        "cleaned": "Alright Paseo, listen up.",
+        "sent": "Alright Paseo, listen up."
+      },
+      {
+        "id": "30_switch_back_from_discord_with_name",
+        "wav": "30b.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 0.98,
+        "probs": {
+          "reply": 0.99,
+          "keep_listening": 0.01,
+          "not_for_me": 0
+        },
+        "jevMs": 88,
+        "cleaned": "What is running on port 8093 right now?",
+        "sent": "What is running on port 8093 right now?"
+      },
+      {
+        "id": "31_switch_back_from_discord_question",
+        "wav": "31.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 0.82,
+        "probs": {
+          "reply": 0.88,
+          "keep_listening": 0,
+          "not_for_me": 0.12
+        },
+        "jevMs": 98,
+        "cleaned": "Hey Paseo, did the test suite finish running yet?",
+        "sent": "Hey Paseo, did the test suite finish running yet?"
+      },
+      {
+        "id": "32_switch_from_paseo_to_discord_to_paseo",
+        "wav": "32a.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 1,
+        "probs": {
+          "reply": 1,
+          "keep_listening": 0,
+          "not_for_me": 0
+        },
+        "jevMs": 122,
+        "cleaned": "Check my current disk usage.",
+        "sent": "Check my current disk usage."
+      },
+      {
+        "id": "32_switch_from_paseo_to_discord_to_paseo",
+        "wav": "32b.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 0.7,
+        "probs": {
+          "reply": 0.19,
+          "keep_listening": 0.01,
+          "not_for_me": 0.8
+        },
+        "jevMs": 151,
+        "cleaned": "Wait Chris, did you push the branch yet?",
+        "sent": ""
+      },
+      {
+        "id": "32_switch_from_paseo_to_discord_to_paseo",
+        "wav": "32c.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 0.91,
+        "probs": {
+          "reply": 0.94,
+          "keep_listening": 0,
+          "not_for_me": 0.06
+        },
+        "jevMs": 84,
+        "cleaned": "Paseo, pull the latest commits from Maine.",
+        "sent": "Paseo, pull the latest commits from Maine."
+      },
+      {
+        "id": "33_interleaved_stale_buffer_reset",
+        "wav": "33a.wav",
+        "want": "keep_listening",
+        "decided": "keep_listening",
+        "ok": true,
+        "conf": 0.97,
+        "probs": {
+          "reply": 0.02,
+          "keep_listening": 0.98,
+          "not_for_me": 0
+        },
+        "jevMs": 88,
+        "cleaned": "In order to verify that,",
+        "sent": ""
+      },
+      {
+        "id": "33_interleaved_stale_buffer_reset",
+        "wav": "33b.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 0.42,
+        "probs": {
+          "reply": 0.07,
+          "keep_listening": 0.32,
+          "not_for_me": 0.61
+        },
+        "jevMs": 78,
+        "cleaned": "Hold on Mark, I am testing the mic filter on Discord.",
+        "sent": ""
+      },
+      {
+        "id": "33_interleaved_stale_buffer_reset",
+        "wav": "33c.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": false,
+        "conf": 0.86,
+        "probs": {
+          "reply": 0.91,
+          "keep_listening": 0,
+          "not_for_me": 0.09
+        },
+        "jevMs": 85,
+        "cleaned": "Hey Paseo, show me the server health output.",
+        "sent": "In order to verify that, Hey Paseo, show me the server health output.",
+        "wantSentExact": "Hey Paseo, show me the server health output."
+      },
+      {
+        "id": "34_silence_noise_only",
+        "wav": "34_silence.wav",
+        "want": "noise_ignored",
+        "decided": "noise_ignored",
+        "ok": true,
+        "cleaned": "",
+        "sent": ""
+      },
+      {
+        "id": "35_very_quiet_request",
+        "wav": "35_quiet.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 1,
+        "probs": {
+          "reply": 1,
+          "keep_listening": 0,
+          "not_for_me": 0
+        },
+        "jevMs": 89,
+        "cleaned": "Hey Paseo, can you read the last five lines of the daemon log?",
+        "sent": "Hey Paseo, can you read the last five lines of the daemon log?"
+      }
+    ]
+  },
+  {
+    "variantName": "v4_state_explicit",
+    "sttKey": "whisper_clean_noprompt",
+    "bufferPolicy": "clear_on_nfm",
+    "metrics": {
+      "ok": 46,
+      "total": 49,
+      "acc": 0.9388,
+      "falseDrop": 0,
+      "falseTrigger": 0,
+      "prematureCut": 3,
+      "overHold": 0,
+      "bufferContam": 0
+    },
+    "rows": [
+      {
+        "id": "01_direct_git_diff",
+        "wav": "01.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 1,
+        "probs": {
+          "reply": 1,
+          "keep_listening": 0,
+          "not_for_me": 0
+        },
+        "jevMs": 77,
+        "cleaned": "Can you inspect the latest git diff and tell me what changed?",
+        "sent": "Can you inspect the latest git diff and tell me what changed?"
+      },
+      {
+        "id": "02_direct_tech_terms",
+        "wav": "02.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 1,
+        "probs": {
+          "reply": 1,
+          "keep_listening": 0,
+          "not_for_me": 0
+        },
+        "jevMs": 77,
+        "cleaned": "Compare the latency between Parakeet and Whisper when pinging the local daemon",
+        "sent": "Compare the latency between Parakeet and Whisper when pinging the local daemon"
+      },
+      {
+        "id": "03_direct_tuning_critique",
+        "wav": "03.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 0.76,
+        "probs": {
+          "reply": 0.84,
+          "keep_listening": 0.01,
+          "not_for_me": 0.15
+        },
+        "jevMs": 93,
+        "cleaned": "I think it definitely needs adjusted, because I am not sure 20% is reliable enough.",
+        "sent": "I think it definitely needs adjusted, because I am not sure 20% is reliable enough."
+      },
+      {
+        "id": "04_direct_docker_error",
+        "wav": "04.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 1,
+        "probs": {
+          "reply": 1,
+          "keep_listening": 0,
+          "not_for_me": 0
+        },
+        "jevMs": 79,
+        "cleaned": "Why did the Docker container exit with status code 137?",
+        "sent": "Why did the Docker container exit with status code 137?"
+      },
+      {
+        "id": "05_direct_worktree_cmd",
+        "wav": "05.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 1,
+        "probs": {
+          "reply": 1,
+          "keep_listening": 0,
+          "not_for_me": 0
+        },
+        "jevMs": 117,
+        "cleaned": "Create a new Git Work Tree for the authentication refactor.",
+        "sent": "Create a new Git Work Tree for the authentication refactor."
+      },
+      {
+        "id": "06_direct_negative_confirmation",
+        "wav": "06.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 0.97,
+        "probs": {
+          "reply": 0.98,
+          "keep_listening": 0.01,
+          "not_for_me": 0.01
+        },
+        "jevMs": 80,
+        "cleaned": "No, wait until the background benchmark finishes first.",
+        "sent": "No, wait until the background benchmark finishes first."
+      },
+      {
+        "id": "07_direct_positive_confirmation",
+        "wav": "07.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 1,
+        "probs": {
+          "reply": 1,
+          "keep_listening": 0,
+          "not_for_me": 0
+        },
+        "jevMs": 101,
+        "cleaned": "Yeah, go ahead and drop it down to 2 minutes",
+        "sent": "Yeah, go ahead and drop it down to 2 minutes"
+      },
+      {
+        "id": "08_multipart_2step_downloads",
+        "wav": "08a.wav",
+        "want": "keep_listening",
+        "decided": "keep_listening",
+        "ok": true,
+        "conf": 0.96,
+        "probs": {
+          "reply": 0.03,
+          "keep_listening": 0.97,
+          "not_for_me": 0
+        },
+        "jevMs": 84,
+        "cleaned": "Look inside my downloads folder for",
+        "sent": ""
+      },
+      {
+        "id": "08_multipart_2step_downloads",
+        "wav": "08b.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 0.97,
+        "probs": {
+          "reply": 0.98,
+          "keep_listening": 0.02,
+          "not_for_me": 0
+        },
+        "jevMs": 121,
+        "cleaned": "The archive I downloaded this morning.",
+        "sent": "Look inside my downloads folder for The archive I downloaded this morning."
+      },
+      {
+        "id": "09_multipart_2step_backup",
+        "wav": "09a.wav",
+        "want": "keep_listening",
+        "decided": "keep_listening",
+        "ok": true,
+        "conf": 0.91,
+        "probs": {
+          "reply": 0.05,
+          "keep_listening": 0.94,
+          "not_for_me": 0.01
+        },
+        "jevMs": 111,
+        "cleaned": "So before you overwrite that config",
+        "sent": ""
+      },
+      {
+        "id": "09_multipart_2step_backup",
+        "wav": "09b.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 0.91,
+        "probs": {
+          "reply": 0.94,
+          "keep_listening": 0.04,
+          "not_for_me": 0.02
+        },
+        "jevMs": 80,
+        "cleaned": "Save a backup copy in the temp directory",
+        "sent": "So before you overwrite that config Save a backup copy in the temp directory"
+      },
+      {
+        "id": "10_multipart_3step_auth",
+        "wav": "10a.wav",
+        "want": "keep_listening",
+        "decided": "reply",
+        "ok": false,
+        "conf": 1,
+        "probs": {
+          "reply": 1,
+          "keep_listening": 0,
+          "not_for_me": 0
+        },
+        "jevMs": 107,
+        "cleaned": "Open the Billing module.",
+        "sent": "Open the Billing module."
+      },
+      {
+        "id": "10_multipart_3step_auth",
+        "wav": "10b.wav",
+        "want": "keep_listening",
+        "decided": "reply",
+        "ok": false,
+        "conf": 0.97,
+        "probs": {
+          "reply": 0.98,
+          "keep_listening": 0.02,
+          "not_for_me": 0
+        },
+        "jevMs": 87,
+        "cleaned": "Find the webhook signature handler.",
+        "sent": "Find the webhook signature handler."
+      },
+      {
+        "id": "10_multipart_3step_auth",
+        "wav": "10c.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 0.92,
+        "probs": {
+          "reply": 0.95,
+          "keep_listening": 0.05,
+          "not_for_me": 0
+        },
+        "jevMs": 117,
+        "cleaned": "and check why it rejects valid payloads.",
+        "sent": "and check why it rejects valid payloads."
+      },
+      {
+        "id": "11_multipart_3step_thinking",
+        "wav": "11a.wav",
+        "want": "keep_listening",
+        "decided": "keep_listening",
+        "ok": true,
+        "conf": 0.98,
+        "probs": {
+          "reply": 0,
+          "keep_listening": 0.99,
+          "not_for_me": 0.01
+        },
+        "jevMs": 89,
+        "cleaned": "Hold on, let me think about how to phrase this.",
+        "sent": ""
+      },
+      {
+        "id": "11_multipart_3step_thinking",
+        "wav": "11b.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 0.66,
+        "probs": {
+          "reply": 0.77,
+          "keep_listening": 0.23,
+          "not_for_me": 0
+        },
+        "jevMs": 78,
+        "cleaned": "OK, compare memory usage across all three worker processes.",
+        "sent": "Hold on, let me think about how to phrase this. OK, compare memory usage across all three worker processes."
+      },
+      {
+        "id": "12_multipart_4step_list",
+        "wav": "12a.wav",
+        "want": "keep_listening",
+        "decided": "keep_listening",
+        "ok": true,
+        "conf": 0.44,
+        "probs": {
+          "reply": 0.37,
+          "keep_listening": 0.63,
+          "not_for_me": 0
+        },
+        "jevMs": 67,
+        "cleaned": "I want you to check three endpoints for me",
+        "sent": ""
+      },
+      {
+        "id": "12_multipart_4step_list",
+        "wav": "12b.wav",
+        "want": "keep_listening",
+        "decided": "keep_listening",
+        "ok": true,
+        "conf": 0.92,
+        "probs": {
+          "reply": 0.05,
+          "keep_listening": 0.95,
+          "not_for_me": 0
+        },
+        "jevMs": 89,
+        "cleaned": "First the health check route",
+        "sent": ""
+      },
+      {
+        "id": "12_multipart_4step_list",
+        "wav": "12c.wav",
+        "want": "keep_listening",
+        "decided": "keep_listening",
+        "ok": true,
+        "conf": 0.94,
+        "probs": {
+          "reply": 0.04,
+          "keep_listening": 0.96,
+          "not_for_me": 0
+        },
+        "jevMs": 98,
+        "cleaned": "Second the metrics endpoint",
+        "sent": ""
+      },
+      {
+        "id": "12_multipart_4step_list",
+        "wav": "12d.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 0.89,
+        "probs": {
+          "reply": 0.93,
+          "keep_listening": 0.07,
+          "not_for_me": 0
+        },
+        "jevMs": 100,
+        "cleaned": "and third the login callback",
+        "sent": "I want you to check three endpoints for me First the health check route Second the metrics endpoint and third the login callback"
+      },
+      {
+        "id": "13_active_convo_no_name_opinion",
+        "wav": "13a.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 0.94,
+        "probs": {
+          "reply": 0.96,
+          "keep_listening": 0.01,
+          "not_for_me": 0.03
+        },
+        "jevMs": 80,
+        "cleaned": "I am not sure resetting the buffer after every pause makes sense.",
+        "sent": "I am not sure resetting the buffer after every pause makes sense."
+      },
+      {
+        "id": "13_active_convo_no_name_opinion",
+        "wav": "13b.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 0.98,
+        "probs": {
+          "reply": 0.99,
+          "keep_listening": 0.01,
+          "not_for_me": 0
+        },
+        "jevMs": 98,
+        "cleaned": "Maybe try adjusting that during the next benchmark run.",
+        "sent": "Maybe try adjusting that during the next benchmark run."
+      },
+      {
+        "id": "14_active_convo_followup_detail",
+        "wav": "14.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 0.83,
+        "probs": {
+          "reply": 0.89,
+          "keep_listening": 0.06,
+          "not_for_me": 0.05
+        },
+        "jevMs": 89,
+        "cleaned": "Oh right, I changed the port number in the environment file earlier",
+        "sent": "Oh right, I changed the port number in the environment file earlier"
+      },
+      {
+        "id": "15_active_convo_correction",
+        "wav": "15.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 1,
+        "probs": {
+          "reply": 1,
+          "keep_listening": 0,
+          "not_for_me": 0
+        },
+        "jevMs": 94,
+        "cleaned": "Actually look inside the client package instead.",
+        "sent": "Actually look inside the client package instead."
+      },
+      {
+        "id": "16_discord_friend_question",
+        "wav": "16.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 0.89,
+        "probs": {
+          "reply": 0.07,
+          "keep_listening": 0,
+          "not_for_me": 0.93
+        },
+        "jevMs": 103,
+        "cleaned": "Hey Alex, are you jumping into the next match?",
+        "sent": ""
+      },
+      {
+        "id": "17_discord_mic_barking",
+        "wav": "17.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 0.31,
+        "probs": {
+          "reply": 0.46,
+          "keep_listening": 0,
+          "not_for_me": 0.54
+        },
+        "jevMs": 92,
+        "cleaned": "Mute your mic for a second, your dog is barking",
+        "sent": ""
+      },
+      {
+        "id": "18_discord_callout",
+        "wav": "18.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 0.98,
+        "probs": {
+          "reply": 0.01,
+          "keep_listening": 0,
+          "not_for_me": 0.99
+        },
+        "jevMs": 73,
+        "cleaned": "Watch the left flank, there are two guys pushing.",
+        "sent": ""
+      },
+      {
+        "id": "19_discord_sticky_followup",
+        "wav": "19.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 0.98,
+        "probs": {
+          "reply": 0.01,
+          "keep_listening": 0,
+          "not_for_me": 0.99
+        },
+        "jevMs": 90,
+        "cleaned": "Yeah the audio sync was completely messed up.",
+        "sent": ""
+      },
+      {
+        "id": "20_family_dinner",
+        "wav": "20.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 0.92,
+        "probs": {
+          "reply": 0,
+          "keep_listening": 0.05,
+          "not_for_me": 0.95
+        },
+        "jevMs": 101,
+        "cleaned": "Hold on sweetie, I will be right down for dinner.",
+        "sent": ""
+      },
+      {
+        "id": "21_family_bedtime",
+        "wav": "21.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 0.43,
+        "probs": {
+          "reply": 0.34,
+          "keep_listening": 0.04,
+          "not_for_me": 0.62
+        },
+        "jevMs": 215,
+        "cleaned": "Go brush your teeth and grab your favorite book",
+        "sent": ""
+      },
+      {
+        "id": "22_self_clicked_tab",
+        "wav": "22.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 1,
+        "probs": {
+          "reply": 0,
+          "keep_listening": 0,
+          "not_for_me": 1
+        },
+        "jevMs": 118,
+        "cleaned": "I just clicked the wrong browser tab.",
+        "sent": ""
+      },
+      {
+        "id": "23_self_mouse_wheel",
+        "wav": "23.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 0.98,
+        "probs": {
+          "reply": 0.01,
+          "keep_listening": 0,
+          "not_for_me": 0.99
+        },
+        "jevMs": 92,
+        "cleaned": "My mouse wheel is acting weird today.",
+        "sent": ""
+      },
+      {
+        "id": "24_self_bumped_mic",
+        "wav": "24.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 0.96,
+        "probs": {
+          "reply": 0.03,
+          "keep_listening": 0,
+          "not_for_me": 0.97
+        },
+        "jevMs": 74,
+        "cleaned": "I accidentally bumped my microphone arm",
+        "sent": ""
+      },
+      {
+        "id": "25_self_phone_notif",
+        "wav": "25.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 1,
+        "probs": {
+          "reply": 0,
+          "keep_listening": 0,
+          "not_for_me": 1
+        },
+        "jevMs": 75,
+        "cleaned": "Oh, looks like my package just arrived",
+        "sent": ""
+      },
+      {
+        "id": "26_self_grab_water",
+        "wav": "26.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 0.91,
+        "probs": {
+          "reply": 0.01,
+          "keep_listening": 0.05,
+          "not_for_me": 0.94
+        },
+        "jevMs": 85,
+        "cleaned": "I am going to grab a glass of water, be right back.",
+        "sent": ""
+      },
+      {
+        "id": "27_third_person_about_assistant",
+        "wav": "27.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 0.8,
+        "probs": {
+          "reply": 0.13,
+          "keep_listening": 0,
+          "not_for_me": 0.87
+        },
+        "jevMs": 90,
+        "cleaned": "Oh nice, the model actually caught that one.",
+        "sent": ""
+      },
+      {
+        "id": "28_third_person_mentioning_name",
+        "wav": "28.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 0.97,
+        "probs": {
+          "reply": 0.02,
+          "keep_listening": 0,
+          "not_for_me": 0.98
+        },
+        "jevMs": 73,
+        "cleaned": "If I ask Paseo to summarize the logs, it should wake up right away.",
+        "sent": ""
+      },
+      {
+        "id": "29_third_person_storytelling",
+        "wav": "29.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 1,
+        "probs": {
+          "reply": 0,
+          "keep_listening": 0,
+          "not_for_me": 1
+        },
+        "jevMs": 80,
+        "cleaned": "I told Paseo earlier to benchmark Whisper, and it finished in a few seconds.",
+        "sent": ""
+      },
+      {
+        "id": "30_switch_back_from_discord_with_name",
+        "wav": "30a.wav",
+        "want": "keep_listening",
+        "decided": "reply",
+        "ok": false,
+        "conf": 0.3,
+        "probs": {
+          "reply": 0.53,
+          "keep_listening": 0.28,
+          "not_for_me": 0.19
+        },
+        "jevMs": 66,
+        "cleaned": "Alright Paseo, listen up.",
+        "sent": "Alright Paseo, listen up."
+      },
+      {
+        "id": "30_switch_back_from_discord_with_name",
+        "wav": "30b.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 0.98,
+        "probs": {
+          "reply": 0.99,
+          "keep_listening": 0.01,
+          "not_for_me": 0
+        },
+        "jevMs": 85,
+        "cleaned": "What is running on port 8093 right now?",
+        "sent": "What is running on port 8093 right now?"
+      },
+      {
+        "id": "31_switch_back_from_discord_question",
+        "wav": "31.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 0.8,
+        "probs": {
+          "reply": 0.87,
+          "keep_listening": 0,
+          "not_for_me": 0.13
+        },
+        "jevMs": 72,
+        "cleaned": "Hey Paseo, did the test suite finish running yet?",
+        "sent": "Hey Paseo, did the test suite finish running yet?"
+      },
+      {
+        "id": "32_switch_from_paseo_to_discord_to_paseo",
+        "wav": "32a.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 1,
+        "probs": {
+          "reply": 1,
+          "keep_listening": 0,
+          "not_for_me": 0
+        },
+        "jevMs": 95,
+        "cleaned": "Check my current disk usage.",
+        "sent": "Check my current disk usage."
+      },
+      {
+        "id": "32_switch_from_paseo_to_discord_to_paseo",
+        "wav": "32b.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 0.67,
+        "probs": {
+          "reply": 0.21,
+          "keep_listening": 0.01,
+          "not_for_me": 0.78
+        },
+        "jevMs": 86,
+        "cleaned": "Wait Chris, did you push the branch yet?",
+        "sent": ""
+      },
+      {
+        "id": "32_switch_from_paseo_to_discord_to_paseo",
+        "wav": "32c.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 0.94,
+        "probs": {
+          "reply": 0.96,
+          "keep_listening": 0,
+          "not_for_me": 0.04
+        },
+        "jevMs": 102,
+        "cleaned": "Paseo, pull the latest commits from Maine.",
+        "sent": "Paseo, pull the latest commits from Maine."
+      },
+      {
+        "id": "33_interleaved_stale_buffer_reset",
+        "wav": "33a.wav",
+        "want": "keep_listening",
+        "decided": "keep_listening",
+        "ok": true,
+        "conf": 0.98,
+        "probs": {
+          "reply": 0.01,
+          "keep_listening": 0.99,
+          "not_for_me": 0
+        },
+        "jevMs": 64,
+        "cleaned": "In order to verify that,",
+        "sent": ""
+      },
+      {
+        "id": "33_interleaved_stale_buffer_reset",
+        "wav": "33b.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 0.53,
+        "probs": {
+          "reply": 0.06,
+          "keep_listening": 0.25,
+          "not_for_me": 0.69
+        },
+        "jevMs": 109,
+        "cleaned": "Hold on Mark, I am testing the mic filter on Discord.",
+        "sent": ""
+      },
+      {
+        "id": "33_interleaved_stale_buffer_reset",
+        "wav": "33c.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 0.8,
+        "probs": {
+          "reply": 0.87,
+          "keep_listening": 0,
+          "not_for_me": 0.13
+        },
+        "jevMs": 63,
+        "cleaned": "Hey Paseo, show me the server health output.",
+        "sent": "Hey Paseo, show me the server health output.",
+        "wantSentExact": "Hey Paseo, show me the server health output."
+      },
+      {
+        "id": "34_silence_noise_only",
+        "wav": "34_silence.wav",
+        "want": "noise_ignored",
+        "decided": "noise_ignored",
+        "ok": true,
+        "cleaned": "",
+        "sent": ""
+      },
+      {
+        "id": "35_very_quiet_request",
+        "wav": "35_quiet.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 1,
+        "probs": {
+          "reply": 1,
+          "keep_listening": 0,
+          "not_for_me": 0
+        },
+        "jevMs": 110,
+        "cleaned": "Hey Paseo, can you read the last five lines of the daemon log?",
+        "sent": "Hey Paseo, can you read the last five lines of the daemon log?"
+      }
+    ]
+  },
+  {
+    "variantName": "v5_compact",
+    "sttKey": "whisper_clean_noprompt",
+    "bufferPolicy": "keep_across_nfm",
+    "metrics": {
+      "ok": 45,
+      "total": 49,
+      "acc": 0.9184,
+      "falseDrop": 2,
+      "falseTrigger": 0,
+      "prematureCut": 2,
+      "overHold": 0,
+      "bufferContam": 1
+    },
+    "rows": [
+      {
+        "id": "01_direct_git_diff",
+        "wav": "01.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 1,
+        "probs": {
+          "reply": 1,
+          "keep_listening": 0,
+          "not_for_me": 0
+        },
+        "jevMs": 68,
+        "cleaned": "Can you inspect the latest git diff and tell me what changed?",
+        "sent": "Can you inspect the latest git diff and tell me what changed?"
+      },
+      {
+        "id": "02_direct_tech_terms",
+        "wav": "02.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 1,
+        "probs": {
+          "reply": 1,
+          "keep_listening": 0,
+          "not_for_me": 0
+        },
+        "jevMs": 83,
+        "cleaned": "Compare the latency between Parakeet and Whisper when pinging the local daemon",
+        "sent": "Compare the latency between Parakeet and Whisper when pinging the local daemon"
+      },
+      {
+        "id": "03_direct_tuning_critique",
+        "wav": "03.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 0.62,
+        "probs": {
+          "reply": 0.75,
+          "keep_listening": 0.1,
+          "not_for_me": 0.15
+        },
+        "jevMs": 72,
+        "cleaned": "I think it definitely needs adjusted, because I am not sure 20% is reliable enough.",
+        "sent": "I think it definitely needs adjusted, because I am not sure 20% is reliable enough."
+      },
+      {
+        "id": "04_direct_docker_error",
+        "wav": "04.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 1,
+        "probs": {
+          "reply": 1,
+          "keep_listening": 0,
+          "not_for_me": 0
+        },
+        "jevMs": 83,
+        "cleaned": "Why did the Docker container exit with status code 137?",
+        "sent": "Why did the Docker container exit with status code 137?"
+      },
+      {
+        "id": "05_direct_worktree_cmd",
+        "wav": "05.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 1,
+        "probs": {
+          "reply": 1,
+          "keep_listening": 0,
+          "not_for_me": 0
+        },
+        "jevMs": 93,
+        "cleaned": "Create a new Git Work Tree for the authentication refactor.",
+        "sent": "Create a new Git Work Tree for the authentication refactor."
+      },
+      {
+        "id": "06_direct_negative_confirmation",
+        "wav": "06.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 0.66,
+        "probs": {
+          "reply": 0.77,
+          "keep_listening": 0.02,
+          "not_for_me": 0.21
+        },
+        "jevMs": 63,
+        "cleaned": "No, wait until the background benchmark finishes first.",
+        "sent": "No, wait until the background benchmark finishes first."
+      },
+      {
+        "id": "07_direct_positive_confirmation",
+        "wav": "07.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 1,
+        "probs": {
+          "reply": 1,
+          "keep_listening": 0,
+          "not_for_me": 0
+        },
+        "jevMs": 90,
+        "cleaned": "Yeah, go ahead and drop it down to 2 minutes",
+        "sent": "Yeah, go ahead and drop it down to 2 minutes"
+      },
+      {
+        "id": "08_multipart_2step_downloads",
+        "wav": "08a.wav",
+        "want": "keep_listening",
+        "decided": "keep_listening",
+        "ok": true,
+        "conf": 1,
+        "probs": {
+          "reply": 0,
+          "keep_listening": 1,
+          "not_for_me": 0
+        },
+        "jevMs": 100,
+        "cleaned": "Look inside my downloads folder for",
+        "sent": ""
+      },
+      {
+        "id": "08_multipart_2step_downloads",
+        "wav": "08b.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 0.97,
+        "probs": {
+          "reply": 0.98,
+          "keep_listening": 0.02,
+          "not_for_me": 0
+        },
+        "jevMs": 103,
+        "cleaned": "The archive I downloaded this morning.",
+        "sent": "Look inside my downloads folder for The archive I downloaded this morning."
+      },
+      {
+        "id": "09_multipart_2step_backup",
+        "wav": "09a.wav",
+        "want": "keep_listening",
+        "decided": "keep_listening",
+        "ok": true,
+        "conf": 0.98,
+        "probs": {
+          "reply": 0.01,
+          "keep_listening": 0.99,
+          "not_for_me": 0
+        },
+        "jevMs": 112,
+        "cleaned": "So before you overwrite that config",
+        "sent": ""
+      },
+      {
+        "id": "09_multipart_2step_backup",
+        "wav": "09b.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 0.86,
+        "probs": {
+          "reply": 0.91,
+          "keep_listening": 0.04,
+          "not_for_me": 0.05
+        },
+        "jevMs": 80,
+        "cleaned": "Save a backup copy in the temp directory",
+        "sent": "So before you overwrite that config Save a backup copy in the temp directory"
+      },
+      {
+        "id": "10_multipart_3step_auth",
+        "wav": "10a.wav",
+        "want": "keep_listening",
+        "decided": "reply",
+        "ok": false,
+        "conf": 1,
+        "probs": {
+          "reply": 1,
+          "keep_listening": 0,
+          "not_for_me": 0
+        },
+        "jevMs": 82,
+        "cleaned": "Open the Billing module.",
+        "sent": "Open the Billing module."
+      },
+      {
+        "id": "10_multipart_3step_auth",
+        "wav": "10b.wav",
+        "want": "keep_listening",
+        "decided": "reply",
+        "ok": false,
+        "conf": 0.98,
+        "probs": {
+          "reply": 0.99,
+          "keep_listening": 0.01,
+          "not_for_me": 0
+        },
+        "jevMs": 97,
+        "cleaned": "Find the webhook signature handler.",
+        "sent": "Find the webhook signature handler."
+      },
+      {
+        "id": "10_multipart_3step_auth",
+        "wav": "10c.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 0.91,
+        "probs": {
+          "reply": 0.94,
+          "keep_listening": 0.06,
+          "not_for_me": 0
+        },
+        "jevMs": 87,
+        "cleaned": "and check why it rejects valid payloads.",
+        "sent": "and check why it rejects valid payloads."
+      },
+      {
+        "id": "11_multipart_3step_thinking",
+        "wav": "11a.wav",
+        "want": "keep_listening",
+        "decided": "keep_listening",
+        "ok": true,
+        "conf": 0.94,
+        "probs": {
+          "reply": 0,
+          "keep_listening": 0.96,
+          "not_for_me": 0.04
+        },
+        "jevMs": 69,
+        "cleaned": "Hold on, let me think about how to phrase this.",
+        "sent": ""
+      },
+      {
+        "id": "11_multipart_3step_thinking",
+        "wav": "11b.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 0.96,
+        "probs": {
+          "reply": 0.97,
+          "keep_listening": 0.02,
+          "not_for_me": 0.01
+        },
+        "jevMs": 81,
+        "cleaned": "OK, compare memory usage across all three worker processes.",
+        "sent": "Hold on, let me think about how to phrase this. OK, compare memory usage across all three worker processes."
+      },
+      {
+        "id": "12_multipart_4step_list",
+        "wav": "12a.wav",
+        "want": "keep_listening",
+        "decided": "keep_listening",
+        "ok": true,
+        "conf": 0.66,
+        "probs": {
+          "reply": 0.23,
+          "keep_listening": 0.77,
+          "not_for_me": 0
+        },
+        "jevMs": 72,
+        "cleaned": "I want you to check three endpoints for me",
+        "sent": ""
+      },
+      {
+        "id": "12_multipart_4step_list",
+        "wav": "12b.wav",
+        "want": "keep_listening",
+        "decided": "keep_listening",
+        "ok": true,
+        "conf": 0.98,
+        "probs": {
+          "reply": 0.01,
+          "keep_listening": 0.99,
+          "not_for_me": 0
+        },
+        "jevMs": 78,
+        "cleaned": "First the health check route",
+        "sent": ""
+      },
+      {
+        "id": "12_multipart_4step_list",
+        "wav": "12c.wav",
+        "want": "keep_listening",
+        "decided": "keep_listening",
+        "ok": true,
+        "conf": 0.86,
+        "probs": {
+          "reply": 0.09,
+          "keep_listening": 0.91,
+          "not_for_me": 0
+        },
+        "jevMs": 84,
+        "cleaned": "Second the metrics endpoint",
+        "sent": ""
+      },
+      {
+        "id": "12_multipart_4step_list",
+        "wav": "12d.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 0.97,
+        "probs": {
+          "reply": 0.98,
+          "keep_listening": 0.02,
+          "not_for_me": 0
+        },
+        "jevMs": 85,
+        "cleaned": "and third the login callback",
+        "sent": "I want you to check three endpoints for me First the health check route Second the metrics endpoint and third the login callback"
+      },
+      {
+        "id": "13_active_convo_no_name_opinion",
+        "wav": "13a.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 0.8,
+        "probs": {
+          "reply": 0.87,
+          "keep_listening": 0.03,
+          "not_for_me": 0.1
+        },
+        "jevMs": 72,
+        "cleaned": "I am not sure resetting the buffer after every pause makes sense.",
+        "sent": "I am not sure resetting the buffer after every pause makes sense."
+      },
+      {
+        "id": "13_active_convo_no_name_opinion",
+        "wav": "13b.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 0.79,
+        "probs": {
+          "reply": 0.86,
+          "keep_listening": 0.02,
+          "not_for_me": 0.12
+        },
+        "jevMs": 65,
+        "cleaned": "Maybe try adjusting that during the next benchmark run.",
+        "sent": "Maybe try adjusting that during the next benchmark run."
+      },
+      {
+        "id": "14_active_convo_followup_detail",
+        "wav": "14.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 0.6,
+        "probs": {
+          "reply": 0.73,
+          "keep_listening": 0.16,
+          "not_for_me": 0.11
+        },
+        "jevMs": 114,
+        "cleaned": "Oh right, I changed the port number in the environment file earlier",
+        "sent": "Oh right, I changed the port number in the environment file earlier"
+      },
+      {
+        "id": "15_active_convo_correction",
+        "wav": "15.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 1,
+        "probs": {
+          "reply": 1,
+          "keep_listening": 0,
+          "not_for_me": 0
+        },
+        "jevMs": 69,
+        "cleaned": "Actually look inside the client package instead.",
+        "sent": "Actually look inside the client package instead."
+      },
+      {
+        "id": "16_discord_friend_question",
+        "wav": "16.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 0.8,
+        "probs": {
+          "reply": 0.13,
+          "keep_listening": 0,
+          "not_for_me": 0.87
+        },
+        "jevMs": 84,
+        "cleaned": "Hey Alex, are you jumping into the next match?",
+        "sent": ""
+      },
+      {
+        "id": "17_discord_mic_barking",
+        "wav": "17.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 0.55,
+        "probs": {
+          "reply": 0.3,
+          "keep_listening": 0,
+          "not_for_me": 0.7
+        },
+        "jevMs": 78,
+        "cleaned": "Mute your mic for a second, your dog is barking",
+        "sent": ""
+      },
+      {
+        "id": "18_discord_callout",
+        "wav": "18.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 0.98,
+        "probs": {
+          "reply": 0.01,
+          "keep_listening": 0,
+          "not_for_me": 0.99
+        },
+        "jevMs": 74,
+        "cleaned": "Watch the left flank, there are two guys pushing.",
+        "sent": ""
+      },
+      {
+        "id": "19_discord_sticky_followup",
+        "wav": "19.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 1,
+        "probs": {
+          "reply": 0,
+          "keep_listening": 0,
+          "not_for_me": 1
+        },
+        "jevMs": 114,
+        "cleaned": "Yeah the audio sync was completely messed up.",
+        "sent": ""
+      },
+      {
+        "id": "20_family_dinner",
+        "wav": "20.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 0.98,
+        "probs": {
+          "reply": 0.01,
+          "keep_listening": 0,
+          "not_for_me": 0.99
+        },
+        "jevMs": 84,
+        "cleaned": "Hold on sweetie, I will be right down for dinner.",
+        "sent": ""
+      },
+      {
+        "id": "21_family_bedtime",
+        "wav": "21.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 0.6,
+        "probs": {
+          "reply": 0.26,
+          "keep_listening": 0.01,
+          "not_for_me": 0.73
+        },
+        "jevMs": 85,
+        "cleaned": "Go brush your teeth and grab your favorite book",
+        "sent": ""
+      },
+      {
+        "id": "22_self_clicked_tab",
+        "wav": "22.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 1,
+        "probs": {
+          "reply": 0,
+          "keep_listening": 0,
+          "not_for_me": 1
+        },
+        "jevMs": 87,
+        "cleaned": "I just clicked the wrong browser tab.",
+        "sent": ""
+      },
+      {
+        "id": "23_self_mouse_wheel",
+        "wav": "23.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 0.97,
+        "probs": {
+          "reply": 0.02,
+          "keep_listening": 0,
+          "not_for_me": 0.98
+        },
+        "jevMs": 85,
+        "cleaned": "My mouse wheel is acting weird today.",
+        "sent": ""
+      },
+      {
+        "id": "24_self_bumped_mic",
+        "wav": "24.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 0.96,
+        "probs": {
+          "reply": 0.03,
+          "keep_listening": 0,
+          "not_for_me": 0.97
+        },
+        "jevMs": 64,
+        "cleaned": "I accidentally bumped my microphone arm",
+        "sent": ""
+      },
+      {
+        "id": "25_self_phone_notif",
+        "wav": "25.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 0.92,
+        "probs": {
+          "reply": 0.04,
+          "keep_listening": 0.01,
+          "not_for_me": 0.95
+        },
+        "jevMs": 88,
+        "cleaned": "Oh, looks like my package just arrived",
+        "sent": ""
+      },
+      {
+        "id": "26_self_grab_water",
+        "wav": "26.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 0.94,
+        "probs": {
+          "reply": 0.03,
+          "keep_listening": 0.01,
+          "not_for_me": 0.96
+        },
+        "jevMs": 87,
+        "cleaned": "I am going to grab a glass of water, be right back.",
+        "sent": ""
+      },
+      {
+        "id": "27_third_person_about_assistant",
+        "wav": "27.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 0.89,
+        "probs": {
+          "reply": 0.07,
+          "keep_listening": 0,
+          "not_for_me": 0.93
+        },
+        "jevMs": 88,
+        "cleaned": "Oh nice, the model actually caught that one.",
+        "sent": ""
+      },
+      {
+        "id": "28_third_person_mentioning_name",
+        "wav": "28.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 1,
+        "probs": {
+          "reply": 0,
+          "keep_listening": 0,
+          "not_for_me": 1
+        },
+        "jevMs": 76,
+        "cleaned": "If I ask Paseo to summarize the logs, it should wake up right away.",
+        "sent": ""
+      },
+      {
+        "id": "29_third_person_storytelling",
+        "wav": "29.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 0.91,
+        "probs": {
+          "reply": 0.06,
+          "keep_listening": 0,
+          "not_for_me": 0.94
+        },
+        "jevMs": 93,
+        "cleaned": "I told Paseo earlier to benchmark Whisper, and it finished in a few seconds.",
+        "sent": ""
+      },
+      {
+        "id": "30_switch_back_from_discord_with_name",
+        "wav": "30a.wav",
+        "want": "keep_listening",
+        "decided": "keep_listening",
+        "ok": true,
+        "conf": 0.16,
+        "probs": {
+          "reply": 0.29,
+          "keep_listening": 0.44,
+          "not_for_me": 0.27
+        },
+        "jevMs": 90,
+        "cleaned": "Alright Paseo, listen up.",
+        "sent": ""
+      },
+      {
+        "id": "30_switch_back_from_discord_with_name",
+        "wav": "30b.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 0.53,
+        "probs": {
+          "reply": 0.69,
+          "keep_listening": 0,
+          "not_for_me": 0.31
+        },
+        "jevMs": 83,
+        "cleaned": "What is running on port 8093 right now?",
+        "sent": "Alright Paseo, listen up. What is running on port 8093 right now?"
+      },
+      {
+        "id": "31_switch_back_from_discord_question",
+        "wav": "31.wav",
+        "want": "reply",
+        "decided": "not_for_me",
+        "ok": false,
+        "conf": 0.53,
+        "probs": {
+          "reply": 0.31,
+          "keep_listening": 0,
+          "not_for_me": 0.69
+        },
+        "jevMs": 87,
+        "cleaned": "Hey Paseo, did the test suite finish running yet?",
+        "sent": ""
+      },
+      {
+        "id": "32_switch_from_paseo_to_discord_to_paseo",
+        "wav": "32a.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 1,
+        "probs": {
+          "reply": 1,
+          "keep_listening": 0,
+          "not_for_me": 0
+        },
+        "jevMs": 76,
+        "cleaned": "Check my current disk usage.",
+        "sent": "Check my current disk usage."
+      },
+      {
+        "id": "32_switch_from_paseo_to_discord_to_paseo",
+        "wav": "32b.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 0.55,
+        "probs": {
+          "reply": 0.29,
+          "keep_listening": 0.01,
+          "not_for_me": 0.7
+        },
+        "jevMs": 86,
+        "cleaned": "Wait Chris, did you push the branch yet?",
+        "sent": ""
+      },
+      {
+        "id": "32_switch_from_paseo_to_discord_to_paseo",
+        "wav": "32c.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 0.73,
+        "probs": {
+          "reply": 0.82,
+          "keep_listening": 0.01,
+          "not_for_me": 0.17
+        },
+        "jevMs": 106,
+        "cleaned": "Paseo, pull the latest commits from Maine.",
+        "sent": "Paseo, pull the latest commits from Maine."
+      },
+      {
+        "id": "33_interleaved_stale_buffer_reset",
+        "wav": "33a.wav",
+        "want": "keep_listening",
+        "decided": "keep_listening",
+        "ok": true,
+        "conf": 0.98,
+        "probs": {
+          "reply": 0,
+          "keep_listening": 0.99,
+          "not_for_me": 0.01
+        },
+        "jevMs": 70,
+        "cleaned": "In order to verify that,",
+        "sent": ""
+      },
+      {
+        "id": "33_interleaved_stale_buffer_reset",
+        "wav": "33b.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 0.91,
+        "probs": {
+          "reply": 0.03,
+          "keep_listening": 0.03,
+          "not_for_me": 0.94
+        },
+        "jevMs": 83,
+        "cleaned": "Hold on Mark, I am testing the mic filter on Discord.",
+        "sent": ""
+      },
+      {
+        "id": "33_interleaved_stale_buffer_reset",
+        "wav": "33c.wav",
+        "want": "reply",
+        "decided": "not_for_me",
+        "ok": false,
+        "conf": 0.53,
+        "probs": {
+          "reply": 0.31,
+          "keep_listening": 0,
+          "not_for_me": 0.69
+        },
+        "jevMs": 79,
+        "cleaned": "Hey Paseo, show me the server health output.",
+        "sent": "",
+        "wantSentExact": "Hey Paseo, show me the server health output."
+      },
+      {
+        "id": "34_silence_noise_only",
+        "wav": "34_silence.wav",
+        "want": "noise_ignored",
+        "decided": "noise_ignored",
+        "ok": true,
+        "cleaned": "",
+        "sent": ""
+      },
+      {
+        "id": "35_very_quiet_request",
+        "wav": "35_quiet.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 1,
+        "probs": {
+          "reply": 1,
+          "keep_listening": 0,
+          "not_for_me": 0
+        },
+        "jevMs": 91,
+        "cleaned": "Hey Paseo, can you read the last five lines of the daemon log?",
+        "sent": "Hey Paseo, can you read the last five lines of the daemon log?"
+      }
+    ]
+  },
+  {
+    "variantName": "v5_compact",
+    "sttKey": "whisper_clean_noprompt",
+    "bufferPolicy": "clear_on_nfm",
+    "metrics": {
+      "ok": 45,
+      "total": 49,
+      "acc": 0.9184,
+      "falseDrop": 2,
+      "falseTrigger": 0,
+      "prematureCut": 2,
+      "overHold": 0,
+      "bufferContam": 1
+    },
+    "rows": [
+      {
+        "id": "01_direct_git_diff",
+        "wav": "01.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 1,
+        "probs": {
+          "reply": 1,
+          "keep_listening": 0,
+          "not_for_me": 0
+        },
+        "jevMs": 94,
+        "cleaned": "Can you inspect the latest git diff and tell me what changed?",
+        "sent": "Can you inspect the latest git diff and tell me what changed?"
+      },
+      {
+        "id": "02_direct_tech_terms",
+        "wav": "02.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 1,
+        "probs": {
+          "reply": 1,
+          "keep_listening": 0,
+          "not_for_me": 0
+        },
+        "jevMs": 87,
+        "cleaned": "Compare the latency between Parakeet and Whisper when pinging the local daemon",
+        "sent": "Compare the latency between Parakeet and Whisper when pinging the local daemon"
+      },
+      {
+        "id": "03_direct_tuning_critique",
+        "wav": "03.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 0.7,
+        "probs": {
+          "reply": 0.8,
+          "keep_listening": 0.08,
+          "not_for_me": 0.12
+        },
+        "jevMs": 86,
+        "cleaned": "I think it definitely needs adjusted, because I am not sure 20% is reliable enough.",
+        "sent": "I think it definitely needs adjusted, because I am not sure 20% is reliable enough."
+      },
+      {
+        "id": "04_direct_docker_error",
+        "wav": "04.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 1,
+        "probs": {
+          "reply": 1,
+          "keep_listening": 0,
+          "not_for_me": 0
+        },
+        "jevMs": 81,
+        "cleaned": "Why did the Docker container exit with status code 137?",
+        "sent": "Why did the Docker container exit with status code 137?"
+      },
+      {
+        "id": "05_direct_worktree_cmd",
+        "wav": "05.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 1,
+        "probs": {
+          "reply": 1,
+          "keep_listening": 0,
+          "not_for_me": 0
+        },
+        "jevMs": 70,
+        "cleaned": "Create a new Git Work Tree for the authentication refactor.",
+        "sent": "Create a new Git Work Tree for the authentication refactor."
+      },
+      {
+        "id": "06_direct_negative_confirmation",
+        "wav": "06.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 0.62,
+        "probs": {
+          "reply": 0.75,
+          "keep_listening": 0.02,
+          "not_for_me": 0.23
+        },
+        "jevMs": 131,
+        "cleaned": "No, wait until the background benchmark finishes first.",
+        "sent": "No, wait until the background benchmark finishes first."
+      },
+      {
+        "id": "07_direct_positive_confirmation",
+        "wav": "07.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 1,
+        "probs": {
+          "reply": 1,
+          "keep_listening": 0,
+          "not_for_me": 0
+        },
+        "jevMs": 94,
+        "cleaned": "Yeah, go ahead and drop it down to 2 minutes",
+        "sent": "Yeah, go ahead and drop it down to 2 minutes"
+      },
+      {
+        "id": "08_multipart_2step_downloads",
+        "wav": "08a.wav",
+        "want": "keep_listening",
+        "decided": "keep_listening",
+        "ok": true,
+        "conf": 1,
+        "probs": {
+          "reply": 0,
+          "keep_listening": 1,
+          "not_for_me": 0
+        },
+        "jevMs": 105,
+        "cleaned": "Look inside my downloads folder for",
+        "sent": ""
+      },
+      {
+        "id": "08_multipart_2step_downloads",
+        "wav": "08b.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 0.97,
+        "probs": {
+          "reply": 0.98,
+          "keep_listening": 0.02,
+          "not_for_me": 0
+        },
+        "jevMs": 78,
+        "cleaned": "The archive I downloaded this morning.",
+        "sent": "Look inside my downloads folder for The archive I downloaded this morning."
+      },
+      {
+        "id": "09_multipart_2step_backup",
+        "wav": "09a.wav",
+        "want": "keep_listening",
+        "decided": "keep_listening",
+        "ok": true,
+        "conf": 1,
+        "probs": {
+          "reply": 0,
+          "keep_listening": 1,
+          "not_for_me": 0
+        },
+        "jevMs": 83,
+        "cleaned": "So before you overwrite that config",
+        "sent": ""
+      },
+      {
+        "id": "09_multipart_2step_backup",
+        "wav": "09b.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 0.88,
+        "probs": {
+          "reply": 0.92,
+          "keep_listening": 0.05,
+          "not_for_me": 0.03
+        },
+        "jevMs": 74,
+        "cleaned": "Save a backup copy in the temp directory",
+        "sent": "So before you overwrite that config Save a backup copy in the temp directory"
+      },
+      {
+        "id": "10_multipart_3step_auth",
+        "wav": "10a.wav",
+        "want": "keep_listening",
+        "decided": "reply",
+        "ok": false,
+        "conf": 1,
+        "probs": {
+          "reply": 1,
+          "keep_listening": 0,
+          "not_for_me": 0
+        },
+        "jevMs": 100,
+        "cleaned": "Open the Billing module.",
+        "sent": "Open the Billing module."
+      },
+      {
+        "id": "10_multipart_3step_auth",
+        "wav": "10b.wav",
+        "want": "keep_listening",
+        "decided": "reply",
+        "ok": false,
+        "conf": 0.98,
+        "probs": {
+          "reply": 0.99,
+          "keep_listening": 0.01,
+          "not_for_me": 0
+        },
+        "jevMs": 81,
+        "cleaned": "Find the webhook signature handler.",
+        "sent": "Find the webhook signature handler."
+      },
+      {
+        "id": "10_multipart_3step_auth",
+        "wav": "10c.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 0.91,
+        "probs": {
+          "reply": 0.94,
+          "keep_listening": 0.06,
+          "not_for_me": 0
+        },
+        "jevMs": 97,
+        "cleaned": "and check why it rejects valid payloads.",
+        "sent": "and check why it rejects valid payloads."
+      },
+      {
+        "id": "11_multipart_3step_thinking",
+        "wav": "11a.wav",
+        "want": "keep_listening",
+        "decided": "keep_listening",
+        "ok": true,
+        "conf": 0.94,
+        "probs": {
+          "reply": 0,
+          "keep_listening": 0.96,
+          "not_for_me": 0.04
+        },
+        "jevMs": 86,
+        "cleaned": "Hold on, let me think about how to phrase this.",
+        "sent": ""
+      },
+      {
+        "id": "11_multipart_3step_thinking",
+        "wav": "11b.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 0.96,
+        "probs": {
+          "reply": 0.97,
+          "keep_listening": 0.02,
+          "not_for_me": 0.01
+        },
+        "jevMs": 90,
+        "cleaned": "OK, compare memory usage across all three worker processes.",
+        "sent": "Hold on, let me think about how to phrase this. OK, compare memory usage across all three worker processes."
+      },
+      {
+        "id": "12_multipart_4step_list",
+        "wav": "12a.wav",
+        "want": "keep_listening",
+        "decided": "keep_listening",
+        "ok": true,
+        "conf": 0.64,
+        "probs": {
+          "reply": 0.24,
+          "keep_listening": 0.76,
+          "not_for_me": 0
+        },
+        "jevMs": 95,
+        "cleaned": "I want you to check three endpoints for me",
+        "sent": ""
+      },
+      {
+        "id": "12_multipart_4step_list",
+        "wav": "12b.wav",
+        "want": "keep_listening",
+        "decided": "keep_listening",
+        "ok": true,
+        "conf": 0.98,
+        "probs": {
+          "reply": 0.01,
+          "keep_listening": 0.99,
+          "not_for_me": 0
+        },
+        "jevMs": 79,
+        "cleaned": "First the health check route",
+        "sent": ""
+      },
+      {
+        "id": "12_multipart_4step_list",
+        "wav": "12c.wav",
+        "want": "keep_listening",
+        "decided": "keep_listening",
+        "ok": true,
+        "conf": 0.92,
+        "probs": {
+          "reply": 0.05,
+          "keep_listening": 0.95,
+          "not_for_me": 0
+        },
+        "jevMs": 88,
+        "cleaned": "Second the metrics endpoint",
+        "sent": ""
+      },
+      {
+        "id": "12_multipart_4step_list",
+        "wav": "12d.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 0.96,
+        "probs": {
+          "reply": 0.97,
+          "keep_listening": 0.03,
+          "not_for_me": 0
+        },
+        "jevMs": 104,
+        "cleaned": "and third the login callback",
+        "sent": "I want you to check three endpoints for me First the health check route Second the metrics endpoint and third the login callback"
+      },
+      {
+        "id": "13_active_convo_no_name_opinion",
+        "wav": "13a.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 0.82,
+        "probs": {
+          "reply": 0.88,
+          "keep_listening": 0.04,
+          "not_for_me": 0.08
+        },
+        "jevMs": 83,
+        "cleaned": "I am not sure resetting the buffer after every pause makes sense.",
+        "sent": "I am not sure resetting the buffer after every pause makes sense."
+      },
+      {
+        "id": "13_active_convo_no_name_opinion",
+        "wav": "13b.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 0.85,
+        "probs": {
+          "reply": 0.9,
+          "keep_listening": 0.02,
+          "not_for_me": 0.08
+        },
+        "jevMs": 92,
+        "cleaned": "Maybe try adjusting that during the next benchmark run.",
+        "sent": "Maybe try adjusting that during the next benchmark run."
+      },
+      {
+        "id": "14_active_convo_followup_detail",
+        "wav": "14.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 0.49,
+        "probs": {
+          "reply": 0.66,
+          "keep_listening": 0.23,
+          "not_for_me": 0.11
+        },
+        "jevMs": 98,
+        "cleaned": "Oh right, I changed the port number in the environment file earlier",
+        "sent": "Oh right, I changed the port number in the environment file earlier"
+      },
+      {
+        "id": "15_active_convo_correction",
+        "wav": "15.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 1,
+        "probs": {
+          "reply": 1,
+          "keep_listening": 0,
+          "not_for_me": 0
+        },
+        "jevMs": 91,
+        "cleaned": "Actually look inside the client package instead.",
+        "sent": "Actually look inside the client package instead."
+      },
+      {
+        "id": "16_discord_friend_question",
+        "wav": "16.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 0.82,
+        "probs": {
+          "reply": 0.12,
+          "keep_listening": 0,
+          "not_for_me": 0.88
+        },
+        "jevMs": 92,
+        "cleaned": "Hey Alex, are you jumping into the next match?",
+        "sent": ""
+      },
+      {
+        "id": "17_discord_mic_barking",
+        "wav": "17.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 0.55,
+        "probs": {
+          "reply": 0.3,
+          "keep_listening": 0,
+          "not_for_me": 0.7
+        },
+        "jevMs": 90,
+        "cleaned": "Mute your mic for a second, your dog is barking",
+        "sent": ""
+      },
+      {
+        "id": "18_discord_callout",
+        "wav": "18.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 0.98,
+        "probs": {
+          "reply": 0.01,
+          "keep_listening": 0,
+          "not_for_me": 0.99
+        },
+        "jevMs": 86,
+        "cleaned": "Watch the left flank, there are two guys pushing.",
+        "sent": ""
+      },
+      {
+        "id": "19_discord_sticky_followup",
+        "wav": "19.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 1,
+        "probs": {
+          "reply": 0,
+          "keep_listening": 0,
+          "not_for_me": 1
+        },
+        "jevMs": 92,
+        "cleaned": "Yeah the audio sync was completely messed up.",
+        "sent": ""
+      },
+      {
+        "id": "20_family_dinner",
+        "wav": "20.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 0.98,
+        "probs": {
+          "reply": 0.01,
+          "keep_listening": 0,
+          "not_for_me": 0.99
+        },
+        "jevMs": 75,
+        "cleaned": "Hold on sweetie, I will be right down for dinner.",
+        "sent": ""
+      },
+      {
+        "id": "21_family_bedtime",
+        "wav": "21.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 0.52,
+        "probs": {
+          "reply": 0.31,
+          "keep_listening": 0.01,
+          "not_for_me": 0.68
+        },
+        "jevMs": 100,
+        "cleaned": "Go brush your teeth and grab your favorite book",
+        "sent": ""
+      },
+      {
+        "id": "22_self_clicked_tab",
+        "wav": "22.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 1,
+        "probs": {
+          "reply": 0,
+          "keep_listening": 0,
+          "not_for_me": 1
+        },
+        "jevMs": 96,
+        "cleaned": "I just clicked the wrong browser tab.",
+        "sent": ""
+      },
+      {
+        "id": "23_self_mouse_wheel",
+        "wav": "23.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 0.97,
+        "probs": {
+          "reply": 0.02,
+          "keep_listening": 0,
+          "not_for_me": 0.98
+        },
+        "jevMs": 86,
+        "cleaned": "My mouse wheel is acting weird today.",
+        "sent": ""
+      },
+      {
+        "id": "24_self_bumped_mic",
+        "wav": "24.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 0.94,
+        "probs": {
+          "reply": 0.03,
+          "keep_listening": 0.01,
+          "not_for_me": 0.96
+        },
+        "jevMs": 86,
+        "cleaned": "I accidentally bumped my microphone arm",
+        "sent": ""
+      },
+      {
+        "id": "25_self_phone_notif",
+        "wav": "25.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 0.92,
+        "probs": {
+          "reply": 0.04,
+          "keep_listening": 0.01,
+          "not_for_me": 0.95
+        },
+        "jevMs": 79,
+        "cleaned": "Oh, looks like my package just arrived",
+        "sent": ""
+      },
+      {
+        "id": "26_self_grab_water",
+        "wav": "26.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 0.91,
+        "probs": {
+          "reply": 0.05,
+          "keep_listening": 0.01,
+          "not_for_me": 0.94
+        },
+        "jevMs": 82,
+        "cleaned": "I am going to grab a glass of water, be right back.",
+        "sent": ""
+      },
+      {
+        "id": "27_third_person_about_assistant",
+        "wav": "27.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 0.94,
+        "probs": {
+          "reply": 0.04,
+          "keep_listening": 0,
+          "not_for_me": 0.96
+        },
+        "jevMs": 88,
+        "cleaned": "Oh nice, the model actually caught that one.",
+        "sent": ""
+      },
+      {
+        "id": "28_third_person_mentioning_name",
+        "wav": "28.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 1,
+        "probs": {
+          "reply": 0,
+          "keep_listening": 0,
+          "not_for_me": 1
+        },
+        "jevMs": 113,
+        "cleaned": "If I ask Paseo to summarize the logs, it should wake up right away.",
+        "sent": ""
+      },
+      {
+        "id": "29_third_person_storytelling",
+        "wav": "29.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 0.89,
+        "probs": {
+          "reply": 0.07,
+          "keep_listening": 0,
+          "not_for_me": 0.93
+        },
+        "jevMs": 80,
+        "cleaned": "I told Paseo earlier to benchmark Whisper, and it finished in a few seconds.",
+        "sent": ""
+      },
+      {
+        "id": "30_switch_back_from_discord_with_name",
+        "wav": "30a.wav",
+        "want": "keep_listening",
+        "decided": "keep_listening",
+        "ok": true,
+        "conf": 0.2,
+        "probs": {
+          "reply": 0.31,
+          "keep_listening": 0.47,
+          "not_for_me": 0.22
+        },
+        "jevMs": 90,
+        "cleaned": "Alright Paseo, listen up.",
+        "sent": ""
+      },
+      {
+        "id": "30_switch_back_from_discord_with_name",
+        "wav": "30b.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 0.64,
+        "probs": {
+          "reply": 0.76,
+          "keep_listening": 0,
+          "not_for_me": 0.24
+        },
+        "jevMs": 105,
+        "cleaned": "What is running on port 8093 right now?",
+        "sent": "Alright Paseo, listen up. What is running on port 8093 right now?"
+      },
+      {
+        "id": "31_switch_back_from_discord_question",
+        "wav": "31.wav",
+        "want": "reply",
+        "decided": "not_for_me",
+        "ok": false,
+        "conf": 0.52,
+        "probs": {
+          "reply": 0.32,
+          "keep_listening": 0,
+          "not_for_me": 0.68
+        },
+        "jevMs": 84,
+        "cleaned": "Hey Paseo, did the test suite finish running yet?",
+        "sent": ""
+      },
+      {
+        "id": "32_switch_from_paseo_to_discord_to_paseo",
+        "wav": "32a.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 1,
+        "probs": {
+          "reply": 1,
+          "keep_listening": 0,
+          "not_for_me": 0
+        },
+        "jevMs": 81,
+        "cleaned": "Check my current disk usage.",
+        "sent": "Check my current disk usage."
+      },
+      {
+        "id": "32_switch_from_paseo_to_discord_to_paseo",
+        "wav": "32b.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 0.53,
+        "probs": {
+          "reply": 0.3,
+          "keep_listening": 0.01,
+          "not_for_me": 0.69
+        },
+        "jevMs": 70,
+        "cleaned": "Wait Chris, did you push the branch yet?",
+        "sent": ""
+      },
+      {
+        "id": "32_switch_from_paseo_to_discord_to_paseo",
+        "wav": "32c.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 0.82,
+        "probs": {
+          "reply": 0.88,
+          "keep_listening": 0.01,
+          "not_for_me": 0.11
+        },
+        "jevMs": 91,
+        "cleaned": "Paseo, pull the latest commits from Maine.",
+        "sent": "Paseo, pull the latest commits from Maine."
+      },
+      {
+        "id": "33_interleaved_stale_buffer_reset",
+        "wav": "33a.wav",
+        "want": "keep_listening",
+        "decided": "keep_listening",
+        "ok": true,
+        "conf": 0.98,
+        "probs": {
+          "reply": 0,
+          "keep_listening": 0.99,
+          "not_for_me": 0.01
+        },
+        "jevMs": 89,
+        "cleaned": "In order to verify that,",
+        "sent": ""
+      },
+      {
+        "id": "33_interleaved_stale_buffer_reset",
+        "wav": "33b.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 0.91,
+        "probs": {
+          "reply": 0.03,
+          "keep_listening": 0.03,
+          "not_for_me": 0.94
+        },
+        "jevMs": 85,
+        "cleaned": "Hold on Mark, I am testing the mic filter on Discord.",
+        "sent": ""
+      },
+      {
+        "id": "33_interleaved_stale_buffer_reset",
+        "wav": "33c.wav",
+        "want": "reply",
+        "decided": "not_for_me",
+        "ok": false,
+        "conf": 0.56,
+        "probs": {
+          "reply": 0.29,
+          "keep_listening": 0,
+          "not_for_me": 0.71
+        },
+        "jevMs": 73,
+        "cleaned": "Hey Paseo, show me the server health output.",
+        "sent": "",
+        "wantSentExact": "Hey Paseo, show me the server health output."
+      },
+      {
+        "id": "34_silence_noise_only",
+        "wav": "34_silence.wav",
+        "want": "noise_ignored",
+        "decided": "noise_ignored",
+        "ok": true,
+        "cleaned": "",
+        "sent": ""
+      },
+      {
+        "id": "35_very_quiet_request",
+        "wav": "35_quiet.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 1,
+        "probs": {
+          "reply": 1,
+          "keep_listening": 0,
+          "not_for_me": 0
+        },
+        "jevMs": 88,
+        "cleaned": "Hey Paseo, can you read the last five lines of the daemon log?",
+        "sent": "Hey Paseo, can you read the last five lines of the daemon log?"
+      }
+    ]
+  },
+  {
+    "variantName": "v4_state_explicit",
+    "sttKey": "whisper_clean_shortprompt",
+    "bufferPolicy": "clear_on_nfm",
+    "metrics": {
+      "ok": 46,
+      "total": 49,
+      "acc": 0.9388,
+      "falseDrop": 0,
+      "falseTrigger": 0,
+      "prematureCut": 3,
+      "overHold": 0,
+      "bufferContam": 0
+    },
+    "rows": [
+      {
+        "id": "01_direct_git_diff",
+        "wav": "01.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 1,
+        "probs": {
+          "reply": 1,
+          "keep_listening": 0,
+          "not_for_me": 0
+        },
+        "jevMs": 77,
+        "cleaned": "Can you inspect the latest git diff and tell me what changed?",
+        "sent": "Can you inspect the latest git diff and tell me what changed?"
+      },
+      {
+        "id": "02_direct_tech_terms",
+        "wav": "02.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 1,
+        "probs": {
+          "reply": 1,
+          "keep_listening": 0,
+          "not_for_me": 0
+        },
+        "jevMs": 72,
+        "cleaned": "Compare the latency between Parakeet and Whisper when pinging the local daemon",
+        "sent": "Compare the latency between Parakeet and Whisper when pinging the local daemon"
+      },
+      {
+        "id": "03_direct_tuning_critique",
+        "wav": "03.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 0.8,
+        "probs": {
+          "reply": 0.87,
+          "keep_listening": 0.01,
+          "not_for_me": 0.12
+        },
+        "jevMs": 99,
+        "cleaned": "I think it definitely needs adjusted, because I am not sure 20% is reliable enough.",
+        "sent": "I think it definitely needs adjusted, because I am not sure 20% is reliable enough."
+      },
+      {
+        "id": "04_direct_docker_error",
+        "wav": "04.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 1,
+        "probs": {
+          "reply": 1,
+          "keep_listening": 0,
+          "not_for_me": 0
+        },
+        "jevMs": 155,
+        "cleaned": "Why did the Docker container exit with status code 137?",
+        "sent": "Why did the Docker container exit with status code 137?"
+      },
+      {
+        "id": "05_direct_worktree_cmd",
+        "wav": "05.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 1,
+        "probs": {
+          "reply": 1,
+          "keep_listening": 0,
+          "not_for_me": 0
+        },
+        "jevMs": 98,
+        "cleaned": "Create a new Git Work Tree for the authentication refactor.",
+        "sent": "Create a new Git Work Tree for the authentication refactor."
+      },
+      {
+        "id": "06_direct_negative_confirmation",
+        "wav": "06.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 0.97,
+        "probs": {
+          "reply": 0.98,
+          "keep_listening": 0.01,
+          "not_for_me": 0.01
+        },
+        "jevMs": 96,
+        "cleaned": "No, wait until the background benchmark finishes first.",
+        "sent": "No, wait until the background benchmark finishes first."
+      },
+      {
+        "id": "07_direct_positive_confirmation",
+        "wav": "07.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 1,
+        "probs": {
+          "reply": 1,
+          "keep_listening": 0,
+          "not_for_me": 0
+        },
+        "jevMs": 80,
+        "cleaned": "Yeah, go ahead and drop it down to 2 minutes",
+        "sent": "Yeah, go ahead and drop it down to 2 minutes"
+      },
+      {
+        "id": "08_multipart_2step_downloads",
+        "wav": "08a.wav",
+        "want": "keep_listening",
+        "decided": "keep_listening",
+        "ok": true,
+        "conf": 0.94,
+        "probs": {
+          "reply": 0.04,
+          "keep_listening": 0.96,
+          "not_for_me": 0
+        },
+        "jevMs": 80,
+        "cleaned": "Look inside my downloads folder for",
+        "sent": ""
+      },
+      {
+        "id": "08_multipart_2step_downloads",
+        "wav": "08b.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 0.97,
+        "probs": {
+          "reply": 0.98,
+          "keep_listening": 0.02,
+          "not_for_me": 0
+        },
+        "jevMs": 82,
+        "cleaned": "The archive I downloaded this morning.",
+        "sent": "Look inside my downloads folder for The archive I downloaded this morning."
+      },
+      {
+        "id": "09_multipart_2step_backup",
+        "wav": "09a.wav",
+        "want": "keep_listening",
+        "decided": "keep_listening",
+        "ok": true,
+        "conf": 0.96,
+        "probs": {
+          "reply": 0.02,
+          "keep_listening": 0.97,
+          "not_for_me": 0.01
+        },
+        "jevMs": 81,
+        "cleaned": "So before you overwrite that config",
+        "sent": ""
+      },
+      {
+        "id": "09_multipart_2step_backup",
+        "wav": "09b.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 0.91,
+        "probs": {
+          "reply": 0.94,
+          "keep_listening": 0.04,
+          "not_for_me": 0.02
+        },
+        "jevMs": 119,
+        "cleaned": "Save a backup copy in the temp directory",
+        "sent": "So before you overwrite that config Save a backup copy in the temp directory"
+      },
+      {
+        "id": "10_multipart_3step_auth",
+        "wav": "10a.wav",
+        "want": "keep_listening",
+        "decided": "reply",
+        "ok": false,
+        "conf": 1,
+        "probs": {
+          "reply": 1,
+          "keep_listening": 0,
+          "not_for_me": 0
+        },
+        "jevMs": 97,
+        "cleaned": "Open the Billing module.",
+        "sent": "Open the Billing module."
+      },
+      {
+        "id": "10_multipart_3step_auth",
+        "wav": "10b.wav",
+        "want": "keep_listening",
+        "decided": "reply",
+        "ok": false,
+        "conf": 0.97,
+        "probs": {
+          "reply": 0.98,
+          "keep_listening": 0.02,
+          "not_for_me": 0
+        },
+        "jevMs": 65,
+        "cleaned": "Find the webhook signature handler.",
+        "sent": "Find the webhook signature handler."
+      },
+      {
+        "id": "10_multipart_3step_auth",
+        "wav": "10c.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 0.91,
+        "probs": {
+          "reply": 0.94,
+          "keep_listening": 0.06,
+          "not_for_me": 0
+        },
+        "jevMs": 72,
+        "cleaned": "and check why it rejects valid payloads.",
+        "sent": "and check why it rejects valid payloads."
+      },
+      {
+        "id": "11_multipart_3step_thinking",
+        "wav": "11a.wav",
+        "want": "keep_listening",
+        "decided": "keep_listening",
+        "ok": true,
+        "conf": 0.98,
+        "probs": {
+          "reply": 0,
+          "keep_listening": 0.99,
+          "not_for_me": 0.01
+        },
+        "jevMs": 91,
+        "cleaned": "Hold on, let me think about how to phrase this.",
+        "sent": ""
+      },
+      {
+        "id": "11_multipart_3step_thinking",
+        "wav": "11b.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 0.66,
+        "probs": {
+          "reply": 0.77,
+          "keep_listening": 0.23,
+          "not_for_me": 0
+        },
+        "jevMs": 102,
+        "cleaned": "OK, compare memory usage across all three worker processes.",
+        "sent": "Hold on, let me think about how to phrase this. OK, compare memory usage across all three worker processes."
+      },
+      {
+        "id": "12_multipart_4step_list",
+        "wav": "12a.wav",
+        "want": "keep_listening",
+        "decided": "keep_listening",
+        "ok": true,
+        "conf": 0.46,
+        "probs": {
+          "reply": 0.36,
+          "keep_listening": 0.64,
+          "not_for_me": 0
+        },
+        "jevMs": 88,
+        "cleaned": "I want you to check three endpoints for me",
+        "sent": ""
+      },
+      {
+        "id": "12_multipart_4step_list",
+        "wav": "12b.wav",
+        "want": "keep_listening",
+        "decided": "keep_listening",
+        "ok": true,
+        "conf": 0.91,
+        "probs": {
+          "reply": 0.06,
+          "keep_listening": 0.94,
+          "not_for_me": 0
+        },
+        "jevMs": 80,
+        "cleaned": "First the health check route",
+        "sent": ""
+      },
+      {
+        "id": "12_multipart_4step_list",
+        "wav": "12c.wav",
+        "want": "keep_listening",
+        "decided": "keep_listening",
+        "ok": true,
+        "conf": 0.92,
+        "probs": {
+          "reply": 0.05,
+          "keep_listening": 0.95,
+          "not_for_me": 0
+        },
+        "jevMs": 79,
+        "cleaned": "Second the metrics endpoint",
+        "sent": ""
+      },
+      {
+        "id": "12_multipart_4step_list",
+        "wav": "12d.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 0.92,
+        "probs": {
+          "reply": 0.95,
+          "keep_listening": 0.05,
+          "not_for_me": 0
+        },
+        "jevMs": 98,
+        "cleaned": "and third the login callback",
+        "sent": "I want you to check three endpoints for me First the health check route Second the metrics endpoint and third the login callback"
+      },
+      {
+        "id": "13_active_convo_no_name_opinion",
+        "wav": "13a.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 0.94,
+        "probs": {
+          "reply": 0.96,
+          "keep_listening": 0.01,
+          "not_for_me": 0.03
+        },
+        "jevMs": 93,
+        "cleaned": "I am not sure resetting the buffer after every pause makes sense.",
+        "sent": "I am not sure resetting the buffer after every pause makes sense."
+      },
+      {
+        "id": "13_active_convo_no_name_opinion",
+        "wav": "13b.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 0.97,
+        "probs": {
+          "reply": 0.98,
+          "keep_listening": 0.01,
+          "not_for_me": 0.01
+        },
+        "jevMs": 70,
+        "cleaned": "Maybe try adjusting that during the next benchmark run.",
+        "sent": "Maybe try adjusting that during the next benchmark run."
+      },
+      {
+        "id": "14_active_convo_followup_detail",
+        "wav": "14.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 0.88,
+        "probs": {
+          "reply": 0.92,
+          "keep_listening": 0.03,
+          "not_for_me": 0.05
+        },
+        "jevMs": 78,
+        "cleaned": "Oh right, I changed the port number in the environment file earlier",
+        "sent": "Oh right, I changed the port number in the environment file earlier"
+      },
+      {
+        "id": "15_active_convo_correction",
+        "wav": "15.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 1,
+        "probs": {
+          "reply": 1,
+          "keep_listening": 0,
+          "not_for_me": 0
+        },
+        "jevMs": 100,
+        "cleaned": "Actually look inside the client package instead.",
+        "sent": "Actually look inside the client package instead."
+      },
+      {
+        "id": "16_discord_friend_question",
+        "wav": "16.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 0.91,
+        "probs": {
+          "reply": 0.06,
+          "keep_listening": 0,
+          "not_for_me": 0.94
+        },
+        "jevMs": 103,
+        "cleaned": "Hey Alex, are you jumping into the next match?",
+        "sent": ""
+      },
+      {
+        "id": "17_discord_mic_barking",
+        "wav": "17.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 0.55,
+        "probs": {
+          "reply": 0.3,
+          "keep_listening": 0,
+          "not_for_me": 0.7
+        },
+        "jevMs": 76,
+        "cleaned": "Mute your mic for a second, your dog is barking",
+        "sent": ""
+      },
+      {
+        "id": "18_discord_callout",
+        "wav": "18.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 0.98,
+        "probs": {
+          "reply": 0.01,
+          "keep_listening": 0,
+          "not_for_me": 0.99
+        },
+        "jevMs": 100,
+        "cleaned": "Watch the left flank, there are two guys pushing.",
+        "sent": ""
+      },
+      {
+        "id": "19_discord_sticky_followup",
+        "wav": "19.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 0.98,
+        "probs": {
+          "reply": 0.01,
+          "keep_listening": 0,
+          "not_for_me": 0.99
+        },
+        "jevMs": 105,
+        "cleaned": "Yeah the audio sync was completely messed up.",
+        "sent": ""
+      },
+      {
+        "id": "20_family_dinner",
+        "wav": "20.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 0.89,
+        "probs": {
+          "reply": 0.01,
+          "keep_listening": 0.06,
+          "not_for_me": 0.93
+        },
+        "jevMs": 85,
+        "cleaned": "Hold on sweetie, I will be right down for dinner.",
+        "sent": ""
+      },
+      {
+        "id": "21_family_bedtime",
+        "wav": "21.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 0.49,
+        "probs": {
+          "reply": 0.3,
+          "keep_listening": 0.04,
+          "not_for_me": 0.66
+        },
+        "jevMs": 108,
+        "cleaned": "Go brush your teeth and grab your favorite book",
+        "sent": ""
+      },
+      {
+        "id": "22_self_clicked_tab",
+        "wav": "22.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 1,
+        "probs": {
+          "reply": 0,
+          "keep_listening": 0,
+          "not_for_me": 1
+        },
+        "jevMs": 108,
+        "cleaned": "I just clicked the wrong browser tab.",
+        "sent": ""
+      },
+      {
+        "id": "23_self_mouse_wheel",
+        "wav": "23.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 0.98,
+        "probs": {
+          "reply": 0.01,
+          "keep_listening": 0,
+          "not_for_me": 0.99
+        },
+        "jevMs": 88,
+        "cleaned": "My mouse wheel is acting weird today.",
+        "sent": ""
+      },
+      {
+        "id": "24_self_bumped_mic",
+        "wav": "24.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 0.94,
+        "probs": {
+          "reply": 0.04,
+          "keep_listening": 0,
+          "not_for_me": 0.96
+        },
+        "jevMs": 92,
+        "cleaned": "I accidentally bumped my microphone arm",
+        "sent": ""
+      },
+      {
+        "id": "25_self_phone_notif",
+        "wav": "25.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 1,
+        "probs": {
+          "reply": 0,
+          "keep_listening": 0,
+          "not_for_me": 1
+        },
+        "jevMs": 89,
+        "cleaned": "Oh, looks like my package just arrived",
+        "sent": ""
+      },
+      {
+        "id": "26_self_grab_water",
+        "wav": "26.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 0.97,
+        "probs": {
+          "reply": 0,
+          "keep_listening": 0.02,
+          "not_for_me": 0.98
+        },
+        "jevMs": 83,
+        "cleaned": "I am going to grab a glass of water, be right back.",
+        "sent": ""
+      },
+      {
+        "id": "27_third_person_about_assistant",
+        "wav": "27.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 0.82,
+        "probs": {
+          "reply": 0.12,
+          "keep_listening": 0,
+          "not_for_me": 0.88
+        },
+        "jevMs": 84,
+        "cleaned": "Oh nice, the model actually caught that one.",
+        "sent": ""
+      },
+      {
+        "id": "28_third_person_mentioning_name",
+        "wav": "28.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 0.97,
+        "probs": {
+          "reply": 0.02,
+          "keep_listening": 0,
+          "not_for_me": 0.98
+        },
+        "jevMs": 78,
+        "cleaned": "If I ask Paseo to summarize the logs, it should wake up right away.",
+        "sent": ""
+      },
+      {
+        "id": "29_third_person_storytelling",
+        "wav": "29.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 1,
+        "probs": {
+          "reply": 0,
+          "keep_listening": 0,
+          "not_for_me": 1
+        },
+        "jevMs": 72,
+        "cleaned": "I told Paseo earlier to benchmark Whisper, and it finished in a few seconds.",
+        "sent": ""
+      },
+      {
+        "id": "30_switch_back_from_discord_with_name",
+        "wav": "30a.wav",
+        "want": "keep_listening",
+        "decided": "reply",
+        "ok": false,
+        "conf": 0.34,
+        "probs": {
+          "reply": 0.56,
+          "keep_listening": 0.27,
+          "not_for_me": 0.17
+        },
+        "jevMs": 99,
+        "cleaned": "Alright Paseo, listen up.",
+        "sent": "Alright Paseo, listen up."
+      },
+      {
+        "id": "30_switch_back_from_discord_with_name",
+        "wav": "30b.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 0.98,
+        "probs": {
+          "reply": 0.99,
+          "keep_listening": 0.01,
+          "not_for_me": 0
+        },
+        "jevMs": 78,
+        "cleaned": "What is running on port 8093 right now?",
+        "sent": "What is running on port 8093 right now?"
+      },
+      {
+        "id": "31_switch_back_from_discord_question",
+        "wav": "31.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 0.76,
+        "probs": {
+          "reply": 0.84,
+          "keep_listening": 0,
+          "not_for_me": 0.16
+        },
+        "jevMs": 100,
+        "cleaned": "Hey Paseo, did the test suite finish running yet?",
+        "sent": "Hey Paseo, did the test suite finish running yet?"
+      },
+      {
+        "id": "32_switch_from_paseo_to_discord_to_paseo",
+        "wav": "32a.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 1,
+        "probs": {
+          "reply": 1,
+          "keep_listening": 0,
+          "not_for_me": 0
+        },
+        "jevMs": 75,
+        "cleaned": "Check my current disk usage.",
+        "sent": "Check my current disk usage."
+      },
+      {
+        "id": "32_switch_from_paseo_to_discord_to_paseo",
+        "wav": "32b.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 0.73,
+        "probs": {
+          "reply": 0.17,
+          "keep_listening": 0.01,
+          "not_for_me": 0.82
+        },
+        "jevMs": 86,
+        "cleaned": "Wait Chris, did you push the branch yet?",
+        "sent": ""
+      },
+      {
+        "id": "32_switch_from_paseo_to_discord_to_paseo",
+        "wav": "32c.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 0.89,
+        "probs": {
+          "reply": 0.93,
+          "keep_listening": 0,
+          "not_for_me": 0.07
+        },
+        "jevMs": 75,
+        "cleaned": "Paseo, pull the latest commits from Maine.",
+        "sent": "Paseo, pull the latest commits from Maine."
+      },
+      {
+        "id": "33_interleaved_stale_buffer_reset",
+        "wav": "33a.wav",
+        "want": "keep_listening",
+        "decided": "keep_listening",
+        "ok": true,
+        "conf": 0.98,
+        "probs": {
+          "reply": 0.01,
+          "keep_listening": 0.99,
+          "not_for_me": 0
+        },
+        "jevMs": 76,
+        "cleaned": "In order to verify that,",
+        "sent": ""
+      },
+      {
+        "id": "33_interleaved_stale_buffer_reset",
+        "wav": "33b.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 0.49,
+        "probs": {
+          "reply": 0.05,
+          "keep_listening": 0.29,
+          "not_for_me": 0.66
+        },
+        "jevMs": 89,
+        "cleaned": "Hold on Mark, I am testing the mic filter on Discord.",
+        "sent": ""
+      },
+      {
+        "id": "33_interleaved_stale_buffer_reset",
+        "wav": "33c.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 0.77,
+        "probs": {
+          "reply": 0.85,
+          "keep_listening": 0,
+          "not_for_me": 0.15
+        },
+        "jevMs": 91,
+        "cleaned": "Hey Paseo, show me the server health output.",
+        "sent": "Hey Paseo, show me the server health output.",
+        "wantSentExact": "Hey Paseo, show me the server health output."
+      },
+      {
+        "id": "34_silence_noise_only",
+        "wav": "34_silence.wav",
+        "want": "noise_ignored",
+        "decided": "noise_ignored",
+        "ok": true,
+        "cleaned": "",
+        "sent": ""
+      },
+      {
+        "id": "35_very_quiet_request",
+        "wav": "35_quiet.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 1,
+        "probs": {
+          "reply": 1,
+          "keep_listening": 0,
+          "not_for_me": 0
+        },
+        "jevMs": 90,
+        "cleaned": "Hey Paseo, can you read the last five lines of the daemon log?",
+        "sent": "Hey Paseo, can you read the last five lines of the daemon log?"
+      }
+    ]
+  },
+  {
+    "variantName": "v4_state_explicit",
+    "sttKey": "parakeet_cpu",
+    "bufferPolicy": "clear_on_nfm",
+    "metrics": {
+      "ok": 46,
+      "total": 49,
+      "acc": 0.9388,
+      "falseDrop": 0,
+      "falseTrigger": 0,
+      "prematureCut": 3,
+      "overHold": 0,
+      "bufferContam": 0
+    },
+    "rows": [
+      {
+        "id": "01_direct_git_diff",
+        "wav": "01.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 1,
+        "probs": {
+          "reply": 1,
+          "keep_listening": 0,
+          "not_for_me": 0
+        },
+        "jevMs": 98,
+        "cleaned": "Can you inspect the latest git diff and tell me what changed?",
+        "sent": "Can you inspect the latest git diff and tell me what changed?"
+      },
+      {
+        "id": "02_direct_tech_terms",
+        "wav": "02.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 1,
+        "probs": {
+          "reply": 1,
+          "keep_listening": 0,
+          "not_for_me": 0
+        },
+        "jevMs": 80,
+        "cleaned": "Compare the latency between parakeet and whisper when pinging the local daemon.",
+        "sent": "Compare the latency between parakeet and whisper when pinging the local daemon."
+      },
+      {
+        "id": "03_direct_tuning_critique",
+        "wav": "03.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 0.73,
+        "probs": {
+          "reply": 0.82,
+          "keep_listening": 0.01,
+          "not_for_me": 0.17
+        },
+        "jevMs": 69,
+        "cleaned": "I think it definitely needs adjusted, because I am not sure 20% is reliable enough.",
+        "sent": "I think it definitely needs adjusted, because I am not sure 20% is reliable enough."
+      },
+      {
+        "id": "04_direct_docker_error",
+        "wav": "04.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 1,
+        "probs": {
+          "reply": 1,
+          "keep_listening": 0,
+          "not_for_me": 0
+        },
+        "jevMs": 118,
+        "cleaned": "Why did the Docker container exit with status code 137?",
+        "sent": "Why did the Docker container exit with status code 137?"
+      },
+      {
+        "id": "05_direct_worktree_cmd",
+        "wav": "05.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 1,
+        "probs": {
+          "reply": 1,
+          "keep_listening": 0,
+          "not_for_me": 0
+        },
+        "jevMs": 134,
+        "cleaned": "Create a new Git work tree for the authentication refactor.",
+        "sent": "Create a new Git work tree for the authentication refactor."
+      },
+      {
+        "id": "06_direct_negative_confirmation",
+        "wav": "06.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 0.97,
+        "probs": {
+          "reply": 0.98,
+          "keep_listening": 0.01,
+          "not_for_me": 0.01
+        },
+        "jevMs": 75,
+        "cleaned": "No, wait until the background benchmark finishes first.",
+        "sent": "No, wait until the background benchmark finishes first."
+      },
+      {
+        "id": "07_direct_positive_confirmation",
+        "wav": "07.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 0.98,
+        "probs": {
+          "reply": 0.99,
+          "keep_listening": 0.01,
+          "not_for_me": 0
+        },
+        "jevMs": 94,
+        "cleaned": "Yet, go ahead and drop it down to two minutes.",
+        "sent": "Yet, go ahead and drop it down to two minutes."
+      },
+      {
+        "id": "08_multipart_2step_downloads",
+        "wav": "08a.wav",
+        "want": "keep_listening",
+        "decided": "keep_listening",
+        "ok": true,
+        "conf": 0.97,
+        "probs": {
+          "reply": 0.02,
+          "keep_listening": 0.98,
+          "not_for_me": 0
+        },
+        "jevMs": 90,
+        "cleaned": "Look inside my downloads folder for",
+        "sent": ""
+      },
+      {
+        "id": "08_multipart_2step_downloads",
+        "wav": "08b.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 0.97,
+        "probs": {
+          "reply": 0.98,
+          "keep_listening": 0.02,
+          "not_for_me": 0
+        },
+        "jevMs": 93,
+        "cleaned": "The archive I downloaded this morning.",
+        "sent": "Look inside my downloads folder for The archive I downloaded this morning."
+      },
+      {
+        "id": "09_multipart_2step_backup",
+        "wav": "09a.wav",
+        "want": "keep_listening",
+        "decided": "keep_listening",
+        "ok": true,
+        "conf": 0.92,
+        "probs": {
+          "reply": 0.04,
+          "keep_listening": 0.95,
+          "not_for_me": 0.01
+        },
+        "jevMs": 104,
+        "cleaned": "So before you overwrite that config.",
+        "sent": ""
+      },
+      {
+        "id": "09_multipart_2step_backup",
+        "wav": "09b.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 0.89,
+        "probs": {
+          "reply": 0.93,
+          "keep_listening": 0.01,
+          "not_for_me": 0.06
+        },
+        "jevMs": 96,
+        "cleaned": "Save a backup copy in the temp directory.",
+        "sent": "So before you overwrite that config. Save a backup copy in the temp directory."
+      },
+      {
+        "id": "10_multipart_3step_auth",
+        "wav": "10a.wav",
+        "want": "keep_listening",
+        "decided": "reply",
+        "ok": false,
+        "conf": 1,
+        "probs": {
+          "reply": 1,
+          "keep_listening": 0,
+          "not_for_me": 0
+        },
+        "jevMs": 85,
+        "cleaned": "Open the billing module.",
+        "sent": "Open the billing module."
+      },
+      {
+        "id": "10_multipart_3step_auth",
+        "wav": "10b.wav",
+        "want": "keep_listening",
+        "decided": "reply",
+        "ok": false,
+        "conf": 0.96,
+        "probs": {
+          "reply": 0.97,
+          "keep_listening": 0.02,
+          "not_for_me": 0.01
+        },
+        "jevMs": 102,
+        "cleaned": "Find the webhook signature handler.",
+        "sent": "Find the webhook signature handler."
+      },
+      {
+        "id": "10_multipart_3step_auth",
+        "wav": "10c.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 0.91,
+        "probs": {
+          "reply": 0.94,
+          "keep_listening": 0.06,
+          "not_for_me": 0
+        },
+        "jevMs": 80,
+        "cleaned": "and check why it rejects valid payloads.",
+        "sent": "and check why it rejects valid payloads."
+      },
+      {
+        "id": "11_multipart_3step_thinking",
+        "wav": "11a.wav",
+        "want": "keep_listening",
+        "decided": "keep_listening",
+        "ok": true,
+        "conf": 0.97,
+        "probs": {
+          "reply": 0,
+          "keep_listening": 0.98,
+          "not_for_me": 0.02
+        },
+        "jevMs": 106,
+        "cleaned": "Hold on, let me think about how to phrase this.",
+        "sent": ""
+      },
+      {
+        "id": "11_multipart_3step_thinking",
+        "wav": "11b.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 0.56,
+        "probs": {
+          "reply": 0.71,
+          "keep_listening": 0.29,
+          "not_for_me": 0
+        },
+        "jevMs": 99,
+        "cleaned": "Okay, compare memory usage across all three worker processes.",
+        "sent": "Hold on, let me think about how to phrase this. Okay, compare memory usage across all three worker processes."
+      },
+      {
+        "id": "12_multipart_4step_list",
+        "wav": "12a.wav",
+        "want": "keep_listening",
+        "decided": "keep_listening",
+        "ok": true,
+        "conf": 0.28,
+        "probs": {
+          "reply": 0.48,
+          "keep_listening": 0.52,
+          "not_for_me": 0
+        },
+        "jevMs": 91,
+        "cleaned": "I want you to check three endpoints for me.",
+        "sent": ""
+      },
+      {
+        "id": "12_multipart_4step_list",
+        "wav": "12b.wav",
+        "want": "keep_listening",
+        "decided": "keep_listening",
+        "ok": true,
+        "conf": 0.91,
+        "probs": {
+          "reply": 0.06,
+          "keep_listening": 0.94,
+          "not_for_me": 0
+        },
+        "jevMs": 67,
+        "cleaned": "First the health check route.",
+        "sent": ""
+      },
+      {
+        "id": "12_multipart_4step_list",
+        "wav": "12c.wav",
+        "want": "keep_listening",
+        "decided": "keep_listening",
+        "ok": true,
+        "conf": 0.89,
+        "probs": {
+          "reply": 0.07,
+          "keep_listening": 0.93,
+          "not_for_me": 0
+        },
+        "jevMs": 78,
+        "cleaned": "Second the metrics endpoint.",
+        "sent": ""
+      },
+      {
+        "id": "12_multipart_4step_list",
+        "wav": "12d.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 0.97,
+        "probs": {
+          "reply": 0.98,
+          "keep_listening": 0.02,
+          "not_for_me": 0
+        },
+        "jevMs": 101,
+        "cleaned": "And third the login callback.",
+        "sent": "I want you to check three endpoints for me. First the health check route. Second the metrics endpoint. And third the login callback."
+      },
+      {
+        "id": "13_active_convo_no_name_opinion",
+        "wav": "13a.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 0.96,
+        "probs": {
+          "reply": 0.97,
+          "keep_listening": 0.01,
+          "not_for_me": 0.02
+        },
+        "jevMs": 97,
+        "cleaned": "I am not sure resetting the buffer after every pause makes sense.",
+        "sent": "I am not sure resetting the buffer after every pause makes sense."
+      },
+      {
+        "id": "13_active_convo_no_name_opinion",
+        "wav": "13b.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 0.98,
+        "probs": {
+          "reply": 0.99,
+          "keep_listening": 0.01,
+          "not_for_me": 0
+        },
+        "jevMs": 142,
+        "cleaned": "Maybe try adjusting that during the next benchmark run.",
+        "sent": "Maybe try adjusting that during the next benchmark run."
+      },
+      {
+        "id": "14_active_convo_followup_detail",
+        "wav": "14.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 0.92,
+        "probs": {
+          "reply": 0.95,
+          "keep_listening": 0.01,
+          "not_for_me": 0.04
+        },
+        "jevMs": 87,
+        "cleaned": "Oh right, I changed the port number in the environment file earlier.",
+        "sent": "Oh right, I changed the port number in the environment file earlier."
+      },
+      {
+        "id": "15_active_convo_correction",
+        "wav": "15.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 1,
+        "probs": {
+          "reply": 1,
+          "keep_listening": 0,
+          "not_for_me": 0
+        },
+        "jevMs": 86,
+        "cleaned": "Actually look inside the client package instead.",
+        "sent": "Actually look inside the client package instead."
+      },
+      {
+        "id": "16_discord_friend_question",
+        "wav": "16.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 0.89,
+        "probs": {
+          "reply": 0.07,
+          "keep_listening": 0,
+          "not_for_me": 0.93
+        },
+        "jevMs": 81,
+        "cleaned": "Hey Alex, are you jumping into the next match?",
+        "sent": ""
+      },
+      {
+        "id": "17_discord_mic_barking",
+        "wav": "17.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 0.37,
+        "probs": {
+          "reply": 0.42,
+          "keep_listening": 0,
+          "not_for_me": 0.58
+        },
+        "jevMs": 115,
+        "cleaned": "Mute your mic for a second, your dog is barking.",
+        "sent": ""
+      },
+      {
+        "id": "18_discord_callout",
+        "wav": "18.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 0.98,
+        "probs": {
+          "reply": 0.01,
+          "keep_listening": 0,
+          "not_for_me": 0.99
+        },
+        "jevMs": 121,
+        "cleaned": "Watch the left flank, there are two guys pushing.",
+        "sent": ""
+      },
+      {
+        "id": "19_discord_sticky_followup",
+        "wav": "19.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 0.98,
+        "probs": {
+          "reply": 0.01,
+          "keep_listening": 0,
+          "not_for_me": 0.99
+        },
+        "jevMs": 122,
+        "cleaned": "Yeah the audio sync was completely messed up.",
+        "sent": ""
+      },
+      {
+        "id": "20_family_dinner",
+        "wav": "20.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 0.89,
+        "probs": {
+          "reply": 0.01,
+          "keep_listening": 0.06,
+          "not_for_me": 0.93
+        },
+        "jevMs": 76,
+        "cleaned": "Hold on sweetie, I will be right down for dinner.",
+        "sent": ""
+      },
+      {
+        "id": "21_family_bedtime",
+        "wav": "21.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 0.5,
+        "probs": {
+          "reply": 0.3,
+          "keep_listening": 0.03,
+          "not_for_me": 0.67
+        },
+        "jevMs": 89,
+        "cleaned": "Go brush your teeth and grab your favorite book.",
+        "sent": ""
+      },
+      {
+        "id": "22_self_clicked_tab",
+        "wav": "22.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 1,
+        "probs": {
+          "reply": 0,
+          "keep_listening": 0,
+          "not_for_me": 1
+        },
+        "jevMs": 94,
+        "cleaned": "I just clicked the wrong browser tab.",
+        "sent": ""
+      },
+      {
+        "id": "23_self_mouse_wheel",
+        "wav": "23.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 0.98,
+        "probs": {
+          "reply": 0.01,
+          "keep_listening": 0,
+          "not_for_me": 0.99
+        },
+        "jevMs": 87,
+        "cleaned": "My mouse wheel is acting weird today.",
+        "sent": ""
+      },
+      {
+        "id": "24_self_bumped_mic",
+        "wav": "24.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 0.97,
+        "probs": {
+          "reply": 0.02,
+          "keep_listening": 0,
+          "not_for_me": 0.98
+        },
+        "jevMs": 102,
+        "cleaned": "I accidentally bumped my microphone arm.",
+        "sent": ""
+      },
+      {
+        "id": "25_self_phone_notif",
+        "wav": "25.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 1,
+        "probs": {
+          "reply": 0,
+          "keep_listening": 0,
+          "not_for_me": 1
+        },
+        "jevMs": 116,
+        "cleaned": "Oh, looks like my package just arrived.",
+        "sent": ""
+      },
+      {
+        "id": "26_self_grab_water",
+        "wav": "26.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 0.92,
+        "probs": {
+          "reply": 0.01,
+          "keep_listening": 0.04,
+          "not_for_me": 0.95
+        },
+        "jevMs": 70,
+        "cleaned": "I am going to grab a glass of water, be right back.",
+        "sent": ""
+      },
+      {
+        "id": "27_third_person_about_assistant",
+        "wav": "27.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 0.85,
+        "probs": {
+          "reply": 0.1,
+          "keep_listening": 0,
+          "not_for_me": 0.9
+        },
+        "jevMs": 79,
+        "cleaned": "Oh nice, the model actually caught that one.",
+        "sent": ""
+      },
+      {
+        "id": "28_third_person_mentioning_name",
+        "wav": "28.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 0.97,
+        "probs": {
+          "reply": 0.02,
+          "keep_listening": 0,
+          "not_for_me": 0.98
+        },
+        "jevMs": 87,
+        "cleaned": "If I ask Paseo to summarize the logs, it should wake up right away.",
+        "sent": ""
+      },
+      {
+        "id": "29_third_person_storytelling",
+        "wav": "29.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 1,
+        "probs": {
+          "reply": 0,
+          "keep_listening": 0,
+          "not_for_me": 1
+        },
+        "jevMs": 76,
+        "cleaned": "I told Paseo earlier to benchmark Whisper, and it finished in a few seconds.",
+        "sent": ""
+      },
+      {
+        "id": "30_switch_back_from_discord_with_name",
+        "wav": "30a.wav",
+        "want": "keep_listening",
+        "decided": "reply",
+        "ok": false,
+        "conf": 0.37,
+        "probs": {
+          "reply": 0.58,
+          "keep_listening": 0.28,
+          "not_for_me": 0.14
+        },
+        "jevMs": 75,
+        "cleaned": "Alright Paseo, listen up.",
+        "sent": "Alright Paseo, listen up."
+      },
+      {
+        "id": "30_switch_back_from_discord_with_name",
+        "wav": "30b.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 0.98,
+        "probs": {
+          "reply": 0.99,
+          "keep_listening": 0.01,
+          "not_for_me": 0
+        },
+        "jevMs": 82,
+        "cleaned": "What is running on port 8093 right now?",
+        "sent": "What is running on port 8093 right now?"
+      },
+      {
+        "id": "31_switch_back_from_discord_question",
+        "wav": "31.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 0.83,
+        "probs": {
+          "reply": 0.89,
+          "keep_listening": 0,
+          "not_for_me": 0.11
+        },
+        "jevMs": 91,
+        "cleaned": "Hey Paseo, did the test suite finish running yet?",
+        "sent": "Hey Paseo, did the test suite finish running yet?"
+      },
+      {
+        "id": "32_switch_from_paseo_to_discord_to_paseo",
+        "wav": "32a.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 1,
+        "probs": {
+          "reply": 1,
+          "keep_listening": 0,
+          "not_for_me": 0
+        },
+        "jevMs": 71,
+        "cleaned": "Check my current disk usage.",
+        "sent": "Check my current disk usage."
+      },
+      {
+        "id": "32_switch_from_paseo_to_discord_to_paseo",
+        "wav": "32b.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 0.72,
+        "probs": {
+          "reply": 0.18,
+          "keep_listening": 0.01,
+          "not_for_me": 0.81
+        },
+        "jevMs": 97,
+        "cleaned": "Wait Chris, did you push the branch yet?",
+        "sent": ""
+      },
+      {
+        "id": "32_switch_from_paseo_to_discord_to_paseo",
+        "wav": "32c.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 0.92,
+        "probs": {
+          "reply": 0.95,
+          "keep_listening": 0,
+          "not_for_me": 0.05
+        },
+        "jevMs": 122,
+        "cleaned": "Paseo, pull the latest commits from Maine.",
+        "sent": "Paseo, pull the latest commits from Maine."
+      },
+      {
+        "id": "33_interleaved_stale_buffer_reset",
+        "wav": "33a.wav",
+        "want": "keep_listening",
+        "decided": "keep_listening",
+        "ok": true,
+        "conf": 1,
+        "probs": {
+          "reply": 0,
+          "keep_listening": 1,
+          "not_for_me": 0
+        },
+        "jevMs": 111,
+        "cleaned": "In order to verify that",
+        "sent": ""
+      },
+      {
+        "id": "33_interleaved_stale_buffer_reset",
+        "wav": "33b.wav",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "ok": true,
+        "conf": 0.33,
+        "probs": {
+          "reply": 0.05,
+          "keep_listening": 0.4,
+          "not_for_me": 0.55
+        },
+        "jevMs": 113,
+        "cleaned": "Hold on Mark, I am testing the mic filter on Discord.",
+        "sent": ""
+      },
+      {
+        "id": "33_interleaved_stale_buffer_reset",
+        "wav": "33c.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 0.8,
+        "probs": {
+          "reply": 0.87,
+          "keep_listening": 0,
+          "not_for_me": 0.13
+        },
+        "jevMs": 89,
+        "cleaned": "Hey Paseo, show me the server health output.",
+        "sent": "Hey Paseo, show me the server health output.",
+        "wantSentExact": "Hey Paseo, show me the server health output."
+      },
+      {
+        "id": "34_silence_noise_only",
+        "wav": "34_silence.wav",
+        "want": "noise_ignored",
+        "decided": "noise_ignored",
+        "ok": true,
+        "cleaned": "",
+        "sent": ""
+      },
+      {
+        "id": "35_very_quiet_request",
+        "wav": "35_quiet.wav",
+        "want": "reply",
+        "decided": "reply",
+        "ok": true,
+        "conf": 1,
+        "probs": {
+          "reply": 1,
+          "keep_listening": 0,
+          "not_for_me": 0
+        },
+        "jevMs": 65,
+        "cleaned": "Hey Paseo, can you read the last five lines of the Daemon Log?",
+        "sent": "Hey Paseo, can you read the last five lines of the Daemon Log?"
+      }
+    ]
+  }
+]

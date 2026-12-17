@@ -1,0 +1,596 @@
+{
+  "whisper_clean_noprompt": {
+    "01.wav": {
+      "text": "Can you inspect the latest git diff and tell me what changed?",
+      "ms": 201
+    },
+    "02.wav": {
+      "text": "Compare the latency between Parakeet and Whisper when pinging the local daemon",
+      "ms": 77
+    },
+    "03.wav": {
+      "text": "I think it definitely needs adjusted, because I am not sure 20% is reliable enough.",
+      "ms": 83
+    },
+    "04.wav": {
+      "text": "Why did the Docker container exit with status code 137?",
+      "ms": 69
+    },
+    "05.wav": {
+      "text": "Create a new Git Work Tree for the authentication refactor.",
+      "ms": 69
+    },
+    "06.wav": {
+      "text": "No, wait until the background benchmark finishes first.",
+      "ms": 65
+    },
+    "07.wav": {
+      "text": "Yeah, go ahead and drop it down to 2 minutes",
+      "ms": 65
+    },
+    "08a.wav": {
+      "text": "Look inside my downloads folder for",
+      "ms": 57
+    },
+    "08b.wav": {
+      "text": "The archive I downloaded this morning.",
+      "ms": 60
+    },
+    "09a.wav": {
+      "text": "So before you overwrite that config",
+      "ms": 60
+    },
+    "09b.wav": {
+      "text": "Save a backup copy in the temp directory",
+      "ms": 61
+    },
+    "10a.wav": {
+      "text": "Open the Billing module.",
+      "ms": 56
+    },
+    "10b.wav": {
+      "text": "Find the webhook signature handler.",
+      "ms": 61
+    },
+    "10c.wav": {
+      "text": "and check why it rejects valid payloads.",
+      "ms": 66
+    },
+    "11a.wav": {
+      "text": "Hold on, let me think about how to phrase this.",
+      "ms": 69
+    },
+    "11b.wav": {
+      "text": "OK, compare memory usage across all three worker processes.",
+      "ms": 67
+    },
+    "12a.wav": {
+      "text": "I want you to check three endpoints for me",
+      "ms": 81
+    },
+    "12b.wav": {
+      "text": "First the health check route",
+      "ms": 54
+    },
+    "12c.wav": {
+      "text": "Second the metrics endpoint",
+      "ms": 53
+    },
+    "12d.wav": {
+      "text": "and third the login callback",
+      "ms": 57
+    },
+    "13a.wav": {
+      "text": "I am not sure resetting the buffer after every pause makes sense.",
+      "ms": 73
+    },
+    "13b.wav": {
+      "text": "Maybe try adjusting that during the next benchmark run.",
+      "ms": 65
+    },
+    "14.wav": {
+      "text": "Oh right, I changed the port number in the environment file earlier",
+      "ms": 73
+    },
+    "15.wav": {
+      "text": "Actually look inside the client package instead.",
+      "ms": 65
+    },
+    "16.wav": {
+      "text": "Hey Alex, are you jumping into the next match?",
+      "ms": 67
+    },
+    "17.wav": {
+      "text": "Mute your mic for a second, your dog is barking",
+      "ms": 73
+    },
+    "18.wav": {
+      "text": "Watch the left flank, there are two guys pushing.",
+      "ms": 68
+    },
+    "19.wav": {
+      "text": "Yeah the audio sync was completely messed up.",
+      "ms": 64
+    },
+    "20.wav": {
+      "text": "Hold on sweetie, I will be right down for dinner.",
+      "ms": 66
+    },
+    "21.wav": {
+      "text": "Go brush your teeth and grab your favorite book",
+      "ms": 63
+    },
+    "22.wav": {
+      "text": "I just clicked the wrong browser tab.",
+      "ms": 59
+    },
+    "23.wav": {
+      "text": "My mouse wheel is acting weird today.",
+      "ms": 64
+    },
+    "24.wav": {
+      "text": "I accidentally bumped my microphone arm",
+      "ms": 59
+    },
+    "25.wav": {
+      "text": "Oh, looks like my package just arrived",
+      "ms": 63
+    },
+    "26.wav": {
+      "text": "I am going to grab a glass of water, be right back.",
+      "ms": 72
+    },
+    "27.wav": {
+      "text": "Oh nice, the model actually caught that one.",
+      "ms": 67
+    },
+    "28.wav": {
+      "text": "If I ask Paseo to summarize the logs, it should wake up right away.",
+      "ms": 83
+    },
+    "29.wav": {
+      "text": "I told Paseo earlier to benchmark Whisper, and it finished in a few seconds.",
+      "ms": 86
+    },
+    "30a.wav": {
+      "text": "Alright Paseo, listen up.",
+      "ms": 63
+    },
+    "30b.wav": {
+      "text": "What is running on port 8093 right now?",
+      "ms": 68
+    },
+    "31.wav": {
+      "text": "Hey Paseo, did the test suite finish running yet?",
+      "ms": 72
+    },
+    "32a.wav": {
+      "text": "Check my current disk usage.",
+      "ms": 58
+    },
+    "32b.wav": {
+      "text": "Wait Chris, did you push the branch yet?",
+      "ms": 65
+    },
+    "32c.wav": {
+      "text": "Paseo, pull the latest commits from Maine.",
+      "ms": 70
+    },
+    "33a.wav": {
+      "text": "In order to verify that,",
+      "ms": 59
+    },
+    "33b.wav": {
+      "text": "Hold on Mark, I am testing the mic filter on Discord.",
+      "ms": 71
+    },
+    "33c.wav": {
+      "text": "Hey Paseo, show me the server health output.",
+      "ms": 74
+    },
+    "34_silence.wav": {
+      "text": "Thank you.",
+      "ms": 53
+    },
+    "35_quiet.wav": {
+      "text": "Hey Paseo, can you read the last five lines of the daemon log?",
+      "ms": 81
+    }
+  },
+  "whisper_clean_shortprompt": {
+    "01.wav": {
+      "text": "Can you inspect the latest git diff and tell me what changed?",
+      "ms": 204
+    },
+    "02.wav": {
+      "text": "Compare the latency between Parakeet and Whisper when pinging the local daemon",
+      "ms": 79
+    },
+    "03.wav": {
+      "text": "I think it definitely needs adjusted, because I am not sure 20% is reliable enough.",
+      "ms": 82
+    },
+    "04.wav": {
+      "text": "Why did the Docker container exit with status code 137?",
+      "ms": 71
+    },
+    "05.wav": {
+      "text": "Create a new Git Work Tree for the authentication refactor.",
+      "ms": 72
+    },
+    "06.wav": {
+      "text": "No, wait until the background benchmark finishes first.",
+      "ms": 67
+    },
+    "07.wav": {
+      "text": "Yeah, go ahead and drop it down to 2 minutes",
+      "ms": 68
+    },
+    "08a.wav": {
+      "text": "Look inside my downloads folder for",
+      "ms": 58
+    },
+    "08b.wav": {
+      "text": "The archive I downloaded this morning.",
+      "ms": 61
+    },
+    "09a.wav": {
+      "text": "So before you overwrite that config",
+      "ms": 60
+    },
+    "09b.wav": {
+      "text": "Save a backup copy in the temp directory",
+      "ms": 62
+    },
+    "10a.wav": {
+      "text": "Open the Billing module.",
+      "ms": 58
+    },
+    "10b.wav": {
+      "text": "Find the webhook signature handler.",
+      "ms": 63
+    },
+    "10c.wav": {
+      "text": "and check why it rejects valid payloads.",
+      "ms": 65
+    },
+    "11a.wav": {
+      "text": "Hold on, let me think about how to phrase this.",
+      "ms": 68
+    },
+    "11b.wav": {
+      "text": "OK, compare memory usage across all three worker processes.",
+      "ms": 69
+    },
+    "12a.wav": {
+      "text": "I want you to check three endpoints for me",
+      "ms": 64
+    },
+    "12b.wav": {
+      "text": "First the health check route",
+      "ms": 55
+    },
+    "12c.wav": {
+      "text": "Second the metrics endpoint",
+      "ms": 53
+    },
+    "12d.wav": {
+      "text": "and third the login callback",
+      "ms": 57
+    },
+    "13a.wav": {
+      "text": "I am not sure resetting the buffer after every pause makes sense.",
+      "ms": 73
+    },
+    "13b.wav": {
+      "text": "Maybe try adjusting that during the next benchmark run.",
+      "ms": 79
+    },
+    "14.wav": {
+      "text": "Oh right, I changed the port number in the environment file earlier",
+      "ms": 71
+    },
+    "15.wav": {
+      "text": "Actually look inside the client package instead.",
+      "ms": 62
+    },
+    "16.wav": {
+      "text": "Hey Alex, are you jumping into the next match?",
+      "ms": 64
+    },
+    "17.wav": {
+      "text": "Mute your mic for a second, your dog is barking",
+      "ms": 68
+    },
+    "18.wav": {
+      "text": "Watch the left flank, there are two guys pushing.",
+      "ms": 68
+    },
+    "19.wav": {
+      "text": "Yeah the audio sync was completely messed up.",
+      "ms": 65
+    },
+    "20.wav": {
+      "text": "Hold on sweetie, I will be right down for dinner.",
+      "ms": 70
+    },
+    "21.wav": {
+      "text": "Go brush your teeth and grab your favorite book",
+      "ms": 64
+    },
+    "22.wav": {
+      "text": "I just clicked the wrong browser tab.",
+      "ms": 62
+    },
+    "23.wav": {
+      "text": "My mouse wheel is acting weird today.",
+      "ms": 61
+    },
+    "24.wav": {
+      "text": "I accidentally bumped my microphone arm",
+      "ms": 67
+    },
+    "25.wav": {
+      "text": "Oh, looks like my package just arrived",
+      "ms": 63
+    },
+    "26.wav": {
+      "text": "I am going to grab a glass of water, be right back.",
+      "ms": 73
+    },
+    "27.wav": {
+      "text": "Oh nice, the model actually caught that one.",
+      "ms": 65
+    },
+    "28.wav": {
+      "text": "If I ask Paseo to summarize the logs, it should wake up right away.",
+      "ms": 82
+    },
+    "29.wav": {
+      "text": "I told Paseo earlier to benchmark Whisper, and it finished in a few seconds.",
+      "ms": 83
+    },
+    "30a.wav": {
+      "text": "Alright Paseo, listen up.",
+      "ms": 60
+    },
+    "30b.wav": {
+      "text": "What is running on port 8093 right now?",
+      "ms": 66
+    },
+    "31.wav": {
+      "text": "Hey Paseo, did the test suite finish running yet?",
+      "ms": 72
+    },
+    "32a.wav": {
+      "text": "Check my current disk usage.",
+      "ms": 57
+    },
+    "32b.wav": {
+      "text": "Wait Chris, did you push the branch yet?",
+      "ms": 65
+    },
+    "32c.wav": {
+      "text": "Paseo, pull the latest commits from Maine.",
+      "ms": 67
+    },
+    "33a.wav": {
+      "text": "In order to verify that,",
+      "ms": 57
+    },
+    "33b.wav": {
+      "text": "Hold on Mark, I am testing the mic filter on Discord.",
+      "ms": 72
+    },
+    "33c.wav": {
+      "text": "Hey Paseo, show me the server health output.",
+      "ms": 68
+    },
+    "34_silence.wav": {
+      "text": "Thank you.",
+      "ms": 51
+    },
+    "35_quiet.wav": {
+      "text": "Hey Paseo, can you read the last five lines of the daemon log?",
+      "ms": 80
+    }
+  },
+  "parakeet_cpu": {
+    "01.wav": {
+      "text": "Can you inspect the latest git diff and tell me what changed?",
+      "ms": 117
+    },
+    "02.wav": {
+      "text": "Compare the latency between parakeet and whisper when pinging the local daemon.",
+      "ms": 133
+    },
+    "03.wav": {
+      "text": "I think it definitely needs adjusted, because I am not sure 20% is reliable enough.",
+      "ms": 151
+    },
+    "04.wav": {
+      "text": "Why did the Docker container exit with status code 137?",
+      "ms": 107
+    },
+    "05.wav": {
+      "text": "Create a new Git work tree for the authentication refactor.",
+      "ms": 111
+    },
+    "06.wav": {
+      "text": "No, wait until the background benchmark finishes first.",
+      "ms": 126
+    },
+    "07.wav": {
+      "text": "Yet, go ahead and drop it down to two minutes.",
+      "ms": 106
+    },
+    "08a.wav": {
+      "text": "Look inside my downloads folder for",
+      "ms": 94
+    },
+    "08b.wav": {
+      "text": "The archive I downloaded this morning.",
+      "ms": 86
+    },
+    "09a.wav": {
+      "text": "So before you overwrite that config.",
+      "ms": 84
+    },
+    "09b.wav": {
+      "text": "Save a backup copy in the temp directory.",
+      "ms": 93
+    },
+    "10a.wav": {
+      "text": "Open the billing module.",
+      "ms": 71
+    },
+    "10b.wav": {
+      "text": "Find the webhook signature handler.",
+      "ms": 85
+    },
+    "10c.wav": {
+      "text": "and check why it rejects valid payloads.",
+      "ms": 91
+    },
+    "11a.wav": {
+      "text": "Hold on, let me think about how to phrase this.",
+      "ms": 120
+    },
+    "11b.wav": {
+      "text": "Okay, compare memory usage across all three worker processes.",
+      "ms": 135
+    },
+    "12a.wav": {
+      "text": "I want you to check three endpoints for me.",
+      "ms": 86
+    },
+    "12b.wav": {
+      "text": "First the health check route.",
+      "ms": 69
+    },
+    "12c.wav": {
+      "text": "Second the metrics endpoint.",
+      "ms": 76
+    },
+    "12d.wav": {
+      "text": "And third the login callback.",
+      "ms": 73
+    },
+    "13a.wav": {
+      "text": "I am not sure resetting the buffer after every pause makes sense.",
+      "ms": 122
+    },
+    "13b.wav": {
+      "text": "Maybe try adjusting that during the next benchmark run.",
+      "ms": 106
+    },
+    "14.wav": {
+      "text": "Oh right, I changed the port number in the environment file earlier.",
+      "ms": 129
+    },
+    "15.wav": {
+      "text": "Actually look inside the client package instead.",
+      "ms": 91
+    },
+    "16.wav": {
+      "text": "Hey Alex, are you jumping into the next match?",
+      "ms": 112
+    },
+    "17.wav": {
+      "text": "Mute your mic for a second, your dog is barking.",
+      "ms": 112
+    },
+    "18.wav": {
+      "text": "Watch the left flank, there are two guys pushing.",
+      "ms": 92
+    },
+    "19.wav": {
+      "text": "Yeah the audio sync was completely messed up.",
+      "ms": 93
+    },
+    "20.wav": {
+      "text": "Hold on sweetie, I will be right down for dinner.",
+      "ms": 104
+    },
+    "21.wav": {
+      "text": "Go brush your teeth and grab your favorite book.",
+      "ms": 94
+    },
+    "22.wav": {
+      "text": "I just clicked the wrong browser tab.",
+      "ms": 79
+    },
+    "23.wav": {
+      "text": "My mouse wheel is acting weird today.",
+      "ms": 82
+    },
+    "24.wav": {
+      "text": "I accidentally bumped my microphone arm.",
+      "ms": 90
+    },
+    "25.wav": {
+      "text": "Oh, looks like my package just arrived.",
+      "ms": 112
+    },
+    "26.wav": {
+      "text": "I am going to grab a glass of water, be right back.",
+      "ms": 123
+    },
+    "27.wav": {
+      "text": "Oh nice, the model actually caught that one.",
+      "ms": 100
+    },
+    "28.wav": {
+      "text": "If I ask Paseo to summarize the logs, it should wake up right away.",
+      "ms": 134
+    },
+    "29.wav": {
+      "text": "I told Paseo earlier to benchmark Whisper, and it finished in a few seconds.",
+      "ms": 148
+    },
+    "30a.wav": {
+      "text": "Alright Paseo, listen up.",
+      "ms": 84
+    },
+    "30b.wav": {
+      "text": "What is running on port 8093 right now?",
+      "ms": 100
+    },
+    "31.wav": {
+      "text": "Hey Paseo, did the test suite finish running yet?",
+      "ms": 112
+    },
+    "32a.wav": {
+      "text": "Check my current disk usage.",
+      "ms": 74
+    },
+    "32b.wav": {
+      "text": "Wait Chris, did you push the branch yet?",
+      "ms": 100
+    },
+    "32c.wav": {
+      "text": "Paseo, pull the latest commits from Maine.",
+      "ms": 101
+    },
+    "33a.wav": {
+      "text": "In order to verify that",
+      "ms": 75
+    },
+    "33b.wav": {
+      "text": "Hold on Mark, I am testing the mic filter on Discord.",
+      "ms": 117
+    },
+    "33c.wav": {
+      "text": "Hey Paseo, show me the server health output.",
+      "ms": 99
+    },
+    "34_silence.wav": {
+      "text": "",
+      "ms": 51
+    },
+    "35_quiet.wav": {
+      "text": "Hey Paseo, can you read the last five lines of the Daemon Log?",
+      "ms": 121
+    }
+  }
+}

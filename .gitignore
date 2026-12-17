@@ -1,0 +1,25 @@
+# Dependencies & runtime state
+node_modules/
+events.jsonl
+server.log
+voiceprint.json
+rejected-clips/
+paseo-jev-stt.exe
+**/.wsl-keepalive.pid
+.env
+.env.*
+
+# Large binary weights (distributed via GitHub Releases)
+models/
+*.onnx
+*.bin
+*.safetensors
+*.pt
+*.pth
+*.tar.gz
+*.tar.gz.part*
+*.zip
+tuning/speaker-ft/models/
+tuning/whisper-ft/data/
+tuning/whisper-ft/output/
+tuning/distill/models/

@@ -1,0 +1,122 @@
+[
+  {
+    "label": "Stock whisper-large-v3-turbo (no prompt)",
+    "vram_gb": 1.62,
+    "domain_unseen_voices": {
+      "wer": 8.83,
+      "edits": 89,
+      "words": 1008,
+      "kw_hits": 64,
+      "kw_total": 87,
+      "paseo_hits": 12,
+      "paseo_total": 23,
+      "p50_ms": 125.2
+    },
+    "real_librispeech": {
+      "wer": 2.71,
+      "edits": 49,
+      "words": 1806,
+      "kw_hits": 0,
+      "kw_total": 0,
+      "paseo_hits": 0,
+      "paseo_total": 0,
+      "p50_ms": 143.7
+    }
+  },
+  {
+    "label": "Stock whisper-large-v3-turbo (prompt='Paseo.')",
+    "vram_gb": 1.62,
+    "domain_unseen_voices": {
+      "wer": 7.44,
+      "edits": 75,
+      "words": 1008,
+      "kw_hits": 73,
+      "kw_total": 87,
+      "paseo_hits": 22,
+      "paseo_total": 23,
+      "p50_ms": 139.3
+    },
+    "real_librispeech": {
+      "wer": 2.77,
+      "edits": 50,
+      "words": 1806,
+      "kw_hits": 0,
+      "kw_total": 0,
+      "paseo_hits": 0,
+      "paseo_total": 0,
+      "p50_ms": 142.2
+    }
+  },
+  {
+    "label": "Stock whisper-large-v3 FULL (32-layer decoder)",
+    "vram_gb": 3.09,
+    "domain_unseen_voices": {
+      "wer": 7.14,
+      "edits": 72,
+      "words": 1008,
+      "kw_hits": 70,
+      "kw_total": 87,
+      "paseo_hits": 14,
+      "paseo_total": 23,
+      "p50_ms": 489.3
+    },
+    "real_librispeech": {
+      "wer": 2.49,
+      "edits": 45,
+      "words": 1806,
+      "kw_hits": 0,
+      "kw_total": 0,
+      "paseo_hits": 0,
+      "paseo_total": 0,
+      "p50_ms": 549.6
+    }
+  },
+  {
+    "label": "Fine-tuned whisper-large-v3-turbo LoRA (no prompt)",
+    "vram_gb": 1.62,
+    "domain_unseen_voices": {
+      "wer": 0.2,
+      "edits": 2,
+      "words": 1008,
+      "kw_hits": 86,
+      "kw_total": 87,
+      "paseo_hits": 23,
+      "paseo_total": 23,
+      "p50_ms": 144.7
+    },
+    "real_librispeech": {
+      "wer": 2.33,
+      "edits": 42,
+      "words": 1806,
+      "kw_hits": 0,
+      "kw_total": 0,
+      "paseo_hits": 0,
+      "paseo_total": 0,
+      "p50_ms": 132.7
+    }
+  },
+  {
+    "label": "Fine-tuned whisper-large-v3-turbo LoRA (prompt='Paseo.')",
+    "vram_gb": 1.62,
+    "domain_unseen_voices": {
+      "wer": 0.2,
+      "edits": 2,
+      "words": 1008,
+      "kw_hits": 86,
+      "kw_total": 87,
+      "paseo_hits": 23,
+      "paseo_total": 23,
+      "p50_ms": 122.9
+    },
+    "real_librispeech": {
+      "wer": 2.33,
+      "edits": 42,
+      "words": 1806,
+      "kw_hits": 0,
+      "kw_total": 0,
+      "paseo_hits": 0,
+      "paseo_total": 0,
+      "p50_ms": 128.2
+    }
+  }
+]

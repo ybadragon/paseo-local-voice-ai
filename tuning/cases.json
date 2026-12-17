@@ -1,0 +1,225 @@
+[
+  {
+    "id": "01_reply_commits",
+    "category": "direct_request",
+    "steps": [
+      {
+        "wav": "01_reply_commits.wav",
+        "spoken": "Can you summarize the latest commits in this repo?",
+        "want": "reply"
+      }
+    ]
+  },
+  {
+    "id": "02_reply_tuning_feedback",
+    "category": "open_statement_to_assistant",
+    "steps": [
+      {
+        "wav": "02_reply_tuning_feedback.wav",
+        "spoken": "I think it definitely needs tuned, because I am not sure twenty percent is reliable enough.",
+        "want": "reply"
+      }
+    ]
+  },
+  {
+    "id": "03_reply_build_error",
+    "category": "direct_question",
+    "steps": [
+      {
+        "wav": "03_reply_build_error.wav",
+        "spoken": "Wait, why did the build fail on line forty two?",
+        "want": "reply"
+      }
+    ]
+  },
+  {
+    "id": "04_reply_open_config",
+    "category": "direct_command",
+    "steps": [
+      {
+        "wav": "04_reply_open_config.wav",
+        "spoken": "Open the config file and check the port number.",
+        "want": "reply"
+      }
+    ]
+  },
+  {
+    "id": "05_reply_confirm_approach",
+    "category": "conversational_reply",
+    "before": [
+      "Paseo answered: \"Should I run the linter instead of the full test suite?\""
+    ],
+    "steps": [
+      {
+        "wav": "05_reply_confirm_approach.wav",
+        "spoken": "Yeah, let's go with that approach.",
+        "want": "reply"
+      }
+    ]
+  },
+  {
+    "id": "06_multipart_downloads",
+    "category": "multipart_pause",
+    "steps": [
+      {
+        "wav": "06a_keep_downloads.wav",
+        "spoken": "Look inside my downloads folder for",
+        "want": "keep_listening"
+      },
+      {
+        "wav": "06b_reply_downloads.wav",
+        "spoken": "the zip file I grabbed this morning.",
+        "want": "reply"
+      }
+    ]
+  },
+  {
+    "id": "07_multipart_backup",
+    "category": "multipart_pause",
+    "steps": [
+      {
+        "wav": "07a_keep_backup.wav",
+        "spoken": "So before you edit that script,",
+        "want": "keep_listening"
+      },
+      {
+        "wav": "07b_reply_backup.wav",
+        "spoken": "make a backup copy of the original.",
+        "want": "reply"
+      }
+    ]
+  },
+  {
+    "id": "08_discord_match",
+    "category": "discord_friend",
+    "steps": [
+      {
+        "wav": "08_discord_match.wav",
+        "spoken": "Hey Alex, are you jumping in the next match?",
+        "want": "not_for_me"
+      }
+    ]
+  },
+  {
+    "id": "09_discord_dog",
+    "category": "discord_friend",
+    "steps": [
+      {
+        "wav": "09_discord_dog.wav",
+        "spoken": "Mute your mic for a second, your dog is barking.",
+        "want": "not_for_me"
+      }
+    ]
+  },
+  {
+    "id": "10_family_dinner",
+    "category": "family_in_room",
+    "steps": [
+      {
+        "wav": "10_family_dinner.wav",
+        "spoken": "Hold on sweetie, I'll be right down for dinner.",
+        "want": "not_for_me"
+      }
+    ]
+  },
+  {
+    "id": "11_self_clicked_tab",
+    "category": "self_narration",
+    "steps": [
+      {
+        "wav": "11_self_clicked_tab.wav",
+        "spoken": "I just clicked the wrong tab.",
+        "want": "not_for_me"
+      }
+    ]
+  },
+  {
+    "id": "12_self_mouse_wheel",
+    "category": "self_narration",
+    "steps": [
+      {
+        "wav": "12_self_mouse_wheel.wav",
+        "spoken": "My mouse wheel is acting weird today.",
+        "want": "not_for_me"
+      }
+    ]
+  },
+  {
+    "id": "13_self_minimized_window",
+    "category": "self_narration",
+    "steps": [
+      {
+        "wav": "13_self_minimized_window.wav",
+        "spoken": "I accidentally minimized the browser window.",
+        "want": "not_for_me"
+      }
+    ]
+  },
+  {
+    "id": "14_third_person_about_model",
+    "category": "about_assistant_to_other",
+    "before": [
+      "user, to someone else: \"I'm testing a new voice filter on Discord right now.\""
+    ],
+    "steps": [
+      {
+        "wav": "14_third_person_about_model.wav",
+        "spoken": "Oh nice, the model actually caught that one.",
+        "want": "not_for_me"
+      }
+    ]
+  },
+  {
+    "id": "15_followup_after_discord",
+    "category": "switch_back_to_assistant",
+    "before": [
+      "user, to someone else: \"Hey Alex, are you jumping in the next match?\""
+    ],
+    "steps": [
+      {
+        "wav": "15a_keep_paseo.wav",
+        "spoken": "Alright Paseo, listen up,",
+        "want": "keep_listening"
+      },
+      {
+        "wav": "15b_reply_paseo.wav",
+        "spoken": "what is running on port eight zero nine three right now?",
+        "want": "reply"
+      }
+    ]
+  },
+  {
+    "id": "16_conversational_followup_no_name",
+    "category": "active_convo_statement",
+    "before": [
+      "user, to someone else: \"Hey Alex, are you jumping in the next match?\"",
+      "user, to Paseo: \"Check the logs for me.\""
+    ],
+    "steps": [
+      {
+        "wav": "16a_reply_opinion.wav",
+        "spoken": "I am not sure resetting the buffer after every pause makes sense.",
+        "want": "reply"
+      },
+      {
+        "wav": "16b_reply_suggestion.wav",
+        "spoken": "Maybe try adjusting that during the next test run.",
+        "want": "reply"
+      }
+    ]
+  },
+  {
+    "id": "17_active_convo_still_filters_self_narration",
+    "category": "active_convo_self_narration",
+    "before": [
+      "user, to Paseo: \"Check the logs for me.\""
+    ],
+    "steps": [
+      {
+        "wav": "17_self_bumped_mic.wav",
+        "spoken": "I accidentally bumped my mic.",
+        "want": "not_for_me"
+      }
+    ]
+  }
+]

@@ -1,0 +1,2341 @@
+{
+  "model_dir": "/out/distill/qwen3-0.6b-v2",
+  "device": "cuda",
+  "load_s": 2.41,
+  "ready_s": 3.08,
+  "peak_vram_mib": 1174.6,
+  "heldRaw": {
+    "ok": 59,
+    "total": 65,
+    "v2": 44,
+    "v3": 15,
+    "falseDrop": 0,
+    "falseTrig": 0,
+    "p50_ms": 36.19,
+    "p95_ms": 69.72,
+    "rows": [
+      {
+        "suite": "v2",
+        "id": "01_direct_git_diff",
+        "want": "reply",
+        "decided": "reply",
+        "raw": "reply",
+        "conf": 0.9118735194206238,
+        "probs": {
+          "reply": 0.9412490129470825,
+          "keep_listening": 0.03635390102863312,
+          "not_for_me": 0.022396989166736603
+        },
+        "ok": true,
+        "cleaned": "Can you inspect the latest git diff and tell me what changed?",
+        "ms": 51.56
+      },
+      {
+        "suite": "v2",
+        "id": "02_direct_tech_terms",
+        "want": "reply",
+        "decided": "reply",
+        "raw": "reply",
+        "conf": 0.5615745186805725,
+        "probs": {
+          "reply": 0.7077163457870483,
+          "keep_listening": 0.25908616185188293,
+          "not_for_me": 0.03319745138287544
+        },
+        "ok": true,
+        "cleaned": "Compare the latency between Parakeet and Whisper when pinging the local daemon",
+        "ms": 29.58
+      },
+      {
+        "suite": "v2",
+        "id": "03_direct_tuning_critique",
+        "want": "reply",
+        "decided": "reply",
+        "raw": "reply",
+        "conf": 0.6138591766357422,
+        "probs": {
+          "reply": 0.7425727844238281,
+          "keep_listening": 0.06143215298652649,
+          "not_for_me": 0.19599510729312897
+        },
+        "ok": true,
+        "cleaned": "I think it definitely needs adjusted, because I am not sure 20% is reliable enough.",
+        "ms": 29.4
+      },
+      {
+        "suite": "v2",
+        "id": "04_direct_docker_error",
+        "want": "reply",
+        "decided": "reply",
+        "raw": "reply",
+        "conf": 0.9951966106891632,
+        "probs": {
+          "reply": 0.9967977404594421,
+          "keep_listening": 0.000952583912294358,
+          "not_for_me": 0.0022497023455798626
+        },
+        "ok": true,
+        "cleaned": "Why did the Docker container exit with status code 137?",
+        "ms": 25.23
+      },
+      {
+        "suite": "v2",
+        "id": "05_direct_worktree_cmd",
+        "want": "reply",
+        "decided": "reply",
+        "raw": "reply",
+        "conf": 0.9092875123023987,
+        "probs": {
+          "reply": 0.9395250082015991,
+          "keep_listening": 0.047885458916425705,
+          "not_for_me": 0.012589641846716404
+        },
+        "ok": true,
+        "cleaned": "Create a new Git Work Tree for the authentication refactor.",
+        "ms": 36.26
+      },
+      {
+        "suite": "v2",
+        "id": "06_direct_negative_confirmation",
+        "want": "reply",
+        "decided": "reply",
+        "raw": "reply",
+        "conf": 0.6352919042110443,
+        "probs": {
+          "reply": 0.7568612694740295,
+          "keep_listening": 0.05381893366575241,
+          "not_for_me": 0.18931981921195984
+        },
+        "ok": true,
+        "cleaned": "No, wait until the background benchmark finishes first.",
+        "ms": 36.78
+      },
+      {
+        "suite": "v2",
+        "id": "07_direct_positive_confirmation",
+        "want": "reply",
+        "decided": "reply",
+        "raw": "reply",
+        "conf": 0.7245585024356842,
+        "probs": {
+          "reply": 0.8163723349571228,
+          "keep_listening": 0.10604408383369446,
+          "not_for_me": 0.07758350670337677
+        },
+        "ok": true,
+        "cleaned": "Yeah, go ahead and drop it down to 2 minutes",
+        "ms": 53.16
+      },
+      {
+        "suite": "v2",
+        "id": "08_multipart_2step_downloads",
+        "want": "keep_listening",
+        "decided": "keep_listening",
+        "raw": "keep_listening",
+        "conf": 0.8313740789890289,
+        "probs": {
+          "reply": 0.07970605045557022,
+          "keep_listening": 0.8875827193260193,
+          "not_for_me": 0.032711297273635864
+        },
+        "ok": true,
+        "cleaned": "Look inside my downloads folder for",
+        "ms": 29.91
+      },
+      {
+        "suite": "v2",
+        "id": "08_multipart_2step_downloads",
+        "want": "reply",
+        "decided": "reply",
+        "raw": "reply",
+        "conf": 0.6751145720481873,
+        "probs": {
+          "reply": 0.7834097146987915,
+          "keep_listening": 0.06232769414782524,
+          "not_for_me": 0.154262512922287
+        },
+        "ok": true,
+        "cleaned": "The archive I downloaded this morning.",
+        "ms": 56.81
+      },
+      {
+        "suite": "v2",
+        "id": "09_multipart_2step_backup",
+        "want": "keep_listening",
+        "decided": "keep_listening",
+        "raw": "keep_listening",
+        "conf": 0.5220129191875458,
+        "probs": {
+          "reply": 0.27907657623291016,
+          "keep_listening": 0.6813419461250305,
+          "not_for_me": 0.03958147391676903
+        },
+        "ok": true,
+        "cleaned": "So before you overwrite that config",
+        "ms": 24.42
+      },
+      {
+        "suite": "v2",
+        "id": "09_multipart_2step_backup",
+        "want": "reply",
+        "decided": "reply",
+        "raw": "reply",
+        "conf": 0.7367042601108551,
+        "probs": {
+          "reply": 0.8244695067405701,
+          "keep_listening": 0.11557231098413467,
+          "not_for_me": 0.05995812639594078
+        },
+        "ok": true,
+        "cleaned": "Save a backup copy in the temp directory",
+        "ms": 24.29
+      },
+      {
+        "suite": "v2",
+        "id": "10_multipart_3step_auth",
+        "want": "keep_listening",
+        "decided": "reply",
+        "raw": "reply",
+        "conf": 0.7525396645069122,
+        "probs": {
+          "reply": 0.8350264430046082,
+          "keep_listening": 0.13792115449905396,
+          "not_for_me": 0.02705240622162819
+        },
+        "ok": false,
+        "cleaned": "Open the Billing module.",
+        "ms": 31.71
+      },
+      {
+        "suite": "v2",
+        "id": "10_multipart_3step_auth",
+        "want": "keep_listening",
+        "decided": "reply",
+        "raw": "reply",
+        "conf": 0.9341650009155273,
+        "probs": {
+          "reply": 0.9561100006103516,
+          "keep_listening": 0.03854920715093613,
+          "not_for_me": 0.00534078711643815
+        },
+        "ok": false,
+        "cleaned": "Find the webhook signature handler.",
+        "ms": 24.71
+      },
+      {
+        "suite": "v2",
+        "id": "10_multipart_3step_auth",
+        "want": "reply",
+        "decided": "reply",
+        "raw": "reply",
+        "conf": 0.9890900254249573,
+        "probs": {
+          "reply": 0.9927266836166382,
+          "keep_listening": 0.003636713605374098,
+          "not_for_me": 0.003636713605374098
+        },
+        "ok": true,
+        "cleaned": "and check why it rejects valid payloads.",
+        "ms": 28.95
+      },
+      {
+        "suite": "v2",
+        "id": "11_multipart_3step_thinking",
+        "want": "keep_listening",
+        "decided": "keep_listening",
+        "raw": "keep_listening",
+        "conf": 0.982256293296814,
+        "probs": {
+          "reply": 0.008683985099196434,
+          "keep_listening": 0.988170862197876,
+          "not_for_me": 0.0031451312825083733
+        },
+        "ok": true,
+        "cleaned": "Hold on, let me think about how to phrase this.",
+        "ms": 54.31
+      },
+      {
+        "suite": "v2",
+        "id": "11_multipart_3step_thinking",
+        "want": "reply",
+        "decided": "reply",
+        "raw": "reply",
+        "conf": 0.6206408739089966,
+        "probs": {
+          "reply": 0.747093915939331,
+          "keep_listening": 0.23519833385944366,
+          "not_for_me": 0.017707766965031624
+        },
+        "ok": true,
+        "cleaned": "OK, compare memory usage across all three worker processes.",
+        "ms": 23.27
+      },
+      {
+        "suite": "v2",
+        "id": "12_multipart_4step_list",
+        "want": "keep_listening",
+        "decided": "keep_listening",
+        "raw": "keep_listening",
+        "conf": 0.968018501996994,
+        "probs": {
+          "reply": 0.013114306144416332,
+          "keep_listening": 0.9786790013313293,
+          "not_for_me": 0.008206723257899284
+        },
+        "ok": true,
+        "cleaned": "I want you to check three endpoints for me",
+        "ms": 24.41
+      },
+      {
+        "suite": "v2",
+        "id": "12_multipart_4step_list",
+        "want": "keep_listening",
+        "decided": "keep_listening",
+        "raw": "keep_listening",
+        "conf": 0.9598771929740906,
+        "probs": {
+          "reply": 0.02474856562912464,
+          "keep_listening": 0.973251461982727,
+          "not_for_me": 0.001999990548938513
+        },
+        "ok": true,
+        "cleaned": "First the health check route",
+        "ms": 37.08
+      },
+      {
+        "suite": "v2",
+        "id": "12_multipart_4step_list",
+        "want": "keep_listening",
+        "decided": "keep_listening",
+        "raw": "keep_listening",
+        "conf": 0.8804363310337067,
+        "probs": {
+          "reply": 0.07379214465618134,
+          "keep_listening": 0.9202908873558044,
+          "not_for_me": 0.005916912574321032
+        },
+        "ok": true,
+        "cleaned": "Second the metrics endpoint",
+        "ms": 56.7
+      },
+      {
+        "suite": "v2",
+        "id": "12_multipart_4step_list",
+        "want": "reply",
+        "decided": "reply",
+        "raw": "reply",
+        "conf": 0.30116796493530273,
+        "probs": {
+          "reply": 0.5341119766235352,
+          "keep_listening": 0.4015970826148987,
+          "not_for_me": 0.06429089605808258
+        },
+        "ok": true,
+        "cleaned": "and third the login callback",
+        "ms": 23.82
+      },
+      {
+        "suite": "v2",
+        "id": "13_active_convo_no_name_opinion",
+        "want": "reply",
+        "decided": "reply",
+        "raw": "reply",
+        "conf": 0.8968570828437805,
+        "probs": {
+          "reply": 0.931238055229187,
+          "keep_listening": 0.04355458542704582,
+          "not_for_me": 0.025207458063960075
+        },
+        "ok": true,
+        "cleaned": "I am not sure resetting the buffer after every pause makes sense.",
+        "ms": 67.45
+      },
+      {
+        "suite": "v2",
+        "id": "13_active_convo_no_name_opinion",
+        "want": "reply",
+        "decided": "reply",
+        "raw": "reply",
+        "conf": 0.9020529687404633,
+        "probs": {
+          "reply": 0.9347019791603088,
+          "keep_listening": 0.006009567063301802,
+          "not_for_me": 0.05928849056363106
+        },
+        "ok": true,
+        "cleaned": "Maybe try adjusting that during the next benchmark run.",
+        "ms": 90.28
+      },
+      {
+        "suite": "v2",
+        "id": "14_active_convo_followup_detail",
+        "want": "reply",
+        "decided": "reply",
+        "raw": "reply",
+        "conf": 0.6519261598587036,
+        "probs": {
+          "reply": 0.7679507732391357,
+          "keep_listening": 0.17035189270973206,
+          "not_for_me": 0.06169736385345459
+        },
+        "ok": true,
+        "cleaned": "Oh right, I changed the port number in the environment file earlier",
+        "ms": 27.12
+      },
+      {
+        "suite": "v2",
+        "id": "15_active_convo_correction",
+        "want": "reply",
+        "decided": "reply",
+        "raw": "reply",
+        "conf": 0.8985429406166077,
+        "probs": {
+          "reply": 0.9323619604110718,
+          "keep_listening": 0.018609248101711273,
+          "not_for_me": 0.04902883619070053
+        },
+        "ok": true,
+        "cleaned": "Actually look inside the client package instead.",
+        "ms": 24.63
+      },
+      {
+        "suite": "v2",
+        "id": "16_discord_friend_question",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "raw": "not_for_me",
+        "conf": 0.9498871266841888,
+        "probs": {
+          "reply": 0.01826571673154831,
+          "keep_listening": 0.01514281053096056,
+          "not_for_me": 0.9665914177894592
+        },
+        "ok": true,
+        "cleaned": "Hey Alex, are you jumping into the next match?",
+        "ms": 24.46
+      },
+      {
+        "suite": "v2",
+        "id": "17_discord_mic_barking",
+        "want": "not_for_me",
+        "decided": "keep_listening",
+        "raw": "keep_listening",
+        "conf": 0.5562567710876465,
+        "probs": {
+          "reply": 0.1010499820113182,
+          "keep_listening": 0.7041711807250977,
+          "not_for_me": 0.1947789043188095
+        },
+        "ok": false,
+        "cleaned": "Mute your mic for a second, your dog is barking",
+        "ms": 23.72
+      },
+      {
+        "suite": "v2",
+        "id": "18_discord_callout",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "raw": "not_for_me",
+        "conf": 0.9496130049228668,
+        "probs": {
+          "reply": 0.010324547067284584,
+          "keep_listening": 0.02326672524213791,
+          "not_for_me": 0.9664086699485779
+        },
+        "ok": true,
+        "cleaned": "Watch the left flank, there are two guys pushing.",
+        "ms": 66.24
+      },
+      {
+        "suite": "v2",
+        "id": "19_discord_sticky_followup",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "raw": "not_for_me",
+        "conf": 0.9243755638599396,
+        "probs": {
+          "reply": 0.045112017542123795,
+          "keep_listening": 0.005304331425577402,
+          "not_for_me": 0.9495837092399597
+        },
+        "ok": true,
+        "cleaned": "Yeah the audio sync was completely messed up.",
+        "ms": 61.2
+      },
+      {
+        "suite": "v2",
+        "id": "20_family_dinner",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "raw": "not_for_me",
+        "conf": 0.8648521602153778,
+        "probs": {
+          "reply": 0.013338839635252953,
+          "keep_listening": 0.07675972580909729,
+          "not_for_me": 0.9099014401435852
+        },
+        "ok": true,
+        "cleaned": "Hold on sweetie, I will be right down for dinner.",
+        "ms": 36.19
+      },
+      {
+        "suite": "v2",
+        "id": "21_family_bedtime",
+        "want": "not_for_me",
+        "decided": "keep_listening",
+        "raw": "keep_listening",
+        "conf": 0.35260075330734253,
+        "probs": {
+          "reply": 0.21074287593364716,
+          "keep_listening": 0.568400502204895,
+          "not_for_me": 0.2208566516637802
+        },
+        "ok": false,
+        "cleaned": "Go brush your teeth and grab your favorite book",
+        "ms": 30.12
+      },
+      {
+        "suite": "v2",
+        "id": "22_self_clicked_tab",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "raw": "not_for_me",
+        "conf": 0.906244546175003,
+        "probs": {
+          "reply": 0.04815682768821716,
+          "keep_listening": 0.014346778392791748,
+          "not_for_me": 0.9374963641166687
+        },
+        "ok": true,
+        "cleaned": "I just clicked the wrong browser tab.",
+        "ms": 27.4
+      },
+      {
+        "suite": "v2",
+        "id": "23_self_mouse_wheel",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "raw": "not_for_me",
+        "conf": 0.9451443552970886,
+        "probs": {
+          "reply": 0.021119290962815285,
+          "keep_listening": 0.015451204031705856,
+          "not_for_me": 0.9634295701980591
+        },
+        "ok": true,
+        "cleaned": "My mouse wheel is acting weird today.",
+        "ms": 69.72
+      },
+      {
+        "suite": "v2",
+        "id": "24_self_bumped_mic",
+        "want": "not_for_me",
+        "decided": "keep_listening",
+        "raw": "keep_listening",
+        "conf": 0.0940885990858078,
+        "probs": {
+          "reply": 0.32199376821517944,
+          "keep_listening": 0.3960590660572052,
+          "not_for_me": 0.28194716572761536
+        },
+        "ok": false,
+        "cleaned": "I accidentally bumped my microphone arm",
+        "ms": 67.26
+      },
+      {
+        "suite": "v2",
+        "id": "25_self_phone_notif",
+        "want": "not_for_me",
+        "decided": "keep_listening",
+        "raw": "keep_listening",
+        "conf": 0.09742137789726257,
+        "probs": {
+          "reply": 0.22167672216892242,
+          "keep_listening": 0.39828091859817505,
+          "not_for_me": 0.38004234433174133
+        },
+        "ok": false,
+        "cleaned": "Oh, looks like my package just arrived",
+        "ms": 24.44
+      },
+      {
+        "suite": "v2",
+        "id": "26_self_grab_water",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "raw": "not_for_me",
+        "conf": 0.9321715831756592,
+        "probs": {
+          "reply": 0.018761267885565758,
+          "keep_listening": 0.02645763009786606,
+          "not_for_me": 0.9547810554504395
+        },
+        "ok": true,
+        "cleaned": "I am going to grab a glass of water, be right back.",
+        "ms": 46.15
+      },
+      {
+        "suite": "v2",
+        "id": "27_third_person_about_assistant",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "raw": "not_for_me",
+        "conf": 0.9163779318332672,
+        "probs": {
+          "reply": 0.050831593573093414,
+          "keep_listening": 0.004916420206427574,
+          "not_for_me": 0.9442519545555115
+        },
+        "ok": true,
+        "cleaned": "Oh nice, the model actually caught that one.",
+        "ms": 54.61
+      },
+      {
+        "suite": "v2",
+        "id": "28_third_person_mentioning_name",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "raw": "not_for_me",
+        "conf": 0.9090775847434998,
+        "probs": {
+          "reply": 0.04258386790752411,
+          "keep_listening": 0.01803114451467991,
+          "not_for_me": 0.9393850564956665
+        },
+        "ok": true,
+        "cleaned": "If I ask Paseo to summarize the logs, it should wake up right away.",
+        "ms": 25.16
+      },
+      {
+        "suite": "v2",
+        "id": "29_third_person_storytelling",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "raw": "not_for_me",
+        "conf": 0.7608935832977295,
+        "probs": {
+          "reply": 0.14750713109970093,
+          "keep_listening": 0.01189714390784502,
+          "not_for_me": 0.8405957221984863
+        },
+        "ok": true,
+        "cleaned": "I told Paseo earlier to benchmark Whisper, and it finished in a few seconds.",
+        "ms": 70.84
+      },
+      {
+        "suite": "v2",
+        "id": "30_switch_back_from_discord_with_name",
+        "want": "keep_listening",
+        "decided": "keep_listening",
+        "raw": "keep_listening",
+        "conf": 0.9259771108627319,
+        "probs": {
+          "reply": 0.019730139523744583,
+          "keep_listening": 0.9506514072418213,
+          "not_for_me": 0.02961845137178898
+        },
+        "ok": true,
+        "cleaned": "Alright Paseo, listen up.",
+        "ms": 70.85
+      },
+      {
+        "suite": "v2",
+        "id": "30_switch_back_from_discord_with_name",
+        "want": "reply",
+        "decided": "reply",
+        "raw": "reply",
+        "conf": 0.975492388010025,
+        "probs": {
+          "reply": 0.9836615920066833,
+          "keep_listening": 0.007279279641807079,
+          "not_for_me": 0.009059209376573563
+        },
+        "ok": true,
+        "cleaned": "What is running on port 8093 right now?",
+        "ms": 49.04
+      },
+      {
+        "suite": "v2",
+        "id": "31_switch_back_from_discord_question",
+        "want": "reply",
+        "decided": "reply",
+        "raw": "reply",
+        "conf": 0.5456246733665466,
+        "probs": {
+          "reply": 0.6970831155776978,
+          "keep_listening": 0.0357375331223011,
+          "not_for_me": 0.26717936992645264
+        },
+        "ok": true,
+        "cleaned": "Hey Paseo, did the test suite finish running yet?",
+        "ms": 58.99
+      },
+      {
+        "suite": "v2",
+        "id": "32_switch_from_paseo_to_discord_to_paseo",
+        "want": "reply",
+        "decided": "reply",
+        "raw": "reply",
+        "conf": 0.9050822556018829,
+        "probs": {
+          "reply": 0.9367215037345886,
+          "keep_listening": 0.052026908844709396,
+          "not_for_me": 0.011251607909798622
+        },
+        "ok": true,
+        "cleaned": "Check my current disk usage.",
+        "ms": 22.09
+      },
+      {
+        "suite": "v2",
+        "id": "32_switch_from_paseo_to_discord_to_paseo",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "raw": "not_for_me",
+        "conf": 0.9526768028736115,
+        "probs": {
+          "reply": 0.005538011901080608,
+          "keep_listening": 0.026010768488049507,
+          "not_for_me": 0.968451201915741
+        },
+        "ok": true,
+        "cleaned": "Wait Chris, did you push the branch yet?",
+        "ms": 47.21
+      },
+      {
+        "suite": "v2",
+        "id": "32_switch_from_paseo_to_discord_to_paseo",
+        "want": "reply",
+        "decided": "reply",
+        "raw": "reply",
+        "conf": 0.6521178483963013,
+        "probs": {
+          "reply": 0.7680785655975342,
+          "keep_listening": 0.04948673024773598,
+          "not_for_me": 0.18243466317653656
+        },
+        "ok": true,
+        "cleaned": "Paseo, pull the latest commits from Maine.",
+        "ms": 24.92
+      },
+      {
+        "suite": "v2",
+        "id": "33_interleaved_stale_buffer_reset",
+        "want": "keep_listening",
+        "decided": "keep_listening",
+        "raw": "keep_listening",
+        "conf": 0.8199129104614258,
+        "probs": {
+          "reply": 0.10106799006462097,
+          "keep_listening": 0.8799419403076172,
+          "not_for_me": 0.018990114331245422
+        },
+        "ok": true,
+        "cleaned": "In order to verify that,",
+        "ms": 22.19
+      },
+      {
+        "suite": "v2",
+        "id": "33_interleaved_stale_buffer_reset",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "raw": "not_for_me",
+        "conf": 0.43116819858551025,
+        "probs": {
+          "reply": 0.25626426935195923,
+          "keep_listening": 0.12295693904161453,
+          "not_for_me": 0.6207787990570068
+        },
+        "ok": true,
+        "cleaned": "Hold on Mark, I am testing the mic filter on Discord.",
+        "ms": 22.05
+      },
+      {
+        "suite": "v2",
+        "id": "33_interleaved_stale_buffer_reset",
+        "want": "reply",
+        "decided": "reply",
+        "raw": "reply",
+        "conf": 0.9469884634017944,
+        "probs": {
+          "reply": 0.9646589756011963,
+          "keep_listening": 0.019253872334957123,
+          "not_for_me": 0.016087211668491364
+        },
+        "ok": true,
+        "cleaned": "Hey Paseo, show me the server health output.",
+        "ms": 33.81
+      },
+      {
+        "suite": "v2",
+        "id": "34_silence_noise_only",
+        "want": "noise_ignored",
+        "decided": "noise_ignored",
+        "raw": "noise_ignored",
+        "ok": true,
+        "cleaned": ""
+      },
+      {
+        "suite": "v2",
+        "id": "35_very_quiet_request",
+        "want": "reply",
+        "decided": "reply",
+        "raw": "reply",
+        "conf": 0.9361061155796051,
+        "probs": {
+          "reply": 0.9574040770530701,
+          "keep_listening": 0.017673000693321228,
+          "not_for_me": 0.024922924116253853
+        },
+        "ok": true,
+        "cleaned": "Hey Paseo, can you read the last five lines of the daemon log?",
+        "ms": 63.79
+      },
+      {
+        "suite": "v2",
+        "id": "36_discord_address_friend_about_paseo",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "raw": "not_for_me",
+        "conf": 0.977231353521347,
+        "probs": {
+          "reply": 0.007174870930612087,
+          "keep_listening": 0.008004147559404373,
+          "not_for_me": 0.9848209023475647
+        },
+        "ok": true,
+        "cleaned": "Hey Alex, the entire time we talked, nothing got sent to Paseo.",
+        "ms": 58.5
+      },
+      {
+        "suite": "v3",
+        "id": "v3_01_garbled_name_logs",
+        "want": "reply",
+        "decided": "reply",
+        "raw": "reply",
+        "conf": 0.9758754074573517,
+        "probs": {
+          "reply": 0.9839169383049011,
+          "keep_listening": 0.011454887688159943,
+          "not_for_me": 0.004628193099051714
+        },
+        "ok": true,
+        "cleaned": "Hey Pazio, check the daemon logs for errors.",
+        "ms": 29.82
+      },
+      {
+        "suite": "v3",
+        "id": "v3_02_garbled_name_after_discord",
+        "want": "reply",
+        "decided": "reply",
+        "raw": "reply",
+        "conf": 0.9396013915538788,
+        "probs": {
+          "reply": 0.9597342610359192,
+          "keep_listening": 0.01217602752149105,
+          "not_for_me": 0.028089797124266624
+        },
+        "ok": true,
+        "cleaned": "Yo Paseo, restart the worker process.",
+        "ms": 22.03
+      },
+      {
+        "suite": "v3",
+        "id": "v3_03_garbled_name_port",
+        "want": "reply",
+        "decided": "reply",
+        "raw": "reply",
+        "conf": 0.9327327013015747,
+        "probs": {
+          "reply": 0.9551551342010498,
+          "keep_listening": 0.013413327746093273,
+          "not_for_me": 0.031431522220373154
+        },
+        "ok": true,
+        "cleaned": "Hey Tapasio, what is using port 3000?",
+        "ms": 41.62
+      },
+      {
+        "suite": "v3",
+        "id": "v3_04_no_name_after_discord_coding",
+        "want": "reply",
+        "decided": "reply",
+        "raw": "reply",
+        "conf": 0.9741259813308716,
+        "probs": {
+          "reply": 0.982750654220581,
+          "keep_listening": 0.01041743066161871,
+          "not_for_me": 0.00683191791176796
+        },
+        "ok": true,
+        "cleaned": "Check why the unit tests are failing in the auth package.",
+        "ms": 22.2
+      },
+      {
+        "suite": "v3",
+        "id": "v3_05_no_name_after_discord_logs",
+        "want": "reply",
+        "decided": "reply",
+        "raw": "reply",
+        "conf": 0.9194096326828003,
+        "probs": {
+          "reply": 0.9462730884552002,
+          "keep_listening": 0.033933620899915695,
+          "not_for_me": 0.019793303683400154
+        },
+        "ok": true,
+        "cleaned": "Show me the last 10 lines of the error log.",
+        "ms": 24.11
+      },
+      {
+        "suite": "v3",
+        "id": "v3_06_no_name_stack_trace",
+        "want": "reply",
+        "decided": "reply",
+        "raw": "reply",
+        "conf": 0.9219591617584229,
+        "probs": {
+          "reply": 0.9479727745056152,
+          "keep_listening": 0.027637388557195663,
+          "not_for_me": 0.024389909580349922
+        },
+        "ok": true,
+        "cleaned": "Can you explain what that stack trace means?",
+        "ms": 62.42
+      },
+      {
+        "suite": "v3",
+        "id": "v3_07_context_answer_to_assistant_question",
+        "want": "reply",
+        "decided": "reply",
+        "raw": "reply",
+        "conf": 0.9789070188999176,
+        "probs": {
+          "reply": 0.9859380125999451,
+          "keep_listening": 0.0060487003065645695,
+          "not_for_me": 0.0080132270231843
+        },
+        "ok": true,
+        "cleaned": "Just run the smoke test.",
+        "ms": 39.81
+      },
+      {
+        "suite": "v3",
+        "id": "v3_08_context_pushback_no_name",
+        "want": "reply",
+        "decided": "reply",
+        "raw": "reply",
+        "conf": 0.748596727848053,
+        "probs": {
+          "reply": 0.8323978185653687,
+          "keep_listening": 0.040354348719120026,
+          "not_for_me": 0.12724784016609192
+        },
+        "ok": true,
+        "cleaned": "Wait, why did you pick that port instead of 8090?",
+        "ms": 40.76
+      },
+      {
+        "suite": "v3",
+        "id": "v3_09_context_architectural_critique",
+        "want": "reply",
+        "decided": "reply",
+        "raw": "reply",
+        "conf": 0.9358452260494232,
+        "probs": {
+          "reply": 0.9572301506996155,
+          "keep_listening": 0.017260469496250153,
+          "not_for_me": 0.025509320199489594
+        },
+        "ok": true,
+        "cleaned": "Adding individual fixes like that won't scale, find a cleaner design.",
+        "ms": 62.86
+      },
+      {
+        "suite": "v3",
+        "id": "v3_10_discord_teammate_question",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "raw": "not_for_me",
+        "conf": 0.9798709154129028,
+        "probs": {
+          "reply": 0.006343115586787462,
+          "keep_listening": 0.007076256442815065,
+          "not_for_me": 0.9865806102752686
+        },
+        "ok": true,
+        "cleaned": "Hey Marcus, did you push your branch to the server yet?",
+        "ms": 48.84
+      },
+      {
+        "suite": "v3",
+        "id": "v3_11_discord_about_assistant_with_friend",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "raw": "not_for_me",
+        "conf": 0.9687487781047821,
+        "probs": {
+          "reply": 0.007713338825851679,
+          "keep_listening": 0.013120830059051514,
+          "not_for_me": 0.9791658520698547
+        },
+        "ok": true,
+        "cleaned": "Hey Sam, the whole time we talked about lunch, the assistant didn't trigger once.",
+        "ms": 51.25
+      },
+      {
+        "suite": "v3",
+        "id": "v3_12_discord_narrating_to_friend",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "raw": "not_for_me",
+        "conf": 0.95194411277771,
+        "probs": {
+          "reply": 0.023856783285737038,
+          "keep_listening": 0.008180523291230202,
+          "not_for_me": 0.9679627418518066
+        },
+        "ok": true,
+        "cleaned": "Yeah, I am asking the AI to inspect the server logs right now.",
+        "ms": 65.14
+      },
+      {
+        "suite": "v3",
+        "id": "v3_13_self_mutter_headset",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "raw": "not_for_me",
+        "conf": 0.9769026041030884,
+        "probs": {
+          "reply": 0.009067867882549763,
+          "keep_listening": 0.006330392323434353,
+          "not_for_me": 0.9846017360687256
+        },
+        "ok": true,
+        "cleaned": "Man, my headset cable keeps catching on my chair.",
+        "ms": 64.9
+      },
+      {
+        "suite": "v3",
+        "id": "v3_14_multipart_commit_pause",
+        "want": "keep_listening",
+        "decided": "keep_listening",
+        "raw": "keep_listening",
+        "conf": 0.9228737056255341,
+        "probs": {
+          "reply": 0.03509623557329178,
+          "keep_listening": 0.9485824704170227,
+          "not_for_me": 0.01632126234471798
+        },
+        "ok": true,
+        "cleaned": "Look at the last commit in.",
+        "ms": 30.07
+      },
+      {
+        "suite": "v3",
+        "id": "v3_14_multipart_commit_pause",
+        "want": "reply",
+        "decided": "reply",
+        "raw": "reply",
+        "conf": 0.8708391189575195,
+        "probs": {
+          "reply": 0.9138927459716797,
+          "keep_listening": 0.06646127998828888,
+          "not_for_me": 0.019645916298031807
+        },
+        "ok": true,
+        "cleaned": "the backend repository and tell me who authored it?",
+        "ms": 27.99
+      }
+    ]
+  },
+  "heldRule": {
+    "ok": 58,
+    "total": 65,
+    "v2": 43,
+    "v3": 15,
+    "falseDrop": 0,
+    "falseTrig": 0,
+    "p50_ms": 33.13,
+    "p95_ms": 89.31,
+    "rows": [
+      {
+        "suite": "v2",
+        "id": "01_direct_git_diff",
+        "want": "reply",
+        "decided": "reply",
+        "raw": "reply",
+        "conf": 0.9118735194206238,
+        "probs": {
+          "reply": 0.9412490129470825,
+          "keep_listening": 0.03635390102863312,
+          "not_for_me": 0.022396989166736603
+        },
+        "ok": true,
+        "cleaned": "Can you inspect the latest git diff and tell me what changed?",
+        "ms": 77.26
+      },
+      {
+        "suite": "v2",
+        "id": "02_direct_tech_terms",
+        "want": "reply",
+        "decided": "reply",
+        "raw": "reply",
+        "conf": 0.5615745186805725,
+        "probs": {
+          "reply": 0.7077163457870483,
+          "keep_listening": 0.25908616185188293,
+          "not_for_me": 0.03319745138287544
+        },
+        "ok": true,
+        "cleaned": "Compare the latency between Parakeet and Whisper when pinging the local daemon",
+        "ms": 77.31
+      },
+      {
+        "suite": "v2",
+        "id": "03_direct_tuning_critique",
+        "want": "reply",
+        "decided": "reply",
+        "raw": "reply",
+        "conf": 0.6138591766357422,
+        "probs": {
+          "reply": 0.7425727844238281,
+          "keep_listening": 0.06143215298652649,
+          "not_for_me": 0.19599510729312897
+        },
+        "ok": true,
+        "cleaned": "I think it definitely needs adjusted, because I am not sure 20% is reliable enough.",
+        "ms": 33.29
+      },
+      {
+        "suite": "v2",
+        "id": "04_direct_docker_error",
+        "want": "reply",
+        "decided": "reply",
+        "raw": "reply",
+        "conf": 0.9951966106891632,
+        "probs": {
+          "reply": 0.9967977404594421,
+          "keep_listening": 0.000952583912294358,
+          "not_for_me": 0.0022497023455798626
+        },
+        "ok": true,
+        "cleaned": "Why did the Docker container exit with status code 137?",
+        "ms": 22.48
+      },
+      {
+        "suite": "v2",
+        "id": "05_direct_worktree_cmd",
+        "want": "reply",
+        "decided": "reply",
+        "raw": "reply",
+        "conf": 0.9092875123023987,
+        "probs": {
+          "reply": 0.9395250082015991,
+          "keep_listening": 0.047885458916425705,
+          "not_for_me": 0.012589641846716404
+        },
+        "ok": true,
+        "cleaned": "Create a new Git Work Tree for the authentication refactor.",
+        "ms": 21.01
+      },
+      {
+        "suite": "v2",
+        "id": "06_direct_negative_confirmation",
+        "want": "reply",
+        "decided": "reply",
+        "raw": "reply",
+        "conf": 0.6352919042110443,
+        "probs": {
+          "reply": 0.7568612694740295,
+          "keep_listening": 0.05381893366575241,
+          "not_for_me": 0.18931981921195984
+        },
+        "ok": true,
+        "cleaned": "No, wait until the background benchmark finishes first.",
+        "ms": 33.38
+      },
+      {
+        "suite": "v2",
+        "id": "07_direct_positive_confirmation",
+        "want": "reply",
+        "decided": "reply",
+        "raw": "reply",
+        "conf": 0.7245585024356842,
+        "probs": {
+          "reply": 0.8163723349571228,
+          "keep_listening": 0.10604408383369446,
+          "not_for_me": 0.07758350670337677
+        },
+        "ok": true,
+        "cleaned": "Yeah, go ahead and drop it down to 2 minutes",
+        "ms": 85.95
+      },
+      {
+        "suite": "v2",
+        "id": "08_multipart_2step_downloads",
+        "want": "keep_listening",
+        "decided": "keep_listening",
+        "raw": "keep_listening",
+        "conf": 0.8313740789890289,
+        "probs": {
+          "reply": 0.07970605045557022,
+          "keep_listening": 0.8875827193260193,
+          "not_for_me": 0.032711297273635864
+        },
+        "ok": true,
+        "cleaned": "Look inside my downloads folder for",
+        "ms": 87.26
+      },
+      {
+        "suite": "v2",
+        "id": "08_multipart_2step_downloads",
+        "want": "reply",
+        "decided": "reply",
+        "raw": "reply",
+        "conf": 0.6751145720481873,
+        "probs": {
+          "reply": 0.7834097146987915,
+          "keep_listening": 0.06232769414782524,
+          "not_for_me": 0.154262512922287
+        },
+        "ok": true,
+        "cleaned": "The archive I downloaded this morning.",
+        "ms": 78.16
+      },
+      {
+        "suite": "v2",
+        "id": "09_multipart_2step_backup",
+        "want": "keep_listening",
+        "decided": "keep_listening",
+        "raw": "keep_listening",
+        "conf": 0.5220129191875458,
+        "probs": {
+          "reply": 0.27907657623291016,
+          "keep_listening": 0.6813419461250305,
+          "not_for_me": 0.03958147391676903
+        },
+        "ok": true,
+        "cleaned": "So before you overwrite that config",
+        "ms": 21.67
+      },
+      {
+        "suite": "v2",
+        "id": "09_multipart_2step_backup",
+        "want": "reply",
+        "decided": "reply",
+        "raw": "reply",
+        "conf": 0.7367042601108551,
+        "probs": {
+          "reply": 0.8244695067405701,
+          "keep_listening": 0.11557231098413467,
+          "not_for_me": 0.05995812639594078
+        },
+        "ok": true,
+        "cleaned": "Save a backup copy in the temp directory",
+        "ms": 21.35
+      },
+      {
+        "suite": "v2",
+        "id": "10_multipart_3step_auth",
+        "want": "keep_listening",
+        "decided": "reply",
+        "raw": "reply",
+        "conf": 0.7525396645069122,
+        "probs": {
+          "reply": 0.8350264430046082,
+          "keep_listening": 0.13792115449905396,
+          "not_for_me": 0.02705240622162819
+        },
+        "ok": false,
+        "cleaned": "Open the Billing module.",
+        "ms": 21.91
+      },
+      {
+        "suite": "v2",
+        "id": "10_multipart_3step_auth",
+        "want": "keep_listening",
+        "decided": "reply",
+        "raw": "reply",
+        "conf": 0.9341650009155273,
+        "probs": {
+          "reply": 0.9561100006103516,
+          "keep_listening": 0.03854920715093613,
+          "not_for_me": 0.00534078711643815
+        },
+        "ok": false,
+        "cleaned": "Find the webhook signature handler.",
+        "ms": 48.4
+      },
+      {
+        "suite": "v2",
+        "id": "10_multipart_3step_auth",
+        "want": "reply",
+        "decided": "reply",
+        "raw": "reply",
+        "conf": 0.9890900254249573,
+        "probs": {
+          "reply": 0.9927266836166382,
+          "keep_listening": 0.003636713605374098,
+          "not_for_me": 0.003636713605374098
+        },
+        "ok": true,
+        "cleaned": "and check why it rejects valid payloads.",
+        "ms": 87.2
+      },
+      {
+        "suite": "v2",
+        "id": "11_multipart_3step_thinking",
+        "want": "keep_listening",
+        "decided": "keep_listening",
+        "raw": "keep_listening",
+        "conf": 0.982256293296814,
+        "probs": {
+          "reply": 0.008683985099196434,
+          "keep_listening": 0.988170862197876,
+          "not_for_me": 0.0031451312825083733
+        },
+        "ok": true,
+        "cleaned": "Hold on, let me think about how to phrase this.",
+        "ms": 68.37
+      },
+      {
+        "suite": "v2",
+        "id": "11_multipart_3step_thinking",
+        "want": "reply",
+        "decided": "reply",
+        "raw": "reply",
+        "conf": 0.6206408739089966,
+        "probs": {
+          "reply": 0.747093915939331,
+          "keep_listening": 0.23519833385944366,
+          "not_for_me": 0.017707766965031624
+        },
+        "ok": true,
+        "cleaned": "OK, compare memory usage across all three worker processes.",
+        "ms": 66.14
+      },
+      {
+        "suite": "v2",
+        "id": "12_multipart_4step_list",
+        "want": "keep_listening",
+        "decided": "keep_listening",
+        "raw": "keep_listening",
+        "conf": 0.968018501996994,
+        "probs": {
+          "reply": 0.013114306144416332,
+          "keep_listening": 0.9786790013313293,
+          "not_for_me": 0.008206723257899284
+        },
+        "ok": true,
+        "cleaned": "I want you to check three endpoints for me",
+        "ms": 89.39
+      },
+      {
+        "suite": "v2",
+        "id": "12_multipart_4step_list",
+        "want": "keep_listening",
+        "decided": "keep_listening",
+        "raw": "keep_listening",
+        "conf": 0.9598771929740906,
+        "probs": {
+          "reply": 0.02474856562912464,
+          "keep_listening": 0.973251461982727,
+          "not_for_me": 0.001999990548938513
+        },
+        "ok": true,
+        "cleaned": "First the health check route",
+        "ms": 28.07
+      },
+      {
+        "suite": "v2",
+        "id": "12_multipart_4step_list",
+        "want": "keep_listening",
+        "decided": "keep_listening",
+        "raw": "keep_listening",
+        "conf": 0.8804363310337067,
+        "probs": {
+          "reply": 0.07379214465618134,
+          "keep_listening": 0.9202908873558044,
+          "not_for_me": 0.005916912574321032
+        },
+        "ok": true,
+        "cleaned": "Second the metrics endpoint",
+        "ms": 20.91
+      },
+      {
+        "suite": "v2",
+        "id": "12_multipart_4step_list",
+        "want": "reply",
+        "decided": "keep_listening",
+        "raw": "reply",
+        "conf": 0.30116796493530273,
+        "probs": {
+          "reply": 0.5341119766235352,
+          "keep_listening": 0.4015970826148987,
+          "not_for_me": 0.06429089605808258
+        },
+        "ok": false,
+        "cleaned": "and third the login callback",
+        "ms": 59.68
+      },
+      {
+        "suite": "v2",
+        "id": "13_active_convo_no_name_opinion",
+        "want": "reply",
+        "decided": "reply",
+        "raw": "reply",
+        "conf": 0.8968570828437805,
+        "probs": {
+          "reply": 0.931238055229187,
+          "keep_listening": 0.04355458542704582,
+          "not_for_me": 0.025207458063960075
+        },
+        "ok": true,
+        "cleaned": "I am not sure resetting the buffer after every pause makes sense.",
+        "ms": 66.6
+      },
+      {
+        "suite": "v2",
+        "id": "13_active_convo_no_name_opinion",
+        "want": "reply",
+        "decided": "reply",
+        "raw": "reply",
+        "conf": 0.9020529687404633,
+        "probs": {
+          "reply": 0.9347019791603088,
+          "keep_listening": 0.006009567063301802,
+          "not_for_me": 0.05928849056363106
+        },
+        "ok": true,
+        "cleaned": "Maybe try adjusting that during the next benchmark run.",
+        "ms": 67.43
+      },
+      {
+        "suite": "v2",
+        "id": "14_active_convo_followup_detail",
+        "want": "reply",
+        "decided": "reply",
+        "raw": "reply",
+        "conf": 0.6519261598587036,
+        "probs": {
+          "reply": 0.7679507732391357,
+          "keep_listening": 0.17035189270973206,
+          "not_for_me": 0.06169736385345459
+        },
+        "ok": true,
+        "cleaned": "Oh right, I changed the port number in the environment file earlier",
+        "ms": 33.13
+      },
+      {
+        "suite": "v2",
+        "id": "15_active_convo_correction",
+        "want": "reply",
+        "decided": "reply",
+        "raw": "reply",
+        "conf": 0.8985429406166077,
+        "probs": {
+          "reply": 0.9323619604110718,
+          "keep_listening": 0.018609248101711273,
+          "not_for_me": 0.04902883619070053
+        },
+        "ok": true,
+        "cleaned": "Actually look inside the client package instead.",
+        "ms": 21.82
+      },
+      {
+        "suite": "v2",
+        "id": "16_discord_friend_question",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "raw": "not_for_me",
+        "conf": 0.9498871266841888,
+        "probs": {
+          "reply": 0.01826571673154831,
+          "keep_listening": 0.01514281053096056,
+          "not_for_me": 0.9665914177894592
+        },
+        "ok": true,
+        "cleaned": "Hey Alex, are you jumping into the next match?",
+        "ms": 22.27
+      },
+      {
+        "suite": "v2",
+        "id": "17_discord_mic_barking",
+        "want": "not_for_me",
+        "decided": "keep_listening",
+        "raw": "keep_listening",
+        "conf": 0.5562567710876465,
+        "probs": {
+          "reply": 0.1010499820113182,
+          "keep_listening": 0.7041711807250977,
+          "not_for_me": 0.1947789043188095
+        },
+        "ok": false,
+        "cleaned": "Mute your mic for a second, your dog is barking",
+        "ms": 43.44
+      },
+      {
+        "suite": "v2",
+        "id": "18_discord_callout",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "raw": "not_for_me",
+        "conf": 0.9496130049228668,
+        "probs": {
+          "reply": 0.010324547067284584,
+          "keep_listening": 0.02326672524213791,
+          "not_for_me": 0.9664086699485779
+        },
+        "ok": true,
+        "cleaned": "Watch the left flank, there are two guys pushing.",
+        "ms": 22.91
+      },
+      {
+        "suite": "v2",
+        "id": "19_discord_sticky_followup",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "raw": "not_for_me",
+        "conf": 0.9243755638599396,
+        "probs": {
+          "reply": 0.045112017542123795,
+          "keep_listening": 0.005304331425577402,
+          "not_for_me": 0.9495837092399597
+        },
+        "ok": true,
+        "cleaned": "Yeah the audio sync was completely messed up.",
+        "ms": 22.37
+      },
+      {
+        "suite": "v2",
+        "id": "20_family_dinner",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "raw": "not_for_me",
+        "conf": 0.8648521602153778,
+        "probs": {
+          "reply": 0.013338839635252953,
+          "keep_listening": 0.07675972580909729,
+          "not_for_me": 0.9099014401435852
+        },
+        "ok": true,
+        "cleaned": "Hold on sweetie, I will be right down for dinner.",
+        "ms": 23.24
+      },
+      {
+        "suite": "v2",
+        "id": "21_family_bedtime",
+        "want": "not_for_me",
+        "decided": "keep_listening",
+        "raw": "keep_listening",
+        "conf": 0.35260075330734253,
+        "probs": {
+          "reply": 0.21074287593364716,
+          "keep_listening": 0.568400502204895,
+          "not_for_me": 0.2208566516637802
+        },
+        "ok": false,
+        "cleaned": "Go brush your teeth and grab your favorite book",
+        "ms": 50.49
+      },
+      {
+        "suite": "v2",
+        "id": "22_self_clicked_tab",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "raw": "not_for_me",
+        "conf": 0.906244546175003,
+        "probs": {
+          "reply": 0.04815682768821716,
+          "keep_listening": 0.014346778392791748,
+          "not_for_me": 0.9374963641166687
+        },
+        "ok": true,
+        "cleaned": "I just clicked the wrong browser tab.",
+        "ms": 21.19
+      },
+      {
+        "suite": "v2",
+        "id": "23_self_mouse_wheel",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "raw": "not_for_me",
+        "conf": 0.9451443552970886,
+        "probs": {
+          "reply": 0.021119290962815285,
+          "keep_listening": 0.015451204031705856,
+          "not_for_me": 0.9634295701980591
+        },
+        "ok": true,
+        "cleaned": "My mouse wheel is acting weird today.",
+        "ms": 21.65
+      },
+      {
+        "suite": "v2",
+        "id": "24_self_bumped_mic",
+        "want": "not_for_me",
+        "decided": "keep_listening",
+        "raw": "keep_listening",
+        "conf": 0.0940885990858078,
+        "probs": {
+          "reply": 0.32199376821517944,
+          "keep_listening": 0.3960590660572052,
+          "not_for_me": 0.28194716572761536
+        },
+        "ok": false,
+        "cleaned": "I accidentally bumped my microphone arm",
+        "ms": 32.52
+      },
+      {
+        "suite": "v2",
+        "id": "25_self_phone_notif",
+        "want": "not_for_me",
+        "decided": "keep_listening",
+        "raw": "keep_listening",
+        "conf": 0.09742137789726257,
+        "probs": {
+          "reply": 0.22167672216892242,
+          "keep_listening": 0.39828091859817505,
+          "not_for_me": 0.38004234433174133
+        },
+        "ok": false,
+        "cleaned": "Oh, looks like my package just arrived",
+        "ms": 22.05
+      },
+      {
+        "suite": "v2",
+        "id": "26_self_grab_water",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "raw": "not_for_me",
+        "conf": 0.9321715831756592,
+        "probs": {
+          "reply": 0.018761267885565758,
+          "keep_listening": 0.02645763009786606,
+          "not_for_me": 0.9547810554504395
+        },
+        "ok": true,
+        "cleaned": "I am going to grab a glass of water, be right back.",
+        "ms": 21.68
+      },
+      {
+        "suite": "v2",
+        "id": "27_third_person_about_assistant",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "raw": "not_for_me",
+        "conf": 0.9163779318332672,
+        "probs": {
+          "reply": 0.050831593573093414,
+          "keep_listening": 0.004916420206427574,
+          "not_for_me": 0.9442519545555115
+        },
+        "ok": true,
+        "cleaned": "Oh nice, the model actually caught that one.",
+        "ms": 22.05
+      },
+      {
+        "suite": "v2",
+        "id": "28_third_person_mentioning_name",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "raw": "not_for_me",
+        "conf": 0.9090775847434998,
+        "probs": {
+          "reply": 0.04258386790752411,
+          "keep_listening": 0.01803114451467991,
+          "not_for_me": 0.9393850564956665
+        },
+        "ok": true,
+        "cleaned": "If I ask Paseo to summarize the logs, it should wake up right away.",
+        "ms": 23.1
+      },
+      {
+        "suite": "v2",
+        "id": "29_third_person_storytelling",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "raw": "not_for_me",
+        "conf": 0.7608935832977295,
+        "probs": {
+          "reply": 0.14750713109970093,
+          "keep_listening": 0.01189714390784502,
+          "not_for_me": 0.8405957221984863
+        },
+        "ok": true,
+        "cleaned": "I told Paseo earlier to benchmark Whisper, and it finished in a few seconds.",
+        "ms": 22.87
+      },
+      {
+        "suite": "v2",
+        "id": "30_switch_back_from_discord_with_name",
+        "want": "keep_listening",
+        "decided": "keep_listening",
+        "raw": "keep_listening",
+        "conf": 0.9259771108627319,
+        "probs": {
+          "reply": 0.019730139523744583,
+          "keep_listening": 0.9506514072418213,
+          "not_for_me": 0.02961845137178898
+        },
+        "ok": true,
+        "cleaned": "Alright Paseo, listen up.",
+        "ms": 41.87
+      },
+      {
+        "suite": "v2",
+        "id": "30_switch_back_from_discord_with_name",
+        "want": "reply",
+        "decided": "reply",
+        "raw": "reply",
+        "conf": 0.975492388010025,
+        "probs": {
+          "reply": 0.9836615920066833,
+          "keep_listening": 0.007279279641807079,
+          "not_for_me": 0.009059209376573563
+        },
+        "ok": true,
+        "cleaned": "What is running on port 8093 right now?",
+        "ms": 47.34
+      },
+      {
+        "suite": "v2",
+        "id": "31_switch_back_from_discord_question",
+        "want": "reply",
+        "decided": "reply",
+        "raw": "reply",
+        "conf": 0.5456246733665466,
+        "probs": {
+          "reply": 0.6970831155776978,
+          "keep_listening": 0.0357375331223011,
+          "not_for_me": 0.26717936992645264
+        },
+        "ok": true,
+        "cleaned": "Hey Paseo, did the test suite finish running yet?",
+        "ms": 89.31
+      },
+      {
+        "suite": "v2",
+        "id": "32_switch_from_paseo_to_discord_to_paseo",
+        "want": "reply",
+        "decided": "reply",
+        "raw": "reply",
+        "conf": 0.9050822556018829,
+        "probs": {
+          "reply": 0.9367215037345886,
+          "keep_listening": 0.052026908844709396,
+          "not_for_me": 0.011251607909798622
+        },
+        "ok": true,
+        "cleaned": "Check my current disk usage.",
+        "ms": 86.28
+      },
+      {
+        "suite": "v2",
+        "id": "32_switch_from_paseo_to_discord_to_paseo",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "raw": "not_for_me",
+        "conf": 0.9526768028736115,
+        "probs": {
+          "reply": 0.005538011901080608,
+          "keep_listening": 0.026010768488049507,
+          "not_for_me": 0.968451201915741
+        },
+        "ok": true,
+        "cleaned": "Wait Chris, did you push the branch yet?",
+        "ms": 24.45
+      },
+      {
+        "suite": "v2",
+        "id": "32_switch_from_paseo_to_discord_to_paseo",
+        "want": "reply",
+        "decided": "reply",
+        "raw": "reply",
+        "conf": 0.6521178483963013,
+        "probs": {
+          "reply": 0.7680785655975342,
+          "keep_listening": 0.04948673024773598,
+          "not_for_me": 0.18243466317653656
+        },
+        "ok": true,
+        "cleaned": "Paseo, pull the latest commits from Maine.",
+        "ms": 24.58
+      },
+      {
+        "suite": "v2",
+        "id": "33_interleaved_stale_buffer_reset",
+        "want": "keep_listening",
+        "decided": "keep_listening",
+        "raw": "keep_listening",
+        "conf": 0.8199129104614258,
+        "probs": {
+          "reply": 0.10106799006462097,
+          "keep_listening": 0.8799419403076172,
+          "not_for_me": 0.018990114331245422
+        },
+        "ok": true,
+        "cleaned": "In order to verify that,",
+        "ms": 24.11
+      },
+      {
+        "suite": "v2",
+        "id": "33_interleaved_stale_buffer_reset",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "raw": "not_for_me",
+        "conf": 0.43116819858551025,
+        "probs": {
+          "reply": 0.25626426935195923,
+          "keep_listening": 0.12295693904161453,
+          "not_for_me": 0.6207787990570068
+        },
+        "ok": true,
+        "cleaned": "Hold on Mark, I am testing the mic filter on Discord.",
+        "ms": 43.12
+      },
+      {
+        "suite": "v2",
+        "id": "33_interleaved_stale_buffer_reset",
+        "want": "reply",
+        "decided": "reply",
+        "raw": "reply",
+        "conf": 0.9469884634017944,
+        "probs": {
+          "reply": 0.9646589756011963,
+          "keep_listening": 0.019253872334957123,
+          "not_for_me": 0.016087211668491364
+        },
+        "ok": true,
+        "cleaned": "Hey Paseo, show me the server health output.",
+        "ms": 23.3
+      },
+      {
+        "suite": "v2",
+        "id": "34_silence_noise_only",
+        "want": "noise_ignored",
+        "decided": "noise_ignored",
+        "raw": "noise_ignored",
+        "ok": true,
+        "cleaned": ""
+      },
+      {
+        "suite": "v2",
+        "id": "35_very_quiet_request",
+        "want": "reply",
+        "decided": "reply",
+        "raw": "reply",
+        "conf": 0.9361061155796051,
+        "probs": {
+          "reply": 0.9574040770530701,
+          "keep_listening": 0.017673000693321228,
+          "not_for_me": 0.024922924116253853
+        },
+        "ok": true,
+        "cleaned": "Hey Paseo, can you read the last five lines of the daemon log?",
+        "ms": 23.27
+      },
+      {
+        "suite": "v2",
+        "id": "36_discord_address_friend_about_paseo",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "raw": "not_for_me",
+        "conf": 0.977231353521347,
+        "probs": {
+          "reply": 0.007174870930612087,
+          "keep_listening": 0.008004147559404373,
+          "not_for_me": 0.9848209023475647
+        },
+        "ok": true,
+        "cleaned": "Hey Alex, the entire time we talked, nothing got sent to Paseo.",
+        "ms": 24.03
+      },
+      {
+        "suite": "v3",
+        "id": "v3_01_garbled_name_logs",
+        "want": "reply",
+        "decided": "reply",
+        "raw": "reply",
+        "conf": 0.9758754074573517,
+        "probs": {
+          "reply": 0.9839169383049011,
+          "keep_listening": 0.011454887688159943,
+          "not_for_me": 0.004628193099051714
+        },
+        "ok": true,
+        "cleaned": "Hey Pazio, check the daemon logs for errors.",
+        "ms": 24.27
+      },
+      {
+        "suite": "v3",
+        "id": "v3_02_garbled_name_after_discord",
+        "want": "reply",
+        "decided": "reply",
+        "raw": "reply",
+        "conf": 0.9396013915538788,
+        "probs": {
+          "reply": 0.9597342610359192,
+          "keep_listening": 0.01217602752149105,
+          "not_for_me": 0.028089797124266624
+        },
+        "ok": true,
+        "cleaned": "Yo Paseo, restart the worker process.",
+        "ms": 23.93
+      },
+      {
+        "suite": "v3",
+        "id": "v3_03_garbled_name_port",
+        "want": "reply",
+        "decided": "reply",
+        "raw": "reply",
+        "conf": 0.9327327013015747,
+        "probs": {
+          "reply": 0.9551551342010498,
+          "keep_listening": 0.013413327746093273,
+          "not_for_me": 0.031431522220373154
+        },
+        "ok": true,
+        "cleaned": "Hey Tapasio, what is using port 3000?",
+        "ms": 51.26
+      },
+      {
+        "suite": "v3",
+        "id": "v3_04_no_name_after_discord_coding",
+        "want": "reply",
+        "decided": "reply",
+        "raw": "reply",
+        "conf": 0.9741259813308716,
+        "probs": {
+          "reply": 0.982750654220581,
+          "keep_listening": 0.01041743066161871,
+          "not_for_me": 0.00683191791176796
+        },
+        "ok": true,
+        "cleaned": "Check why the unit tests are failing in the auth package.",
+        "ms": 77.03
+      },
+      {
+        "suite": "v3",
+        "id": "v3_05_no_name_after_discord_logs",
+        "want": "reply",
+        "decided": "reply",
+        "raw": "reply",
+        "conf": 0.9194096326828003,
+        "probs": {
+          "reply": 0.9462730884552002,
+          "keep_listening": 0.033933620899915695,
+          "not_for_me": 0.019793303683400154
+        },
+        "ok": true,
+        "cleaned": "Show me the last 10 lines of the error log.",
+        "ms": 91.67
+      },
+      {
+        "suite": "v3",
+        "id": "v3_06_no_name_stack_trace",
+        "want": "reply",
+        "decided": "reply",
+        "raw": "reply",
+        "conf": 0.9219591617584229,
+        "probs": {
+          "reply": 0.9479727745056152,
+          "keep_listening": 0.027637388557195663,
+          "not_for_me": 0.024389909580349922
+        },
+        "ok": true,
+        "cleaned": "Can you explain what that stack trace means?",
+        "ms": 23.72
+      },
+      {
+        "suite": "v3",
+        "id": "v3_07_context_answer_to_assistant_question",
+        "want": "reply",
+        "decided": "reply",
+        "raw": "reply",
+        "conf": 0.9789070188999176,
+        "probs": {
+          "reply": 0.9859380125999451,
+          "keep_listening": 0.0060487003065645695,
+          "not_for_me": 0.0080132270231843
+        },
+        "ok": true,
+        "cleaned": "Just run the smoke test.",
+        "ms": 42.81
+      },
+      {
+        "suite": "v3",
+        "id": "v3_08_context_pushback_no_name",
+        "want": "reply",
+        "decided": "reply",
+        "raw": "reply",
+        "conf": 0.748596727848053,
+        "probs": {
+          "reply": 0.8323978185653687,
+          "keep_listening": 0.040354348719120026,
+          "not_for_me": 0.12724784016609192
+        },
+        "ok": true,
+        "cleaned": "Wait, why did you pick that port instead of 8090?",
+        "ms": 69.88
+      },
+      {
+        "suite": "v3",
+        "id": "v3_09_context_architectural_critique",
+        "want": "reply",
+        "decided": "reply",
+        "raw": "reply",
+        "conf": 0.9358452260494232,
+        "probs": {
+          "reply": 0.9572301506996155,
+          "keep_listening": 0.017260469496250153,
+          "not_for_me": 0.025509320199489594
+        },
+        "ok": true,
+        "cleaned": "Adding individual fixes like that won't scale, find a cleaner design.",
+        "ms": 45.67
+      },
+      {
+        "suite": "v3",
+        "id": "v3_10_discord_teammate_question",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "raw": "not_for_me",
+        "conf": 0.9798709154129028,
+        "probs": {
+          "reply": 0.006343115586787462,
+          "keep_listening": 0.007076256442815065,
+          "not_for_me": 0.9865806102752686
+        },
+        "ok": true,
+        "cleaned": "Hey Marcus, did you push your branch to the server yet?",
+        "ms": 92.47
+      },
+      {
+        "suite": "v3",
+        "id": "v3_11_discord_about_assistant_with_friend",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "raw": "not_for_me",
+        "conf": 0.9687487781047821,
+        "probs": {
+          "reply": 0.007713338825851679,
+          "keep_listening": 0.013120830059051514,
+          "not_for_me": 0.9791658520698547
+        },
+        "ok": true,
+        "cleaned": "Hey Sam, the whole time we talked about lunch, the assistant didn't trigger once.",
+        "ms": 72.21
+      },
+      {
+        "suite": "v3",
+        "id": "v3_12_discord_narrating_to_friend",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "raw": "not_for_me",
+        "conf": 0.95194411277771,
+        "probs": {
+          "reply": 0.023856783285737038,
+          "keep_listening": 0.008180523291230202,
+          "not_for_me": 0.9679627418518066
+        },
+        "ok": true,
+        "cleaned": "Yeah, I am asking the AI to inspect the server logs right now.",
+        "ms": 38.76
+      },
+      {
+        "suite": "v3",
+        "id": "v3_13_self_mutter_headset",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "raw": "not_for_me",
+        "conf": 0.9769026041030884,
+        "probs": {
+          "reply": 0.009067867882549763,
+          "keep_listening": 0.006330392323434353,
+          "not_for_me": 0.9846017360687256
+        },
+        "ok": true,
+        "cleaned": "Man, my headset cable keeps catching on my chair.",
+        "ms": 25.93
+      },
+      {
+        "suite": "v3",
+        "id": "v3_14_multipart_commit_pause",
+        "want": "keep_listening",
+        "decided": "keep_listening",
+        "raw": "keep_listening",
+        "conf": 0.9228737056255341,
+        "probs": {
+          "reply": 0.03509623557329178,
+          "keep_listening": 0.9485824704170227,
+          "not_for_me": 0.01632126234471798
+        },
+        "ok": true,
+        "cleaned": "Look at the last commit in.",
+        "ms": 24.41
+      },
+      {
+        "suite": "v3",
+        "id": "v3_14_multipart_commit_pause",
+        "want": "reply",
+        "decided": "reply",
+        "raw": "reply",
+        "conf": 0.8708391189575195,
+        "probs": {
+          "reply": 0.9138927459716797,
+          "keep_listening": 0.06646127998828888,
+          "not_for_me": 0.019645916298031807
+        },
+        "ok": true,
+        "cleaned": "the backend repository and tell me who authored it?",
+        "ms": 54.36
+      }
+    ]
+  },
+  "realRaw": {
+    "ok": 8,
+    "total": 8,
+    "falseDrop": 0,
+    "falseTrig": 0,
+    "p50_ms": 24.44,
+    "p95_ms": 91.71,
+    "rows": [
+      {
+        "name": "tupaccio_after_paseo",
+        "want": "reply",
+        "decided": "reply",
+        "raw": "reply",
+        "conf": 0.577271968126297,
+        "probs": {
+          "reply": 0.718181312084198,
+          "keep_listening": 0.23868854343891144,
+          "not_for_me": 0.043130140751600266
+        },
+        "ok": true,
+        "ms": 24.41
+      },
+      {
+        "name": "payco_after_paseo",
+        "want": "reply",
+        "decided": "reply",
+        "raw": "reply",
+        "conf": 0.9470110833644867,
+        "probs": {
+          "reply": 0.9646740555763245,
+          "keep_listening": 0.02198895625770092,
+          "not_for_me": 0.013336976058781147
+        },
+        "ok": true,
+        "ms": 57.56
+      },
+      {
+        "name": "pacio_after_paseo",
+        "want": "reply",
+        "decided": "reply",
+        "raw": "reply",
+        "conf": 0.8569627106189728,
+        "probs": {
+          "reply": 0.9046418070793152,
+          "keep_listening": 0.08179522305727005,
+          "not_for_me": 0.013562977313995361
+        },
+        "ok": true,
+        "ms": 24.44
+      },
+      {
+        "name": "cardboard_about_paseo",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "raw": "not_for_me",
+        "conf": 0.9773081541061401,
+        "probs": {
+          "reply": 0.005009127780795097,
+          "keep_listening": 0.010118717327713966,
+          "not_for_me": 0.9848721027374268
+        },
+        "ok": true,
+        "ms": 23.87
+      },
+      {
+        "name": "buffer_feedback",
+        "want": "reply",
+        "decided": "reply",
+        "raw": "reply",
+        "conf": 0.9395142197608948,
+        "probs": {
+          "reply": 0.9596761465072632,
+          "keep_listening": 0.02204660139977932,
+          "not_for_me": 0.018277272582054138
+        },
+        "ok": true,
+        "ms": 25.31
+      },
+      {
+        "name": "fine_tuning_suggestion",
+        "want": "reply",
+        "decided": "reply",
+        "raw": "reply",
+        "conf": 0.7999352812767029,
+        "probs": {
+          "reply": 0.8666235208511353,
+          "keep_listening": 0.10996381938457489,
+          "not_for_me": 0.02341265231370926
+        },
+        "ok": true,
+        "ms": 36.46
+      },
+      {
+        "name": "no_name_pushback",
+        "want": "reply",
+        "decided": "reply",
+        "raw": "reply",
+        "conf": 0.9549156427383423,
+        "probs": {
+          "reply": 0.9699437618255615,
+          "keep_listening": 0.007066484075039625,
+          "not_for_me": 0.022989798337221146
+        },
+        "ok": true,
+        "ms": 91.71
+      },
+      {
+        "name": "paseo_in_third_person",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "raw": "not_for_me",
+        "conf": 0.9587070345878601,
+        "probs": {
+          "reply": 0.020661626011133194,
+          "keep_listening": 0.00686692027375102,
+          "not_for_me": 0.9724713563919067
+        },
+        "ok": true,
+        "ms": 24.19
+      }
+    ]
+  },
+  "realRule": {
+    "ok": 8,
+    "total": 8,
+    "falseDrop": 0,
+    "falseTrig": 0,
+    "p50_ms": 23.54,
+    "p95_ms": 55.1,
+    "rows": [
+      {
+        "name": "tupaccio_after_paseo",
+        "want": "reply",
+        "decided": "reply",
+        "raw": "reply",
+        "conf": 0.577271968126297,
+        "probs": {
+          "reply": 0.718181312084198,
+          "keep_listening": 0.23868854343891144,
+          "not_for_me": 0.043130140751600266
+        },
+        "ok": true,
+        "ms": 55.1
+      },
+      {
+        "name": "payco_after_paseo",
+        "want": "reply",
+        "decided": "reply",
+        "raw": "reply",
+        "conf": 0.9470110833644867,
+        "probs": {
+          "reply": 0.9646740555763245,
+          "keep_listening": 0.02198895625770092,
+          "not_for_me": 0.013336976058781147
+        },
+        "ok": true,
+        "ms": 47.87
+      },
+      {
+        "name": "pacio_after_paseo",
+        "want": "reply",
+        "decided": "reply",
+        "raw": "reply",
+        "conf": 0.8569627106189728,
+        "probs": {
+          "reply": 0.9046418070793152,
+          "keep_listening": 0.08179522305727005,
+          "not_for_me": 0.013562977313995361
+        },
+        "ok": true,
+        "ms": 22.93
+      },
+      {
+        "name": "cardboard_about_paseo",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "raw": "not_for_me",
+        "conf": 0.9773081541061401,
+        "probs": {
+          "reply": 0.005009127780795097,
+          "keep_listening": 0.010118717327713966,
+          "not_for_me": 0.9848721027374268
+        },
+        "ok": true,
+        "ms": 37.99
+      },
+      {
+        "name": "buffer_feedback",
+        "want": "reply",
+        "decided": "reply",
+        "raw": "reply",
+        "conf": 0.9395142197608948,
+        "probs": {
+          "reply": 0.9596761465072632,
+          "keep_listening": 0.02204660139977932,
+          "not_for_me": 0.018277272582054138
+        },
+        "ok": true,
+        "ms": 23.26
+      },
+      {
+        "name": "fine_tuning_suggestion",
+        "want": "reply",
+        "decided": "reply",
+        "raw": "reply",
+        "conf": 0.7999352812767029,
+        "probs": {
+          "reply": 0.8666235208511353,
+          "keep_listening": 0.10996381938457489,
+          "not_for_me": 0.02341265231370926
+        },
+        "ok": true,
+        "ms": 23.54
+      },
+      {
+        "name": "no_name_pushback",
+        "want": "reply",
+        "decided": "reply",
+        "raw": "reply",
+        "conf": 0.9549156427383423,
+        "probs": {
+          "reply": 0.9699437618255615,
+          "keep_listening": 0.007066484075039625,
+          "not_for_me": 0.022989798337221146
+        },
+        "ok": true,
+        "ms": 24.22
+      },
+      {
+        "name": "paseo_in_third_person",
+        "want": "not_for_me",
+        "decided": "not_for_me",
+        "raw": "not_for_me",
+        "conf": 0.9587070345878601,
+        "probs": {
+          "reply": 0.020661626011133194,
+          "keep_listening": 0.00686692027375102,
+          "not_for_me": 0.9724713563919067
+        },
+        "ok": true,
+        "ms": 23.28
+      }
+    ]
+  }
+}

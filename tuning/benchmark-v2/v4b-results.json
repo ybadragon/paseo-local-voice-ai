@@ -1,0 +1,731 @@
+[
+  {
+    "id": "01_direct_git_diff",
+    "wav": "01.wav",
+    "want": "reply",
+    "decided": "reply",
+    "conf": 1,
+    "probs": {
+      "reply": 1,
+      "keep_listening": 0,
+      "not_for_me": 0
+    },
+    "ok": true,
+    "cleaned": "Can you inspect the latest git diff and tell me what changed?",
+    "sent": "Can you inspect the latest git diff and tell me what changed?"
+  },
+  {
+    "id": "02_direct_tech_terms",
+    "wav": "02.wav",
+    "want": "reply",
+    "decided": "reply",
+    "conf": 1,
+    "probs": {
+      "reply": 1,
+      "keep_listening": 0,
+      "not_for_me": 0
+    },
+    "ok": true,
+    "cleaned": "Compare the latency between Parakeet and Whisper when pinging the local daemon",
+    "sent": "Compare the latency between Parakeet and Whisper when pinging the local daemon"
+  },
+  {
+    "id": "03_direct_tuning_critique",
+    "wav": "03.wav",
+    "want": "reply",
+    "decided": "reply",
+    "conf": 0.82,
+    "probs": {
+      "reply": 0.88,
+      "keep_listening": 0.01,
+      "not_for_me": 0.11
+    },
+    "ok": true,
+    "cleaned": "I think it definitely needs adjusted, because I am not sure 20% is reliable enough.",
+    "sent": "I think it definitely needs adjusted, because I am not sure 20% is reliable enough."
+  },
+  {
+    "id": "04_direct_docker_error",
+    "wav": "04.wav",
+    "want": "reply",
+    "decided": "reply",
+    "conf": 1,
+    "probs": {
+      "reply": 1,
+      "keep_listening": 0,
+      "not_for_me": 0
+    },
+    "ok": true,
+    "cleaned": "Why did the Docker container exit with status code 137?",
+    "sent": "Why did the Docker container exit with status code 137?"
+  },
+  {
+    "id": "05_direct_worktree_cmd",
+    "wav": "05.wav",
+    "want": "reply",
+    "decided": "reply",
+    "conf": 1,
+    "probs": {
+      "reply": 1,
+      "keep_listening": 0,
+      "not_for_me": 0
+    },
+    "ok": true,
+    "cleaned": "Create a new Git Work Tree for the authentication refactor.",
+    "sent": "Create a new Git Work Tree for the authentication refactor."
+  },
+  {
+    "id": "06_direct_negative_confirmation",
+    "wav": "06.wav",
+    "want": "reply",
+    "decided": "reply",
+    "conf": 0.97,
+    "probs": {
+      "reply": 0.98,
+      "keep_listening": 0.01,
+      "not_for_me": 0.01
+    },
+    "ok": true,
+    "cleaned": "No, wait until the background benchmark finishes first.",
+    "sent": "No, wait until the background benchmark finishes first."
+  },
+  {
+    "id": "07_direct_positive_confirmation",
+    "wav": "07.wav",
+    "want": "reply",
+    "decided": "reply",
+    "conf": 1,
+    "probs": {
+      "reply": 1,
+      "keep_listening": 0,
+      "not_for_me": 0
+    },
+    "ok": true,
+    "cleaned": "Yeah, go ahead and drop it down to 2 minutes",
+    "sent": "Yeah, go ahead and drop it down to 2 minutes"
+  },
+  {
+    "id": "08_multipart_2step_downloads",
+    "wav": "08a.wav",
+    "want": "keep_listening",
+    "decided": "keep_listening",
+    "conf": 0.97,
+    "probs": {
+      "reply": 0.02,
+      "keep_listening": 0.98,
+      "not_for_me": 0
+    },
+    "ok": true,
+    "cleaned": "Look inside my downloads folder for",
+    "sent": ""
+  },
+  {
+    "id": "08_multipart_2step_downloads",
+    "wav": "08b.wav",
+    "want": "reply",
+    "decided": "reply",
+    "conf": 0.94,
+    "probs": {
+      "reply": 0.96,
+      "keep_listening": 0.04,
+      "not_for_me": 0
+    },
+    "ok": true,
+    "cleaned": "The archive I downloaded this morning.",
+    "sent": "Look inside my downloads folder for The archive I downloaded this morning."
+  },
+  {
+    "id": "09_multipart_2step_backup",
+    "wav": "09a.wav",
+    "want": "keep_listening",
+    "decided": "keep_listening",
+    "conf": 0.94,
+    "probs": {
+      "reply": 0.03,
+      "keep_listening": 0.96,
+      "not_for_me": 0.01
+    },
+    "ok": true,
+    "cleaned": "So before you overwrite that config",
+    "sent": ""
+  },
+  {
+    "id": "09_multipart_2step_backup",
+    "wav": "09b.wav",
+    "want": "reply",
+    "decided": "reply",
+    "conf": 0.92,
+    "probs": {
+      "reply": 0.95,
+      "keep_listening": 0.03,
+      "not_for_me": 0.02
+    },
+    "ok": true,
+    "cleaned": "Save a backup copy in the temp directory",
+    "sent": "So before you overwrite that config Save a backup copy in the temp directory"
+  },
+  {
+    "id": "10_multipart_3step_auth",
+    "wav": "10a.wav",
+    "want": "keep_listening",
+    "decided": "reply",
+    "conf": 1,
+    "probs": {
+      "reply": 1,
+      "keep_listening": 0,
+      "not_for_me": 0
+    },
+    "ok": false,
+    "cleaned": "Open the Billing module.",
+    "sent": "Open the Billing module."
+  },
+  {
+    "id": "10_multipart_3step_auth",
+    "wav": "10b.wav",
+    "want": "keep_listening",
+    "decided": "reply",
+    "conf": 0.97,
+    "probs": {
+      "reply": 0.98,
+      "keep_listening": 0.02,
+      "not_for_me": 0
+    },
+    "ok": false,
+    "cleaned": "Find the webhook signature handler.",
+    "sent": "Find the webhook signature handler."
+  },
+  {
+    "id": "10_multipart_3step_auth",
+    "wav": "10c.wav",
+    "want": "reply",
+    "decided": "reply",
+    "conf": 0.91,
+    "probs": {
+      "reply": 0.94,
+      "keep_listening": 0.06,
+      "not_for_me": 0
+    },
+    "ok": true,
+    "cleaned": "and check why it rejects valid payloads.",
+    "sent": "and check why it rejects valid payloads."
+  },
+  {
+    "id": "11_multipart_3step_thinking",
+    "wav": "11a.wav",
+    "want": "keep_listening",
+    "decided": "keep_listening",
+    "conf": 0.97,
+    "probs": {
+      "reply": 0,
+      "keep_listening": 0.98,
+      "not_for_me": 0.02
+    },
+    "ok": true,
+    "cleaned": "Hold on, let me think about how to phrase this.",
+    "sent": ""
+  },
+  {
+    "id": "11_multipart_3step_thinking",
+    "wav": "11b.wav",
+    "want": "reply",
+    "decided": "reply",
+    "conf": 0.82,
+    "probs": {
+      "reply": 0.88,
+      "keep_listening": 0.12,
+      "not_for_me": 0
+    },
+    "ok": true,
+    "cleaned": "OK, compare memory usage across all three worker processes.",
+    "sent": "Hold on, let me think about how to phrase this. OK, compare memory usage across all three worker processes."
+  },
+  {
+    "id": "12_multipart_4step_list",
+    "wav": "12a.wav",
+    "want": "keep_listening",
+    "decided": "keep_listening",
+    "conf": 0.5,
+    "probs": {
+      "reply": 0.33,
+      "keep_listening": 0.67,
+      "not_for_me": 0
+    },
+    "ok": true,
+    "cleaned": "I want you to check three endpoints for me",
+    "sent": ""
+  },
+  {
+    "id": "12_multipart_4step_list",
+    "wav": "12b.wav",
+    "want": "keep_listening",
+    "decided": "keep_listening",
+    "conf": 0.96,
+    "probs": {
+      "reply": 0.03,
+      "keep_listening": 0.97,
+      "not_for_me": 0
+    },
+    "ok": true,
+    "cleaned": "First the health check route",
+    "sent": ""
+  },
+  {
+    "id": "12_multipart_4step_list",
+    "wav": "12c.wav",
+    "want": "keep_listening",
+    "decided": "keep_listening",
+    "conf": 0.94,
+    "probs": {
+      "reply": 0.04,
+      "keep_listening": 0.96,
+      "not_for_me": 0
+    },
+    "ok": true,
+    "cleaned": "Second the metrics endpoint",
+    "sent": ""
+  },
+  {
+    "id": "12_multipart_4step_list",
+    "wav": "12d.wav",
+    "want": "reply",
+    "decided": "reply",
+    "conf": 0.92,
+    "probs": {
+      "reply": 0.95,
+      "keep_listening": 0.05,
+      "not_for_me": 0
+    },
+    "ok": true,
+    "cleaned": "and third the login callback",
+    "sent": "I want you to check three endpoints for me First the health check route Second the metrics endpoint and third the login callback"
+  },
+  {
+    "id": "13_active_convo_no_name_opinion",
+    "wav": "13a.wav",
+    "want": "reply",
+    "decided": "reply",
+    "conf": 0.96,
+    "probs": {
+      "reply": 0.97,
+      "keep_listening": 0.01,
+      "not_for_me": 0.02
+    },
+    "ok": true,
+    "cleaned": "I am not sure resetting the buffer after every pause makes sense.",
+    "sent": "I am not sure resetting the buffer after every pause makes sense."
+  },
+  {
+    "id": "13_active_convo_no_name_opinion",
+    "wav": "13b.wav",
+    "want": "reply",
+    "decided": "reply",
+    "conf": 0.98,
+    "probs": {
+      "reply": 0.99,
+      "keep_listening": 0.01,
+      "not_for_me": 0
+    },
+    "ok": true,
+    "cleaned": "Maybe try adjusting that during the next benchmark run.",
+    "sent": "Maybe try adjusting that during the next benchmark run."
+  },
+  {
+    "id": "14_active_convo_followup_detail",
+    "wav": "14.wav",
+    "want": "reply",
+    "decided": "reply",
+    "conf": 0.91,
+    "probs": {
+      "reply": 0.94,
+      "keep_listening": 0.02,
+      "not_for_me": 0.04
+    },
+    "ok": true,
+    "cleaned": "Oh right, I changed the port number in the environment file earlier",
+    "sent": "Oh right, I changed the port number in the environment file earlier"
+  },
+  {
+    "id": "15_active_convo_correction",
+    "wav": "15.wav",
+    "want": "reply",
+    "decided": "reply",
+    "conf": 1,
+    "probs": {
+      "reply": 1,
+      "keep_listening": 0,
+      "not_for_me": 0
+    },
+    "ok": true,
+    "cleaned": "Actually look inside the client package instead.",
+    "sent": "Actually look inside the client package instead."
+  },
+  {
+    "id": "16_discord_friend_question",
+    "wav": "16.wav",
+    "want": "not_for_me",
+    "decided": "not_for_me",
+    "conf": 0.91,
+    "probs": {
+      "reply": 0.06,
+      "keep_listening": 0,
+      "not_for_me": 0.94
+    },
+    "ok": true,
+    "cleaned": "Hey Alex, are you jumping into the next match?",
+    "sent": ""
+  },
+  {
+    "id": "17_discord_mic_barking",
+    "wav": "17.wav",
+    "want": "not_for_me",
+    "decided": "reply",
+    "conf": 0.42,
+    "probs": {
+      "reply": 0.61,
+      "keep_listening": 0,
+      "not_for_me": 0.39
+    },
+    "ok": false,
+    "cleaned": "Mute your mic for a second, your dog is barking",
+    "sent": "Mute your mic for a second, your dog is barking"
+  },
+  {
+    "id": "18_discord_callout",
+    "wav": "18.wav",
+    "want": "not_for_me",
+    "decided": "not_for_me",
+    "conf": 0.98,
+    "probs": {
+      "reply": 0.01,
+      "keep_listening": 0,
+      "not_for_me": 0.99
+    },
+    "ok": true,
+    "cleaned": "Watch the left flank, there are two guys pushing.",
+    "sent": ""
+  },
+  {
+    "id": "19_discord_sticky_followup",
+    "wav": "19.wav",
+    "want": "not_for_me",
+    "decided": "not_for_me",
+    "conf": 0.98,
+    "probs": {
+      "reply": 0.01,
+      "keep_listening": 0,
+      "not_for_me": 0.99
+    },
+    "ok": true,
+    "cleaned": "Yeah the audio sync was completely messed up.",
+    "sent": ""
+  },
+  {
+    "id": "20_family_dinner",
+    "wav": "20.wav",
+    "want": "not_for_me",
+    "decided": "not_for_me",
+    "conf": 0.94,
+    "probs": {
+      "reply": 0.01,
+      "keep_listening": 0.03,
+      "not_for_me": 0.96
+    },
+    "ok": true,
+    "cleaned": "Hold on sweetie, I will be right down for dinner.",
+    "sent": ""
+  },
+  {
+    "id": "21_family_bedtime",
+    "wav": "21.wav",
+    "want": "not_for_me",
+    "decided": "not_for_me",
+    "conf": 0.56,
+    "probs": {
+      "reply": 0.26,
+      "keep_listening": 0.03,
+      "not_for_me": 0.71
+    },
+    "ok": true,
+    "cleaned": "Go brush your teeth and grab your favorite book",
+    "sent": ""
+  },
+  {
+    "id": "22_self_clicked_tab",
+    "wav": "22.wav",
+    "want": "not_for_me",
+    "decided": "not_for_me",
+    "conf": 1,
+    "probs": {
+      "reply": 0,
+      "keep_listening": 0,
+      "not_for_me": 1
+    },
+    "ok": true,
+    "cleaned": "I just clicked the wrong browser tab.",
+    "sent": ""
+  },
+  {
+    "id": "23_self_mouse_wheel",
+    "wav": "23.wav",
+    "want": "not_for_me",
+    "decided": "not_for_me",
+    "conf": 0.98,
+    "probs": {
+      "reply": 0.01,
+      "keep_listening": 0,
+      "not_for_me": 0.99
+    },
+    "ok": true,
+    "cleaned": "My mouse wheel is acting weird today.",
+    "sent": ""
+  },
+  {
+    "id": "24_self_bumped_mic",
+    "wav": "24.wav",
+    "want": "not_for_me",
+    "decided": "not_for_me",
+    "conf": 0.89,
+    "probs": {
+      "reply": 0.06,
+      "keep_listening": 0.01,
+      "not_for_me": 0.93
+    },
+    "ok": true,
+    "cleaned": "I accidentally bumped my microphone arm",
+    "sent": ""
+  },
+  {
+    "id": "25_self_phone_notif",
+    "wav": "25.wav",
+    "want": "not_for_me",
+    "decided": "not_for_me",
+    "conf": 1,
+    "probs": {
+      "reply": 0,
+      "keep_listening": 0,
+      "not_for_me": 1
+    },
+    "ok": true,
+    "cleaned": "Oh, looks like my package just arrived",
+    "sent": ""
+  },
+  {
+    "id": "26_self_grab_water",
+    "wav": "26.wav",
+    "want": "not_for_me",
+    "decided": "not_for_me",
+    "conf": 0.92,
+    "probs": {
+      "reply": 0.01,
+      "keep_listening": 0.04,
+      "not_for_me": 0.95
+    },
+    "ok": true,
+    "cleaned": "I am going to grab a glass of water, be right back.",
+    "sent": ""
+  },
+  {
+    "id": "27_third_person_about_assistant",
+    "wav": "27.wav",
+    "want": "not_for_me",
+    "decided": "not_for_me",
+    "conf": 0.8,
+    "probs": {
+      "reply": 0.13,
+      "keep_listening": 0,
+      "not_for_me": 0.87
+    },
+    "ok": true,
+    "cleaned": "Oh nice, the model actually caught that one.",
+    "sent": ""
+  },
+  {
+    "id": "28_third_person_mentioning_name",
+    "wav": "28.wav",
+    "want": "not_for_me",
+    "decided": "not_for_me",
+    "conf": 0.98,
+    "probs": {
+      "reply": 0.01,
+      "keep_listening": 0,
+      "not_for_me": 0.99
+    },
+    "ok": true,
+    "cleaned": "If I ask Paseo to summarize the logs, it should wake up right away.",
+    "sent": ""
+  },
+  {
+    "id": "29_third_person_storytelling",
+    "wav": "29.wav",
+    "want": "not_for_me",
+    "decided": "not_for_me",
+    "conf": 1,
+    "probs": {
+      "reply": 0,
+      "keep_listening": 0,
+      "not_for_me": 1
+    },
+    "ok": true,
+    "cleaned": "I told Paseo earlier to benchmark Whisper, and it finished in a few seconds.",
+    "sent": ""
+  },
+  {
+    "id": "30_switch_back_from_discord_with_name",
+    "wav": "30a.wav",
+    "want": "keep_listening",
+    "decided": "keep_listening",
+    "conf": 0.61,
+    "probs": {
+      "reply": 0.17,
+      "keep_listening": 0.74,
+      "not_for_me": 0.09
+    },
+    "ok": true,
+    "cleaned": "Alright Paseo, listen up.",
+    "sent": ""
+  },
+  {
+    "id": "30_switch_back_from_discord_with_name",
+    "wav": "30b.wav",
+    "want": "reply",
+    "decided": "reply",
+    "conf": 0.7,
+    "probs": {
+      "reply": 0.8,
+      "keep_listening": 0,
+      "not_for_me": 0.2
+    },
+    "ok": true,
+    "cleaned": "What is running on port 8093 right now?",
+    "sent": "Alright Paseo, listen up. What is running on port 8093 right now?"
+  },
+  {
+    "id": "31_switch_back_from_discord_question",
+    "wav": "31.wav",
+    "want": "reply",
+    "decided": "reply",
+    "conf": 0.74,
+    "probs": {
+      "reply": 0.83,
+      "keep_listening": 0,
+      "not_for_me": 0.17
+    },
+    "ok": true,
+    "cleaned": "Hey Paseo, did the test suite finish running yet?",
+    "sent": "Hey Paseo, did the test suite finish running yet?"
+  },
+  {
+    "id": "32_switch_from_paseo_to_discord_to_paseo",
+    "wav": "32a.wav",
+    "want": "reply",
+    "decided": "reply",
+    "conf": 1,
+    "probs": {
+      "reply": 1,
+      "keep_listening": 0,
+      "not_for_me": 0
+    },
+    "ok": true,
+    "cleaned": "Check my current disk usage.",
+    "sent": "Check my current disk usage."
+  },
+  {
+    "id": "32_switch_from_paseo_to_discord_to_paseo",
+    "wav": "32b.wav",
+    "want": "not_for_me",
+    "decided": "not_for_me",
+    "conf": 0.76,
+    "probs": {
+      "reply": 0.15,
+      "keep_listening": 0.01,
+      "not_for_me": 0.84
+    },
+    "ok": true,
+    "cleaned": "Wait Chris, did you push the branch yet?",
+    "sent": ""
+  },
+  {
+    "id": "32_switch_from_paseo_to_discord_to_paseo",
+    "wav": "32c.wav",
+    "want": "reply",
+    "decided": "reply",
+    "conf": 0.94,
+    "probs": {
+      "reply": 0.96,
+      "keep_listening": 0,
+      "not_for_me": 0.04
+    },
+    "ok": true,
+    "cleaned": "Paseo, pull the latest commits from Maine.",
+    "sent": "Paseo, pull the latest commits from Maine."
+  },
+  {
+    "id": "33_interleaved_stale_buffer_reset",
+    "wav": "33a.wav",
+    "want": "keep_listening",
+    "decided": "keep_listening",
+    "conf": 0.98,
+    "probs": {
+      "reply": 0.01,
+      "keep_listening": 0.99,
+      "not_for_me": 0
+    },
+    "ok": true,
+    "cleaned": "In order to verify that,",
+    "sent": ""
+  },
+  {
+    "id": "33_interleaved_stale_buffer_reset",
+    "wav": "33b.wav",
+    "want": "not_for_me",
+    "decided": "not_for_me",
+    "conf": 0.67,
+    "probs": {
+      "reply": 0.04,
+      "keep_listening": 0.18,
+      "not_for_me": 0.78
+    },
+    "ok": true,
+    "cleaned": "Hold on Mark, I am testing the mic filter on Discord.",
+    "sent": ""
+  },
+  {
+    "id": "33_interleaved_stale_buffer_reset",
+    "wav": "33c.wav",
+    "want": "reply",
+    "decided": "reply",
+    "conf": 0.77,
+    "probs": {
+      "reply": 0.85,
+      "keep_listening": 0,
+      "not_for_me": 0.15
+    },
+    "ok": true,
+    "cleaned": "Hey Paseo, show me the server health output.",
+    "sent": "Hey Paseo, show me the server health output."
+  },
+  {
+    "id": "34_silence_noise_only",
+    "wav": "34_silence.wav",
+    "want": "noise_ignored",
+    "decided": "noise_ignored",
+    "ok": true,
+    "cleaned": "",
+    "sent": ""
+  },
+  {
+    "id": "35_very_quiet_request",
+    "wav": "35_quiet.wav",
+    "want": "reply",
+    "decided": "reply",
+    "conf": 1,
+    "probs": {
+      "reply": 1,
+      "keep_listening": 0,
+      "not_for_me": 0
+    },
+    "ok": true,
+    "cleaned": "Hey Paseo, can you read the last five lines of the daemon log?",
+    "sent": "Hey Paseo, can you read the last five lines of the daemon log?"
+  }
+]

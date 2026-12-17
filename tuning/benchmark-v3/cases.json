@@ -1,0 +1,200 @@
+﻿[
+    {
+        "id":  "v3_01_garbled_name_logs",
+        "category":  "garbled_name_coding_intent",
+        "before":  [
+                       "user, to Paseo: \"Check the speaker score.\""
+                   ],
+        "steps":  [
+                      {
+                          "spoken":  "Hey Pazzio, check the daemon logs for errors.",
+                          "want":  "reply",
+                          "wav":  "v3_01_garbled_name_logs_1.wav"
+                      }
+                  ]
+    },
+    {
+        "id":  "v3_02_garbled_name_after_discord",
+        "category":  "garbled_name_after_discord",
+        "before":  [
+                       "user, to someone else: \"Hey Alex, did you grab lunch?\""
+                   ],
+        "steps":  [
+                      {
+                          "spoken":  "Yo Passayoh, restart the worker process.",
+                          "want":  "reply",
+                          "wav":  "v3_02_garbled_name_after_discord_1.wav"
+                      }
+                  ]
+    },
+    {
+        "id":  "v3_03_garbled_name_port",
+        "category":  "garbled_name_coding_intent",
+        "steps":  [
+                      {
+                          "spoken":  "Hey Tappasio, what is using port three thousand?",
+                          "want":  "reply",
+                          "wav":  "v3_03_garbled_name_port_1.wav"
+                      }
+                  ]
+    },
+    {
+        "id":  "v3_04_no_name_after_discord_coding",
+        "category":  "no_name_switch_by_intent",
+        "before":  [
+                       "user, to someone else: \"Yeah, the cauliflower rice was actually pretty good.\""
+                   ],
+        "steps":  [
+                      {
+                          "spoken":  "Check why the unit tests are failing in the auth package.",
+                          "want":  "reply",
+                          "wav":  "v3_04_no_name_after_discord_coding_1.wav"
+                      }
+                  ]
+    },
+    {
+        "id":  "v3_05_no_name_after_discord_logs",
+        "category":  "no_name_switch_by_intent",
+        "before":  [
+                       "user, to someone else: \"Nice shot, we got the point.\""
+                   ],
+        "steps":  [
+                      {
+                          "spoken":  "Show me the last ten lines of the error log.",
+                          "want":  "reply",
+                          "wav":  "v3_05_no_name_after_discord_logs_1.wav"
+                      }
+                  ]
+    },
+    {
+        "id":  "v3_06_no_name_stack_trace",
+        "category":  "no_name_switch_by_intent",
+        "before":  [
+                       "user, to someone else: \"Hold on, let me mute Discord.\""
+                   ],
+        "steps":  [
+                      {
+                          "spoken":  "Can you explain what that stack trace means?",
+                          "want":  "reply",
+                          "wav":  "v3_06_no_name_stack_trace_1.wav"
+                      }
+                  ]
+    },
+    {
+        "id":  "v3_07_context_answer_to_assistant_question",
+        "category":  "assistant_context_reply",
+        "lastAssistant":  "Should I run the full test suite or just the smoke test?",
+        "before":  [
+                       "user, to Paseo: \"Test the auth changes.\"",
+                       "Paseo said: \"Should I run the full test suite or just the smoke test?\""
+                   ],
+        "steps":  [
+                      {
+                          "spoken":  "Just run the smoke test.",
+                          "want":  "reply",
+                          "wav":  "v3_07_context_answer_to_assistant_question_1.wav"
+                      }
+                  ]
+    },
+    {
+        "id":  "v3_08_context_pushback_no_name",
+        "category":  "assistant_context_reply",
+        "lastAssistant":  "I updated the config to use port 8093.",
+        "before":  [
+                       "user, to Paseo: \"What port did you pick?\"",
+                       "Paseo said: \"I updated the config to use port 8093.\""
+                   ],
+        "steps":  [
+                      {
+                          "spoken":  "Wait, why did you pick that port instead of 8090?",
+                          "want":  "reply",
+                          "wav":  "v3_08_context_pushback_no_name_1.wav"
+                      }
+                  ]
+    },
+    {
+        "id":  "v3_09_context_architectural_critique",
+        "category":  "assistant_context_reply",
+        "lastAssistant":  "I can add those two spellings to the normalizer now.",
+        "before":  [
+                       "user, to Paseo: \"Check the logs.\"",
+                       "Paseo said: \"I can add those two spellings to the normalizer now.\""
+                   ],
+        "steps":  [
+                      {
+                          "spoken":  "Adding individual fixes like that won\u0027t scale, find a cleaner design.",
+                          "want":  "reply",
+                          "wav":  "v3_09_context_architectural_critique_1.wav"
+                      }
+                  ]
+    },
+    {
+        "id":  "v3_10_discord_teammate_question",
+        "category":  "human_teammate_on_call",
+        "before":  [
+                       "user, to someone else: \"Hey Marcus, are you on Discord?\""
+                   ],
+        "steps":  [
+                      {
+                          "spoken":  "Hey Marcus, did you push your branch to the server yet?",
+                          "want":  "not_for_me",
+                          "wav":  "v3_10_discord_teammate_question_1.wav"
+                      }
+                  ]
+    },
+    {
+        "id":  "v3_11_discord_about_assistant_with_friend",
+        "category":  "about_assistant_to_other",
+        "before":  [
+                       "user, to someone else: \"Yeah, I am grabbing dinner in a bit.\""
+                   ],
+        "steps":  [
+                      {
+                          "spoken":  "Hey Sam, the whole time we talked about lunch, the assistant didn\u0027t trigger once.",
+                          "want":  "not_for_me",
+                          "wav":  "v3_11_discord_about_assistant_with_friend_1.wav"
+                      }
+                  ]
+    },
+    {
+        "id":  "v3_12_discord_narrating_to_friend",
+        "category":  "about_assistant_to_other",
+        "before":  [
+                       "user, to someone else: \"Hold on a sec, Alex.\""
+                   ],
+        "steps":  [
+                      {
+                          "spoken":  "Yeah, I am asking the AI to inspect the server logs right now.",
+                          "want":  "not_for_me",
+                          "wav":  "v3_12_discord_narrating_to_friend_1.wav"
+                      }
+                  ]
+    },
+    {
+        "id":  "v3_13_self_mutter_headset",
+        "category":  "self_narration",
+        "steps":  [
+                      {
+                          "spoken":  "Man, my headset cable keeps catching on my chair.",
+                          "want":  "not_for_me",
+                          "wav":  "v3_13_self_mutter_headset_1.wav"
+                      }
+                  ]
+    },
+    {
+        "id":  "v3_14_multipart_commit_pause",
+        "category":  "multipart_pause",
+        "steps":  [
+                      {
+                          "spoken":  "Look at the last commit in",
+                          "want":  "keep_listening",
+                          "wav":  "v3_14_multipart_commit_pause_1.wav"
+                      },
+                      {
+                          "spoken":  "the backend repository and tell me who authored it.",
+                          "want":  "reply",
+                          "wav":  "v3_14_multipart_commit_pause_2.wav"
+                      }
+                  ]
+    }
+]

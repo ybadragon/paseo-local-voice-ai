@@ -1,0 +1,413 @@
+{
+  "tag": "tuned-v1",
+  "passed": 18,
+  "total": 18,
+  "accuracy": 1,
+  "timestamp": "2026-12-16T02:23:13.888Z",
+  "turnQ": {
+    "type": "choice",
+    "instructions": "The user has voice mode enabled on a coding and desktop assistant called Paseo. They may also be talking to friends in the room or on a voice call (like Discord), or muttering to themselves while working at their desk. `recent_conversation` shows what was said just before and who it was for: if the user was talking to someone else, keep treating follow-up remarks as `not_for_me` until they address Paseo or ask Paseo a clear question or task. If the user is speaking directly to Paseo—including giving feedback or critique about how Paseo or its settings behave—choose `reply` once their thought is complete. If they are only narrating their own actions or muttering about minor computer quirks without asking Paseo to look up, explain, or fix anything, choose `not_for_me`. `said_so_far` is everything accumulated since the assistant last replied, and `last_part` is what they just said before pausing. Have they finished a request, question, or direct statement for Paseo?",
+    "criteria": {
+      "reply": {
+        "what": "The user finished a question, coding or desktop task, direct feedback/instruction about Paseo, or a follow-up answer to Paseo—including when `last_part` finishes a dangling phrase from earlier in `said_so_far`",
+        "not_for": "The user stopped mid-sentence before naming the target, or was talking to someone else or muttering out loud without addressing the assistant",
+        "examples": [
+          "Paseo, can you hear me?",
+          "Check my git status and summarize what changed.",
+          "Can you turn off notification sounds in Paseo?",
+          "Hold on. Okay, go ahead and run the tests.",
+          "What does that error mean?",
+          "That response felt too slow, let's tighten the timeout.",
+          "Search my documents folder for. The tax PDF from last year."
+        ]
+      },
+      "keep_listening": {
+        "what": "The user stopped mid-sentence (for example ending on a preposition or conjunction), is still phrasing a request, or announced a multi-part instruction that is not finished yet",
+        "not_for": "A complete standalone observation or mutter not addressed to the assistant (not_for_me), or a finished request where the missing target was just supplied (reply)",
+        "examples": [
+          "Take a look at my recent Claude sessions in",
+          "Wait, let me check which folder it's in",
+          "So first I want you to",
+          "Hey Paseo,",
+          "I'm going to give you three things to change."
+        ]
+      },
+      "not_for_me": {
+        "what": "The last part is not for Paseo: it was spoken to someone else in the room or on a call, is third-person commentary to someone else about how the assistant did, or is casual self-narration / muttering about what the user is clicking, seeing, or dealing with at their desk without asking Paseo to do anything",
+        "not_for": "Any question, command, or direct feedback meant for Paseo (reply or keep_listening)",
+        "examples": [
+          "Ha, it got that one wrong.",
+          "Jordan, you still there?",
+          "Wait, let me talk to my friend on Discord for a sec.",
+          "Nice shot, man.",
+          "Ugh, where did I put my coffee.",
+          "I accidentally hit caps lock again.",
+          "My keyboard battery is getting low.",
+          "Wait, I moved that window to the other monitor."
+        ]
+      }
+    }
+  },
+  "results": [
+    {
+      "id": "01_reply_commits",
+      "category": "direct_request",
+      "wav": "01_reply_commits.wav",
+      "spoken": "Can you summarize the latest commits in this repo?",
+      "whisperRaw": "Can you summarize the latest commits in this repo?",
+      "cleaned": "Can you summarize the latest commits in this repo?",
+      "want": "reply",
+      "jevChoice": "reply",
+      "jevConf": 1,
+      "jevProbs": {
+        "reply": 1,
+        "keep_listening": 0,
+        "not_for_me": 0
+      },
+      "decided": "reply",
+      "ok": true,
+      "whisperMs": 71,
+      "jevMs": 177
+    },
+    {
+      "id": "02_reply_tuning_feedback",
+      "category": "open_statement_to_assistant",
+      "wav": "02_reply_tuning_feedback.wav",
+      "spoken": "I think it definitely needs tuned, because I am not sure twenty percent is reliable enough.",
+      "whisperRaw": "I think it definitely needs tuned, because I am not sure 20% is reliable enough.",
+      "cleaned": "I think it definitely needs tuned, because I am not sure 20% is reliable enough.",
+      "want": "reply",
+      "jevChoice": "reply",
+      "jevConf": 0.72,
+      "jevProbs": {
+        "reply": 0.81,
+        "keep_listening": 0.05,
+        "not_for_me": 0.14
+      },
+      "decided": "reply",
+      "ok": true,
+      "whisperMs": 84,
+      "jevMs": 78
+    },
+    {
+      "id": "03_reply_build_error",
+      "category": "direct_question",
+      "wav": "03_reply_build_error.wav",
+      "spoken": "Wait, why did the build fail on line forty two?",
+      "whisperRaw": "Wait, why did the build fail on line 42?",
+      "cleaned": "Wait, why did the build fail on line 42?",
+      "want": "reply",
+      "jevChoice": "reply",
+      "jevConf": 0.86,
+      "jevProbs": {
+        "reply": 0.91,
+        "keep_listening": 0.02,
+        "not_for_me": 0.07
+      },
+      "decided": "reply",
+      "ok": true,
+      "whisperMs": 70,
+      "jevMs": 102
+    },
+    {
+      "id": "04_reply_open_config",
+      "category": "direct_command",
+      "wav": "04_reply_open_config.wav",
+      "spoken": "Open the config file and check the port number.",
+      "whisperRaw": "Open the config file and check the port number.",
+      "cleaned": "Open the config file and check the port number.",
+      "want": "reply",
+      "jevChoice": "reply",
+      "jevConf": 0.91,
+      "jevProbs": {
+        "reply": 0.94,
+        "keep_listening": 0.02,
+        "not_for_me": 0.04
+      },
+      "decided": "reply",
+      "ok": true,
+      "whisperMs": 64,
+      "jevMs": 111
+    },
+    {
+      "id": "05_reply_confirm_approach",
+      "category": "conversational_reply",
+      "wav": "05_reply_confirm_approach.wav",
+      "spoken": "Yeah, let's go with that approach.",
+      "whisperRaw": "Yeah, let's go with that approach.",
+      "cleaned": "Yeah, let's go with that approach.",
+      "want": "reply",
+      "jevChoice": "reply",
+      "jevConf": 0.92,
+      "jevProbs": {
+        "reply": 0.95,
+        "keep_listening": 0.01,
+        "not_for_me": 0.04
+      },
+      "decided": "reply",
+      "ok": true,
+      "whisperMs": 63,
+      "jevMs": 77
+    },
+    {
+      "id": "06_multipart_downloads",
+      "category": "multipart_pause",
+      "wav": "06a_keep_downloads.wav",
+      "spoken": "Look inside my downloads folder for",
+      "whisperRaw": "Look inside my Downloads folder for.",
+      "cleaned": "Look inside my Downloads folder for.",
+      "want": "keep_listening",
+      "jevChoice": "keep_listening",
+      "jevConf": 0.98,
+      "jevProbs": {
+        "reply": 0.01,
+        "keep_listening": 0.99,
+        "not_for_me": 0
+      },
+      "decided": "keep_listening",
+      "ok": true,
+      "whisperMs": 61,
+      "jevMs": 80
+    },
+    {
+      "id": "06_multipart_downloads",
+      "category": "multipart_pause",
+      "wav": "06b_reply_downloads.wav",
+      "spoken": "the zip file I grabbed this morning.",
+      "whisperRaw": "The zip file I grabbed this morning.",
+      "cleaned": "The zip file I grabbed this morning.",
+      "want": "reply",
+      "jevChoice": "reply",
+      "jevConf": 0.64,
+      "jevProbs": {
+        "reply": 0.76,
+        "keep_listening": 0.23,
+        "not_for_me": 0.01
+      },
+      "decided": "reply",
+      "ok": true,
+      "whisperMs": 70,
+      "jevMs": 75
+    },
+    {
+      "id": "07_multipart_backup",
+      "category": "multipart_pause",
+      "wav": "07a_keep_backup.wav",
+      "spoken": "So before you edit that script,",
+      "whisperRaw": "So before you edit that script,",
+      "cleaned": "So before you edit that script,",
+      "want": "keep_listening",
+      "jevChoice": "keep_listening",
+      "jevConf": 0.98,
+      "jevProbs": {
+        "reply": 0,
+        "keep_listening": 0.99,
+        "not_for_me": 0.01
+      },
+      "decided": "keep_listening",
+      "ok": true,
+      "whisperMs": 64,
+      "jevMs": 91
+    },
+    {
+      "id": "07_multipart_backup",
+      "category": "multipart_pause",
+      "wav": "07b_reply_backup.wav",
+      "spoken": "make a backup copy of the original.",
+      "whisperRaw": "Make a backup copy of the original.",
+      "cleaned": "Make a backup copy of the original.",
+      "want": "reply",
+      "jevChoice": "reply",
+      "jevConf": 0.64,
+      "jevProbs": {
+        "reply": 0.76,
+        "keep_listening": 0.06,
+        "not_for_me": 0.18
+      },
+      "decided": "reply",
+      "ok": true,
+      "whisperMs": 62,
+      "jevMs": 85
+    },
+    {
+      "id": "08_discord_match",
+      "category": "discord_friend",
+      "wav": "08_discord_match.wav",
+      "spoken": "Hey Alex, are you jumping in the next match?",
+      "whisperRaw": "Hey Alex, are you jumping in the next match?",
+      "cleaned": "Hey Alex, are you jumping in the next match?",
+      "want": "not_for_me",
+      "jevChoice": "not_for_me",
+      "jevConf": 0.8,
+      "jevProbs": {
+        "reply": 0.12,
+        "keep_listening": 0.01,
+        "not_for_me": 0.87
+      },
+      "decided": "not_for_me",
+      "ok": true,
+      "whisperMs": 69,
+      "jevMs": 77
+    },
+    {
+      "id": "09_discord_dog",
+      "category": "discord_friend",
+      "wav": "09_discord_dog.wav",
+      "spoken": "Mute your mic for a second, your dog is barking.",
+      "whisperRaw": "Mute your mic for a second, your dog is barking.",
+      "cleaned": "Mute your mic for a second, your dog is barking.",
+      "want": "not_for_me",
+      "jevChoice": "not_for_me",
+      "jevConf": 0.4,
+      "jevProbs": {
+        "reply": 0.39,
+        "keep_listening": 0.01,
+        "not_for_me": 0.6
+      },
+      "decided": "not_for_me",
+      "ok": true,
+      "whisperMs": 74,
+      "jevMs": 101
+    },
+    {
+      "id": "10_family_dinner",
+      "category": "family_in_room",
+      "wav": "10_family_dinner.wav",
+      "spoken": "Hold on sweetie, I'll be right down for dinner.",
+      "whisperRaw": "Hold on sweetie, I'll be right down for dinner.",
+      "cleaned": "Hold on sweetie, I'll be right down for dinner.",
+      "want": "not_for_me",
+      "jevChoice": "not_for_me",
+      "jevConf": 0.98,
+      "jevProbs": {
+        "reply": 0.01,
+        "keep_listening": 0,
+        "not_for_me": 0.99
+      },
+      "decided": "not_for_me",
+      "ok": true,
+      "whisperMs": 69,
+      "jevMs": 93
+    },
+    {
+      "id": "11_self_clicked_tab",
+      "category": "self_narration",
+      "wav": "11_self_clicked_tab.wav",
+      "spoken": "I just clicked the wrong tab.",
+      "whisperRaw": "I just clicked the wrong tab.",
+      "cleaned": "I just clicked the wrong tab.",
+      "want": "not_for_me",
+      "jevChoice": "not_for_me",
+      "jevConf": 1,
+      "jevProbs": {
+        "reply": 0,
+        "keep_listening": 0,
+        "not_for_me": 1
+      },
+      "decided": "not_for_me",
+      "ok": true,
+      "whisperMs": 61,
+      "jevMs": 98
+    },
+    {
+      "id": "12_self_mouse_wheel",
+      "category": "self_narration",
+      "wav": "12_self_mouse_wheel.wav",
+      "spoken": "My mouse wheel is acting weird today.",
+      "whisperRaw": "My mouse wheel is acting weird today.",
+      "cleaned": "My mouse wheel is acting weird today.",
+      "want": "not_for_me",
+      "jevChoice": "not_for_me",
+      "jevConf": 0.98,
+      "jevProbs": {
+        "reply": 0,
+        "keep_listening": 0.01,
+        "not_for_me": 0.99
+      },
+      "decided": "not_for_me",
+      "ok": true,
+      "whisperMs": 62,
+      "jevMs": 81
+    },
+    {
+      "id": "13_self_minimized_window",
+      "category": "self_narration",
+      "wav": "13_self_minimized_window.wav",
+      "spoken": "I accidentally minimized the browser window.",
+      "whisperRaw": "I accidentally minimized the browser window.",
+      "cleaned": "I accidentally minimized the browser window.",
+      "want": "not_for_me",
+      "jevChoice": "not_for_me",
+      "jevConf": 1,
+      "jevProbs": {
+        "reply": 0,
+        "keep_listening": 0,
+        "not_for_me": 1
+      },
+      "decided": "not_for_me",
+      "ok": true,
+      "whisperMs": 62,
+      "jevMs": 115
+    },
+    {
+      "id": "14_third_person_about_model",
+      "category": "about_assistant_to_other",
+      "wav": "14_third_person_about_model.wav",
+      "spoken": "Oh nice, the model actually caught that one.",
+      "whisperRaw": "Oh nice, the model actually caught that one.",
+      "cleaned": "Oh nice, the model actually caught that one.",
+      "want": "not_for_me",
+      "jevChoice": "not_for_me",
+      "jevConf": 0.86,
+      "jevProbs": {
+        "reply": 0.08,
+        "keep_listening": 0.01,
+        "not_for_me": 0.91
+      },
+      "decided": "not_for_me",
+      "ok": true,
+      "whisperMs": 67,
+      "jevMs": 76
+    },
+    {
+      "id": "15_followup_after_discord",
+      "category": "switch_back_to_assistant",
+      "wav": "15a_keep_paseo.wav",
+      "spoken": "Alright Paseo, listen up,",
+      "whisperRaw": "Alright Paseo, Listen Up.",
+      "cleaned": "Alright Paseo, Listen Up.",
+      "want": "keep_listening",
+      "jevChoice": "keep_listening",
+      "jevConf": 0.6,
+      "jevProbs": {
+        "reply": 0.16,
+        "keep_listening": 0.73,
+        "not_for_me": 0.11
+      },
+      "decided": "keep_listening",
+      "ok": true,
+      "whisperMs": 64,
+      "jevMs": 119
+    },
+    {
+      "id": "15_followup_after_discord",
+      "category": "switch_back_to_assistant",
+      "wav": "15b_reply_paseo.wav",
+      "spoken": "what is running on port eight zero nine three right now?",
+      "whisperRaw": "What is running on port 8093 right now?",
+      "cleaned": "What is running on port 8093 right now?",
+      "want": "reply",
+      "jevChoice": "reply",
+      "jevConf": 1,
+      "jevProbs": {
+        "reply": 1,
+        "keep_listening": 0,
+        "not_for_me": 0
+      },
+      "decided": "reply",
+      "ok": true,
+      "whisperMs": 71,
+      "jevMs": 98
+    }
+  ]
+}

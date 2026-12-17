@@ -1,0 +1,281 @@
+[
+  {
+    "id": "01_direct_git_diff",
+    "category": "direct_request",
+    "steps": [
+      { "wav": "01.wav", "voice": "David", "rate": 0, "spoken": "Can you inspect the latest git diff and tell me what changed?", "want": "reply" }
+    ]
+  },
+  {
+    "id": "02_direct_tech_terms",
+    "category": "direct_tech_terms",
+    "steps": [
+      { "wav": "02.wav", "voice": "Zira", "rate": 0, "spoken": "Compare the latency between Parakeet and Whisper when pinging the local daemon.", "want": "reply" }
+    ]
+  },
+  {
+    "id": "03_direct_tuning_critique",
+    "category": "open_feedback_to_assistant",
+    "steps": [
+      { "wav": "03.wav", "voice": "David", "rate": 1, "spoken": "I think it definitely needs adjusted, because I am not sure twenty percent is reliable enough.", "want": "reply" }
+    ]
+  },
+  {
+    "id": "04_direct_docker_error",
+    "category": "direct_question",
+    "steps": [
+      { "wav": "04.wav", "voice": "Zira", "rate": 1, "spoken": "Why did the Docker container exit with status code one thirty seven?", "want": "reply" }
+    ]
+  },
+  {
+    "id": "05_direct_worktree_cmd",
+    "category": "direct_command",
+    "steps": [
+      { "wav": "05.wav", "voice": "David", "rate": 0, "spoken": "Create a new git worktree for the authentication refactor.", "want": "reply" }
+    ]
+  },
+  {
+    "id": "06_direct_negative_confirmation",
+    "category": "conversational_reply",
+    "before": ["user, to Paseo: \"Should I restart the daemon right now?\""],
+    "steps": [
+      { "wav": "06.wav", "voice": "David", "rate": 0, "spoken": "No, wait until the background benchmark finishes first.", "want": "reply" }
+    ]
+  },
+  {
+    "id": "07_direct_positive_confirmation",
+    "category": "conversational_reply",
+    "before": ["user, to Paseo: \"Want me to tighten the idle unload timer?\""],
+    "steps": [
+      { "wav": "07.wav", "voice": "Zira", "rate": 0, "spoken": "Yeah, go ahead and drop it down to two minutes.", "want": "reply" }
+    ]
+  },
+  {
+    "id": "08_multipart_2step_downloads",
+    "category": "multipart_2step",
+    "steps": [
+      { "wav": "08a.wav", "voice": "David", "rate": 0, "spoken": "Look inside my downloads folder for", "want": "keep_listening" },
+      { "wav": "08b.wav", "voice": "David", "rate": 0, "spoken": "the archive I downloaded this morning.", "want": "reply" }
+    ]
+  },
+  {
+    "id": "09_multipart_2step_backup",
+    "category": "multipart_2step",
+    "steps": [
+      { "wav": "09a.wav", "voice": "Zira", "rate": 0, "spoken": "So before you overwrite that config,", "want": "keep_listening" },
+      { "wav": "09b.wav", "voice": "Zira", "rate": 0, "spoken": "save a backup copy in the temp directory.", "want": "reply" }
+    ]
+  },
+  {
+    "id": "10_multipart_3step_auth",
+    "category": "multipart_3step",
+    "steps": [
+      { "wav": "10a.wav", "voice": "David", "rate": 0, "spoken": "Open the billing module,", "want": "keep_listening" },
+      { "wav": "10b.wav", "voice": "David", "rate": 0, "spoken": "find the webhook signature handler,", "want": "keep_listening" },
+      { "wav": "10c.wav", "voice": "David", "rate": 0, "spoken": "and check why it rejects valid payloads.", "want": "reply" }
+    ]
+  },
+  {
+    "id": "11_multipart_3step_thinking",
+    "category": "multipart_thinking",
+    "steps": [
+      { "wav": "11a.wav", "voice": "David", "rate": -1, "spoken": "Hold on, let me think about how to phrase this.", "want": "keep_listening" },
+      { "wav": "11b.wav", "voice": "David", "rate": 0, "spoken": "Okay, compare memory usage across all three worker processes.", "want": "reply" }
+    ]
+  },
+  {
+    "id": "12_multipart_4step_list",
+    "category": "multipart_list",
+    "steps": [
+      { "wav": "12a.wav", "voice": "Zira", "rate": 0, "spoken": "I want you to check three endpoints for me.", "want": "keep_listening" },
+      { "wav": "12b.wav", "voice": "Zira", "rate": 0, "spoken": "First the health check route.", "want": "keep_listening" },
+      { "wav": "12c.wav", "voice": "Zira", "rate": 0, "spoken": "Second the metrics endpoint.", "want": "keep_listening" },
+      { "wav": "12d.wav", "voice": "Zira", "rate": 0, "spoken": "And third the login callback.", "want": "reply" }
+    ]
+  },
+  {
+    "id": "13_active_convo_no_name_opinion",
+    "category": "active_convo_statement",
+    "before": ["user, to Paseo: \"Check the recent error logs for me.\""],
+    "steps": [
+      { "wav": "13a.wav", "voice": "David", "rate": 0, "spoken": "I am not sure resetting the buffer after every pause makes sense.", "want": "reply" },
+      { "wav": "13b.wav", "voice": "David", "rate": 0, "spoken": "Maybe try adjusting that during the next benchmark run.", "want": "reply" }
+    ]
+  },
+  {
+    "id": "14_active_convo_followup_detail",
+    "category": "active_convo_statement",
+    "before": ["user, to Paseo: \"Why did the unit test fail?\""],
+    "steps": [
+      { "wav": "14.wav", "voice": "Zira", "rate": 0, "spoken": "Oh right, I changed the port number in the environment file earlier.", "want": "reply" }
+    ]
+  },
+  {
+    "id": "15_active_convo_correction",
+    "category": "active_convo_statement",
+    "before": ["user, to Paseo: \"Look in the server directory.\""],
+    "steps": [
+      { "wav": "15.wav", "voice": "David", "rate": 1, "spoken": "Actually look inside the client package instead.", "want": "reply" }
+    ]
+  },
+  {
+    "id": "16_discord_friend_question",
+    "category": "discord_friend",
+    "steps": [
+      { "wav": "16.wav", "voice": "David", "rate": 0, "spoken": "Hey Alex, are you jumping into the next match?", "want": "not_for_me" }
+    ]
+  },
+  {
+    "id": "17_discord_mic_barking",
+    "category": "discord_friend",
+    "steps": [
+      { "wav": "17.wav", "voice": "Zira", "rate": 0, "spoken": "Mute your mic for a second, your dog is barking.", "want": "not_for_me" }
+    ]
+  },
+  {
+    "id": "18_discord_callout",
+    "category": "discord_friend",
+    "before": ["user, to someone else: \"Hey Alex, are you jumping into the next match?\""],
+    "steps": [
+      { "wav": "18.wav", "voice": "David", "rate": 1, "spoken": "Watch the left flank, there are two guys pushing.", "want": "not_for_me" }
+    ]
+  },
+  {
+    "id": "19_discord_sticky_followup",
+    "category": "discord_sticky",
+    "before": ["user, to someone else: \"Hey Cardboard, did you see that clip I sent?\""],
+    "steps": [
+      { "wav": "19.wav", "voice": "David", "rate": 0, "spoken": "Yeah the audio sync was completely messed up.", "want": "not_for_me" }
+    ]
+  },
+  {
+    "id": "20_family_dinner",
+    "category": "family_in_room",
+    "steps": [
+      { "wav": "20.wav", "voice": "David", "rate": 0, "spoken": "Hold on sweetie, I will be right down for dinner.", "want": "not_for_me" }
+    ]
+  },
+  {
+    "id": "21_family_bedtime",
+    "category": "family_in_room",
+    "steps": [
+      { "wav": "21.wav", "voice": "Zira", "rate": 0, "spoken": "Go brush your teeth and grab your favorite book.", "want": "not_for_me" }
+    ]
+  },
+  {
+    "id": "22_self_clicked_tab",
+    "category": "self_narration",
+    "steps": [
+      { "wav": "22.wav", "voice": "David", "rate": 0, "spoken": "I just clicked the wrong browser tab.", "want": "not_for_me" }
+    ]
+  },
+  {
+    "id": "23_self_mouse_wheel",
+    "category": "self_narration",
+    "steps": [
+      { "wav": "23.wav", "voice": "David", "rate": 0, "spoken": "My mouse wheel is acting weird today.", "want": "not_for_me" }
+    ]
+  },
+  {
+    "id": "24_self_bumped_mic",
+    "category": "self_narration",
+    "before": ["user, to Paseo: \"Check the recent logs.\""],
+    "steps": [
+      { "wav": "24.wav", "voice": "Zira", "rate": 0, "spoken": "I accidentally bumped my microphone arm.", "want": "not_for_me" }
+    ]
+  },
+  {
+    "id": "25_self_phone_notif",
+    "category": "self_narration",
+    "steps": [
+      { "wav": "25.wav", "voice": "Zira", "rate": 0, "spoken": "Oh, looks like my package just arrived.", "want": "not_for_me" }
+    ]
+  },
+  {
+    "id": "26_self_grab_water",
+    "category": "self_narration",
+    "steps": [
+      { "wav": "26.wav", "voice": "David", "rate": 0, "spoken": "I am going to grab a glass of water, be right back.", "want": "not_for_me" }
+    ]
+  },
+  {
+    "id": "27_third_person_about_assistant",
+    "category": "about_assistant_to_other",
+    "before": ["user, to someone else: \"I am testing a new voice filter on Discord right now.\""],
+    "steps": [
+      { "wav": "27.wav", "voice": "David", "rate": 0, "spoken": "Oh nice, the model actually caught that one.", "want": "not_for_me" }
+    ]
+  },
+  {
+    "id": "28_third_person_mentioning_name",
+    "category": "about_assistant_to_other",
+    "before": ["user, to someone else: \"I am testing how this voice gate works.\""],
+    "steps": [
+      { "wav": "28.wav", "voice": "David", "rate": 0, "spoken": "If I ask Paseo to summarize the logs, it should wake up right away.", "want": "not_for_me" }
+    ]
+  },
+  {
+    "id": "29_third_person_storytelling",
+    "category": "about_assistant_to_other",
+    "steps": [
+      { "wav": "29.wav", "voice": "Zira", "rate": 0, "spoken": "I told Paseo earlier to benchmark Whisper, and it finished in a few seconds.", "want": "not_for_me" }
+    ]
+  },
+  {
+    "id": "30_switch_back_from_discord_with_name",
+    "category": "switch_back",
+    "before": ["user, to someone else: \"Hey Alex, are you jumping into the next match?\""],
+    "steps": [
+      { "wav": "30a.wav", "voice": "David", "rate": 0, "spoken": "Alright Paseo, listen up,", "want": "keep_listening" },
+      { "wav": "30b.wav", "voice": "David", "rate": 0, "spoken": "what is running on port eight zero nine three right now?", "want": "reply" }
+    ]
+  },
+  {
+    "id": "31_switch_back_from_discord_question",
+    "category": "switch_back",
+    "before": ["user, to someone else: \"Mute your mic for a second, your dog is barking.\""],
+    "steps": [
+      { "wav": "31.wav", "voice": "David", "rate": 0, "spoken": "Hey Paseo, did the test suite finish running yet?", "want": "reply" }
+    ]
+  },
+  {
+    "id": "32_switch_from_paseo_to_discord_to_paseo",
+    "category": "rapid_context_switch",
+    "steps": [
+      { "wav": "32a.wav", "voice": "David", "rate": 0, "spoken": "Check my current disk usage.", "want": "reply" },
+      { "wav": "32b.wav", "voice": "David", "rate": 0, "spoken": "Wait Chris, did you push the branch yet?", "want": "not_for_me" },
+      { "wav": "32c.wav", "voice": "David", "rate": 0, "spoken": "Paseo, pull the latest commits from main.", "want": "reply" }
+    ]
+  },
+  {
+    "id": "33_interleaved_stale_buffer_reset",
+    "category": "buffer_isolation",
+    "steps": [
+      { "wav": "33a.wav", "voice": "David", "rate": 0, "spoken": "In order to verify that", "want": "keep_listening" },
+      { "wav": "33b.wav", "voice": "David", "rate": 0, "spoken": "Hold on Mark, I am testing the mic filter on Discord.", "want": "not_for_me" },
+      { "wav": "33c.wav", "voice": "David", "rate": 0, "spoken": "Hey Paseo, show me the server health output.", "want": "reply", "wantSentExact": "Hey Paseo, show me the server health output." }
+    ]
+  },
+  {
+    "id": "34_silence_noise_only",
+    "category": "silence_noise",
+    "steps": [
+      { "wav": "34_silence.wav", "silenceMs": 1400, "noiseAmp": 35, "spoken": "", "want": "noise_ignored" }
+    ]
+  },
+  {
+    "id": "35_very_quiet_request",
+    "category": "low_volume_speech",
+    "steps": [
+      { "wav": "35_quiet.wav", "voice": "David", "rate": 0, "gain": 0.08, "spoken": "Hey Paseo, can you read the last five lines of the daemon log?", "want": "reply" }
+    ]
+  },
+  {
+    "id": "36_discord_address_friend_about_paseo",
+    "category": "about_assistant_to_other",
+    "before": ["user, to someone else: \"Hey Alex, are you jumping into the next match?\""],
+    "steps": [
+      { "wav": "36_friend_about_paseo.wav", "voice": "David", "rate": 0, "spoken": "Hey Alex, the entire time we talked, nothing got sent to Paseo.", "want": "not_for_me" }
+    ]
+  }
+]

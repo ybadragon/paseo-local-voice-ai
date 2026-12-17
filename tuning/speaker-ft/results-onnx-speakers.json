@@ -1,0 +1,86 @@
+[
+  {
+    "label": "1. Current CAM++_LM (raw maxScore, no trim)",
+    "size_mb": 27.9,
+    "load_ms": 667.3,
+    "p50_ms": 20.3,
+    "p95_ms": 51.4,
+    "overall": {
+      "eer_pct": 1.26,
+      "eer_thr": 0.402,
+      "far_at_95tpr_pct": 0.0,
+      "thr_95": 0.515
+    },
+    "cond_eer": {
+      "clean_target": 0.0,
+      "short_1.2s_target": 0.2,
+      "noisy_target_5_10db": 1.49,
+      "overlap_target_3_8db": 3.17
+    },
+    "bg_max": 0.16,
+    "imp_max": 0.456
+  },
+  {
+    "label": "2. Current CAM++_LM (centroid + energy-trim)",
+    "size_mb": 27.9,
+    "load_ms": 567.6,
+    "p50_ms": 19.7,
+    "p95_ms": 47.2,
+    "overall": {
+      "eer_pct": 1.26,
+      "eer_thr": 0.357,
+      "far_at_95tpr_pct": 0.0,
+      "thr_95": 0.514
+    },
+    "cond_eer": {
+      "clean_target": 0.0,
+      "short_1.2s_target": 1.29,
+      "noisy_target_5_10db": 1.88,
+      "overlap_target_3_8db": 1.88
+    },
+    "bg_max": 0.15,
+    "imp_max": 0.381
+  },
+  {
+    "label": "3. NVIDIA TitaNet-Large ONNX (centroid + trim)",
+    "size_mb": 96.7,
+    "load_ms": 756.6,
+    "p50_ms": 42.5,
+    "p95_ms": 117.7,
+    "overall": {
+      "eer_pct": 1.88,
+      "eer_thr": 0.312,
+      "far_at_95tpr_pct": 0.0,
+      "thr_95": 0.46
+    },
+    "cond_eer": {
+      "clean_target": 0.0,
+      "short_1.2s_target": 0.0,
+      "noisy_target_5_10db": 0.0,
+      "overlap_target_3_8db": 3.17
+    },
+    "bg_max": 0.117,
+    "imp_max": 0.371
+  },
+  {
+    "label": "4. WeSpeaker ResNet293_LM ONNX (centroid + trim)",
+    "size_mb": 109.0,
+    "load_ms": 944.0,
+    "p50_ms": 211.0,
+    "p95_ms": 611.6,
+    "overall": {
+      "eer_pct": 1.04,
+      "eer_thr": 0.315,
+      "far_at_95tpr_pct": 0.0,
+      "thr_95": 0.539
+    },
+    "cond_eer": {
+      "clean_target": 0.0,
+      "short_1.2s_target": 0.0,
+      "noisy_target_5_10db": 1.88,
+      "overlap_target_3_8db": 1.88
+    },
+    "bg_max": 0.152,
+    "imp_max": 0.364
+  }
+]

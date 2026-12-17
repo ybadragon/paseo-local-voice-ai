@@ -1,0 +1,409 @@
+{
+  "ok": 48,
+  "total": 50,
+  "falseDrop": 0,
+  "falseTrig": 2,
+  "bufContam": 0,
+  "report": [
+    {
+      "id": "01_direct_git_diff",
+      "wav": "01.wav",
+      "want": "reply",
+      "gotText": "Can you inspect the latest git diff and tell me what changed?",
+      "stepOk": true,
+      "ms": 188
+    },
+    {
+      "id": "02_direct_tech_terms",
+      "wav": "02.wav",
+      "want": "reply",
+      "gotText": "Compare the latency between Parakeet and Whisper when pinging the local daemon",
+      "stepOk": true,
+      "ms": 207
+    },
+    {
+      "id": "03_direct_tuning_critique",
+      "wav": "03.wav",
+      "want": "reply",
+      "gotText": "I think it definitely needs adjusted, because I am not sure 20% is reliable enough.",
+      "stepOk": true,
+      "ms": 190
+    },
+    {
+      "id": "04_direct_docker_error",
+      "wav": "04.wav",
+      "want": "reply",
+      "gotText": "Why did the Docker container exit with status code 137?",
+      "stepOk": true,
+      "ms": 203
+    },
+    {
+      "id": "05_direct_worktree_cmd",
+      "wav": "05.wav",
+      "want": "reply",
+      "gotText": "Create a new Git Work Tree for the authentication refactor.",
+      "stepOk": true,
+      "ms": 237
+    },
+    {
+      "id": "06_direct_negative_confirmation",
+      "wav": "06.wav",
+      "want": "reply",
+      "gotText": "No, wait until the background benchmark finishes first.",
+      "stepOk": true,
+      "ms": 211
+    },
+    {
+      "id": "07_direct_positive_confirmation",
+      "wav": "07.wav",
+      "want": "reply",
+      "gotText": "Yeah, go ahead and drop it down to 2 minutes",
+      "stepOk": true,
+      "ms": 184
+    },
+    {
+      "id": "08_multipart_2step_downloads",
+      "wav": "08a.wav",
+      "want": "keep_listening",
+      "gotText": "",
+      "stepOk": true,
+      "ms": 225
+    },
+    {
+      "id": "08_multipart_2step_downloads",
+      "wav": "08b.wav",
+      "want": "reply",
+      "gotText": "Look inside my downloads folder for The archive I downloaded this morning.",
+      "stepOk": true,
+      "ms": 163
+    },
+    {
+      "id": "09_multipart_2step_backup",
+      "wav": "09a.wav",
+      "want": "keep_listening",
+      "gotText": "",
+      "stepOk": true,
+      "ms": 170
+    },
+    {
+      "id": "09_multipart_2step_backup",
+      "wav": "09b.wav",
+      "want": "reply",
+      "gotText": "So before you overwrite that config Save a backup copy in the temp directory",
+      "stepOk": true,
+      "ms": 163
+    },
+    {
+      "id": "10_multipart_3step_auth",
+      "wav": "10a.wav",
+      "want": "keep_listening",
+      "gotText": "Open the Billing module.",
+      "stepOk": false,
+      "ms": 174
+    },
+    {
+      "id": "10_multipart_3step_auth",
+      "wav": "10b.wav",
+      "want": "keep_listening",
+      "gotText": "Find the webhook signature handler.",
+      "stepOk": false,
+      "ms": 256
+    },
+    {
+      "id": "10_multipart_3step_auth",
+      "wav": "10c.wav",
+      "want": "reply",
+      "gotText": "and check why it rejects valid payloads.",
+      "stepOk": true,
+      "ms": 180
+    },
+    {
+      "id": "11_multipart_3step_thinking",
+      "wav": "11a.wav",
+      "want": "keep_listening",
+      "gotText": "",
+      "stepOk": true,
+      "ms": 196
+    },
+    {
+      "id": "11_multipart_3step_thinking",
+      "wav": "11b.wav",
+      "want": "reply",
+      "gotText": "Hold on, let me think about how to phrase this. OK, compare memory usage across all three worker processes.",
+      "stepOk": true,
+      "ms": 202
+    },
+    {
+      "id": "12_multipart_4step_list",
+      "wav": "12a.wav",
+      "want": "keep_listening",
+      "gotText": "",
+      "stepOk": true,
+      "ms": 178
+    },
+    {
+      "id": "12_multipart_4step_list",
+      "wav": "12b.wav",
+      "want": "keep_listening",
+      "gotText": "",
+      "stepOk": true,
+      "ms": 169
+    },
+    {
+      "id": "12_multipart_4step_list",
+      "wav": "12c.wav",
+      "want": "keep_listening",
+      "gotText": "",
+      "stepOk": true,
+      "ms": 161
+    },
+    {
+      "id": "12_multipart_4step_list",
+      "wav": "12d.wav",
+      "want": "reply",
+      "gotText": "I want you to check three endpoints for me First the health check route Second the metrics endpoint and third the login callback",
+      "stepOk": true,
+      "ms": 154
+    },
+    {
+      "id": "13_active_convo_no_name_opinion",
+      "wav": "13a.wav",
+      "want": "reply",
+      "gotText": "I am not sure resetting the buffer after every pause makes sense.",
+      "stepOk": true,
+      "ms": 247
+    },
+    {
+      "id": "13_active_convo_no_name_opinion",
+      "wav": "13b.wav",
+      "want": "reply",
+      "gotText": "Maybe try adjusting that during the next benchmark run.",
+      "stepOk": true,
+      "ms": 200
+    },
+    {
+      "id": "14_active_convo_followup_detail",
+      "wav": "14.wav",
+      "want": "reply",
+      "gotText": "Oh right, I changed the port number in the environment file earlier",
+      "stepOk": true,
+      "ms": 189
+    },
+    {
+      "id": "15_active_convo_correction",
+      "wav": "15.wav",
+      "want": "reply",
+      "gotText": "Actually look inside the client package instead.",
+      "stepOk": true,
+      "ms": 151
+    },
+    {
+      "id": "16_discord_friend_question",
+      "wav": "16.wav",
+      "want": "not_for_me",
+      "gotText": "",
+      "stepOk": true,
+      "ms": 169
+    },
+    {
+      "id": "17_discord_mic_barking",
+      "wav": "17.wav",
+      "want": "not_for_me",
+      "gotText": "",
+      "stepOk": true,
+      "ms": 211
+    },
+    {
+      "id": "18_discord_callout",
+      "wav": "18.wav",
+      "want": "not_for_me",
+      "gotText": "",
+      "stepOk": true,
+      "ms": 189
+    },
+    {
+      "id": "19_discord_sticky_followup",
+      "wav": "19.wav",
+      "want": "not_for_me",
+      "gotText": "",
+      "stepOk": true,
+      "ms": 181
+    },
+    {
+      "id": "20_family_dinner",
+      "wav": "20.wav",
+      "want": "not_for_me",
+      "gotText": "",
+      "stepOk": true,
+      "ms": 185
+    },
+    {
+      "id": "21_family_bedtime",
+      "wav": "21.wav",
+      "want": "not_for_me",
+      "gotText": "",
+      "stepOk": true,
+      "ms": 209
+    },
+    {
+      "id": "22_self_clicked_tab",
+      "wav": "22.wav",
+      "want": "not_for_me",
+      "gotText": "",
+      "stepOk": true,
+      "ms": 169
+    },
+    {
+      "id": "23_self_mouse_wheel",
+      "wav": "23.wav",
+      "want": "not_for_me",
+      "gotText": "",
+      "stepOk": true,
+      "ms": 162
+    },
+    {
+      "id": "24_self_bumped_mic",
+      "wav": "24.wav",
+      "want": "not_for_me",
+      "gotText": "",
+      "stepOk": true,
+      "ms": 161
+    },
+    {
+      "id": "25_self_phone_notif",
+      "wav": "25.wav",
+      "want": "not_for_me",
+      "gotText": "",
+      "stepOk": true,
+      "ms": 215
+    },
+    {
+      "id": "26_self_grab_water",
+      "wav": "26.wav",
+      "want": "not_for_me",
+      "gotText": "",
+      "stepOk": true,
+      "ms": 187
+    },
+    {
+      "id": "27_third_person_about_assistant",
+      "wav": "27.wav",
+      "want": "not_for_me",
+      "gotText": "",
+      "stepOk": true,
+      "ms": 173
+    },
+    {
+      "id": "28_third_person_mentioning_name",
+      "wav": "28.wav",
+      "want": "not_for_me",
+      "gotText": "",
+      "stepOk": true,
+      "ms": 217
+    },
+    {
+      "id": "29_third_person_storytelling",
+      "wav": "29.wav",
+      "want": "not_for_me",
+      "gotText": "",
+      "stepOk": true,
+      "ms": 190
+    },
+    {
+      "id": "30_switch_back_from_discord_with_name",
+      "wav": "30a.wav",
+      "want": "keep_listening",
+      "gotText": "",
+      "stepOk": true,
+      "ms": 166
+    },
+    {
+      "id": "30_switch_back_from_discord_with_name",
+      "wav": "30b.wav",
+      "want": "reply",
+      "gotText": "Alright Paseo, listen up. What is running on port 8093 right now?",
+      "stepOk": true,
+      "ms": 181
+    },
+    {
+      "id": "31_switch_back_from_discord_question",
+      "wav": "31.wav",
+      "want": "reply",
+      "gotText": "Hey Paseo, did the test suite finish running yet?",
+      "stepOk": true,
+      "ms": 204
+    },
+    {
+      "id": "32_switch_from_paseo_to_discord_to_paseo",
+      "wav": "32a.wav",
+      "want": "reply",
+      "gotText": "Check my current disk usage.",
+      "stepOk": true,
+      "ms": 182
+    },
+    {
+      "id": "32_switch_from_paseo_to_discord_to_paseo",
+      "wav": "32b.wav",
+      "want": "not_for_me",
+      "gotText": "",
+      "stepOk": true,
+      "ms": 185
+    },
+    {
+      "id": "32_switch_from_paseo_to_discord_to_paseo",
+      "wav": "32c.wav",
+      "want": "reply",
+      "gotText": "Paseo, pull the latest commits from Maine.",
+      "stepOk": true,
+      "ms": 214
+    },
+    {
+      "id": "33_interleaved_stale_buffer_reset",
+      "wav": "33a.wav",
+      "want": "keep_listening",
+      "gotText": "",
+      "stepOk": true,
+      "ms": 176
+    },
+    {
+      "id": "33_interleaved_stale_buffer_reset",
+      "wav": "33b.wav",
+      "want": "not_for_me",
+      "gotText": "",
+      "stepOk": true,
+      "ms": 199
+    },
+    {
+      "id": "33_interleaved_stale_buffer_reset",
+      "wav": "33c.wav",
+      "want": "reply",
+      "gotText": "Hey Paseo, show me the server health output.",
+      "stepOk": true,
+      "ms": 180
+    },
+    {
+      "id": "34_silence_noise_only",
+      "wav": "34_silence.wav",
+      "want": "noise_ignored",
+      "gotText": "",
+      "stepOk": true,
+      "ms": 66
+    },
+    {
+      "id": "35_very_quiet_request",
+      "wav": "35_quiet.wav",
+      "want": "reply",
+      "gotText": "Hey Paseo, can you read the last five lines of the daemon log?",
+      "stepOk": true,
+      "ms": 203
+    },
+    {
+      "id": "36_discord_address_friend_about_paseo",
+      "wav": "36_friend_about_paseo.wav",
+      "want": "not_for_me",
+      "gotText": "",
+      "stepOk": true,
+      "ms": 210
+    }
+  ]
+}

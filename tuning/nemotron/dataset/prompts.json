@@ -1,0 +1,67 @@
+{
+  "prod": {
+    "type": "choice",
+    "instructions": "Decide if the user's latest speech (`last_part`, appended to `said_so_far`) is meant for the coding/desktop assistant Paseo (`reply` or `keep_listening`), or is `not_for_me` (talking to someone else, or muttering out loud). STT often misspells 'Paseo' as an odd/unfamiliar word (or omits it). Never reject a technical or assistant request because an opening word looks strange. Always judge by INTENT + CONTEXT (`active_listener`, `last_assistant_reply`, `recent_conversation`): - Asking to check, show, explain, restart, test, debug, or edit code/logs/ports/configs/models, or replying/pushing back/giving follow-up ideas directly to `last_assistant_reply`, is `reply`—even without naming Paseo or even if `active_listener` was `someone_else`. - Chatting with friends/family, asking a teammate what *they* did, describing Paseo in third person to someone else, or muttering about physical/UI slips is `not_for_me`. - Mid-sentence stops or unfinished lists are `keep_listening`.",
+    "criteria": {
+      "reply": {
+        "what": "A finished coding/desktop/assistant request, question, feedback, or follow-up comment/reply to `last_assistant_reply`—regardless of whether Paseo is named cleanly, garbled by STT, or omitted",
+        "not_for": "Mid-sentence pauses, unfinished announced lists, human conversation, asking a friend what they did, third-person reports about Paseo to a friend, or desk muttering",
+        "examples": [
+          "Paseo, can you hear me?",
+          "Hey Pazz, inspect the config and tell me what port it uses.",
+          "Check my git status and summarize what changed.",
+          "Can you turn off notification sounds in Paseo?",
+          "Hold on. Okay, go ahead and run the tests.",
+          "What does that error mean?",
+          "That response felt too slow, let's tighten the timeout.",
+          "I'm not sure changing the prompt that way is worth it.",
+          "Search my documents folder for. The tax PDF from last year.",
+          "Check two files for me. First the readme. And second the license."
+        ]
+      },
+      "keep_listening": {
+        "what": "The user stopped mid-clause, said hold on while thinking, or is partway through an announced multi-step list",
+        "not_for": "A complete request, follow-up idea, or list whose final item was just spoken (reply), or side-talk/muttering (not_for_me)",
+        "examples": [
+          "Take a look at my recent Claude sessions in",
+          "Wait, let me check which folder it's in",
+          "So first I want you to",
+          "Hey Paseo,",
+          "Okay assistant, hold on,",
+          "I'm going to give you three things to change.",
+          "I'm going to give you three things to change. First the header.",
+          "I'm going to give you three things to change. First the header. Second the footer."
+        ]
+      },
+      "not_for_me": {
+        "what": "Spoken to a friend/teammate/family (including asking a teammate what they did), third-person commentary to a friend about what Paseo did/missed or what the user is telling the AI, or standalone self-narration/desk muttering",
+        "not_for": "Requests/questions asking the assistant to inspect/explain/run/check something, or direct replies/feedback to `last_assistant_reply`",
+        "examples": [
+          "Ha, it got that one wrong.",
+          "Jordan, you still there?",
+          "Hey Trevor, did you already merge your PR?",
+          "Wait, let me talk to my friend on Discord for a sec.",
+          "Check your headset, you're cutting out.",
+          "Nice shot, man.",
+          "Ugh, where did I put my coffee.",
+          "Stepping away for a minute, brb.",
+          "I accidentally hit caps lock again.",
+          "My keyboard battery is getting low.",
+          "Wait, I moved that window to the other monitor.",
+          "I mentioned to Paseo yesterday to clean that folder, and it did a decent job.",
+          "Sam, it hasn't triggered Paseo once while we've been chatting.",
+          "Yeah, I'm telling the assistant to check the server right now."
+        ]
+      }
+    }
+  },
+  "compact": {
+    "type": "choice",
+    "instructions": "Classify whether the user's latest speech (`last_part`, appended to `said_so_far`) is a finished turn for coding/desktop assistant Paseo (`reply`), an unfinished turn/pause/list for Paseo (`keep_listening`), or speech not directed at Paseo (`not_for_me`, including chatting with others, third-person mentions/hypotheticals about Paseo, or desk muttering). Judge by intent and context (`active_listener`, `last_assistant_reply`, `recent_conversation`); STT often garbles or omits 'Paseo'.",
+    "criteria": {
+      "reply": "Finished request, question, feedback, follow-up to `last_assistant_reply`, or final item of a list meant for Paseo",
+      "keep_listening": "Unfinished clause, attention-getter, thinking pause, or non-final step of an announced multi-step list for Paseo",
+      "not_for_me": "Spoken to a person, third-person comment or hypothetical about Paseo/AI, or standalone desk muttering"
+    }
+  }
+}

@@ -1,0 +1,1540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Local Voice AI on One 16 GB GPU — Engineering Case Study</title>
+<style>
+  :root {
+    --bg: #0b101b;
+    --surface: #121a2b;
+    --surface-2: #182338;
+    --border: #24324d;
+    --text: #e6edf7;
+    --muted: #93a4c3;
+    --accent: #38bdf8;
+    --green: #34d399;
+    --amber: #fbbf24;
+    --red: #f87171;
+    --purple: #a78bfa;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: var(--sans);
+    background: radial-gradient(1200px 600px at 15% -10%, #162646 0%, var(--bg) 55%);
+    color: var(--text);
+    line-height: 1.62;
+  }
+  .container { max-width: 1120px; margin: 0 auto; padding: 32px 22px 84px; }
+  header.hero {
+    padding: 36px 32px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, rgba(56,189,248,0.12), rgba(52,211,153,0.08) 55%, rgba(167,139,250,0.10));
+    border: 1px solid var(--border);
+    margin-bottom: 28px;
+  }
+  .eyebrow {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: rgba(56,189,248,0.12);
+    border: 1px solid rgba(56,189,248,0.3);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+  }
+  h1 { margin: 0 0 12px; font-size: clamp(26px, 4vw, 38px); line-height: 1.18; letter-spacing: -0.02em; }
+  .subtitle { color: var(--muted); font-size: 16.5px; max-width: 820px; margin: 0 0 22px; }
+  .pitch-box {
+    background: rgba(11,16,27,0.7);
+    border-left: 4px solid var(--green);
+    padding: 14px 18px;
+    border-radius: 10px;
+    font-size: 15px;
+    color: #dbeafe;
+  }
+  .pitch-box strong { color: var(--green); }
+  nav.toc {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 22px 0 32px;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(11,16,27,0.88);
+    backdrop-filter: blur(8px);
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  nav.toc a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    transition: all 0.15s ease;
+  }
+  nav.toc a:hover { color: var(--text); border-color: var(--accent); background: var(--surface-2); }
+
+  section { margin-bottom: 44px; }
+  h2 {
+    font-size: 23px;
+    margin: 0 0 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+    letter-spacing: -0.01em;
+  }
+  h3 { font-size: 17px; margin: 22px 0 8px; color: #f1f5f9; }
+  p { margin: 0 0 12px; color: #cbd5e1; }
+  code {
+    font-family: var(--mono);
+    font-size: 0.88em;
+    background: rgba(148,163,184,0.14);
+    padding: 2px 6px;
+    border-radius: 5px;
+    color: #e2e8f0;
+  }
+
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 14px;
+    margin: 18px 0 26px;
+  }
+  .kpi {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+  }
+  .kpi .label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 700; }
+  .kpi .val { font-size: 28px; font-weight: 800; margin: 6px 0 4px; color: var(--green); letter-spacing: -0.02em; }
+  .kpi .sub { font-size: 13px; color: var(--muted); }
+  .kpi.cyan .val { color: var(--accent); }
+  .kpi.purple .val { color: var(--purple); }
+  .kpi.amber .val { color: var(--amber); }
+
+  .pipeline {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+    margin: 18px 0;
+  }
+  .stage {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 18px;
+    position: relative;
+  }
+  .stage .num {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--bg);
+    background: var(--accent);
+    padding: 2px 8px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  .stage.s2 .num { background: var(--green); }
+  .stage.s3 .num { background: var(--purple); }
+  .stage h4 { margin: 0 0 6px; font-size: 15.5px; }
+  .stage .meta { font-family: var(--mono); font-size: 12px; color: var(--amber); margin-bottom: 8px; }
+  .stage p { font-size: 13.5px; margin: 0; color: var(--muted); }
+
+  .glossary-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin: 14px 0 16px;
+  }
+  .glossary-search {
+    flex: 1 1 240px;
+    min-width: 220px;
+    padding: 9px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 13.5px;
+    outline: none;
+  }
+  .glossary-search:focus { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(56,189,248,0.2); }
+  .glossary-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+  .gtab {
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    padding: 7px 12px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 600;
+    transition: all 0.15s;
+  }
+  .gtab:hover { color: var(--text); border-color: var(--accent); }
+  .gtab.active { color: #082f49; background: var(--accent); border-color: var(--accent); }
+  .glossary-count { font-size: 12px; color: var(--muted); font-family: var(--mono); margin-left: auto; }
+  .glossary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(295px, 1fr));
+    gap: 12px;
+  }
+  .term {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .term.hidden { display: none; }
+  .term-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .term strong { color: var(--accent); display: block; font-size: 14.5px; line-height: 1.3; }
+  .term .tcat {
+    flex-shrink: 0;
+    font-size: 10px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: rgba(148,163,184,0.14);
+    color: var(--muted);
+  }
+  .term .tcat.c-acr { color: #7dd3fc; background: rgba(56,189,248,0.12); }
+  .term .tcat.c-ml { color: #c4b5fd; background: rgba(167,139,250,0.14); }
+  .term .tcat.c-sys { color: #fde68a; background: rgba(251,191,36,0.12); }
+  .term .texpand { font-size: 12px; font-family: var(--mono); color: var(--green); }
+  .term span.tdesc { font-size: 13.5px; color: #cbd5e1; line-height: 1.55; }
+  abbr[title] {
+    text-decoration: underline dotted rgba(147,164,195,0.65);
+    text-underline-offset: 3px;
+    cursor: help;
+  }
+
+  .story-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px 22px;
+    margin-bottom: 16px;
+  }
+  .story-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .story-head h3 { margin: 0; font-size: 17px; }
+  .tag {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 3px 9px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+  }
+  .tag.guidance { color: #fde68a; background: rgba(251,191,36,0.12); border-color: rgba(251,191,36,0.35); }
+  .tag.win { color: #a7f3d0; background: rgba(52,211,153,0.12); border-color: rgba(52,211,153,0.35); }
+  .tag.issue { color: #fecaca; background: rgba(248,113,113,0.12); border-color: rgba(248,113,113,0.35); }
+
+  .story-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 12px;
+  }
+  .sblock {
+    background: rgba(11,16,27,0.55);
+    border: 1px solid rgba(36,50,77,0.8);
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 13.5px;
+  }
+  .sblock .stitle {
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 6px;
+    color: var(--muted);
+  }
+  .sblock.guide .stitle { color: var(--amber); }
+  .sblock.prob .stitle { color: var(--red); }
+  .sblock.fix .stitle { color: var(--green); }
+  .quote {
+    font-style: italic;
+    color: #fef3c7;
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface);
+    margin: 14px 0 18px;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th, td { padding: 11px 13px; text-align: left; border-bottom: 1px solid var(--border); }
+  th {
+    font-size: 11.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    background: rgba(24,35,56,0.9);
+    white-space: nowrap;
+  }
+  tr:last-child td { border-bottom: none; }
+  tr.winner { background: rgba(52,211,153,0.10); }
+  tr.winner td { color: #ecfdf5; font-weight: 600; }
+  tr.baseline td { color: #cbd5e1; }
+  .badge-win {
+    display: inline-block;
+    font-size: 10.5px;
+    font-weight: 800;
+    color: #064e3b;
+    background: var(--green);
+    padding: 2px 7px;
+    border-radius: 999px;
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+  .badge-bad {
+    display: inline-block;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: #fecaca;
+    background: rgba(248,113,113,0.18);
+    padding: 2px 7px;
+    border-radius: 999px;
+    margin-left: 5px;
+  }
+
+  .chart-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 20px;
+    margin: 14px 0 22px;
+  }
+  .chart-title { font-size: 14px; font-weight: 700; margin-bottom: 14px; color: #e2e8f0; }
+  .bar-row {
+    display: grid;
+    grid-template-columns: 220px 1fr 96px;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 10px;
+    font-size: 13px;
+  }
+  .bar-track {
+    height: 14px;
+    background: rgba(148,163,184,0.12);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .bar-fill { height: 100%; border-radius: 999px; }
+  .bar-val { font-family: var(--mono); text-align: right; font-size: 12.5px; color: #e2e8f0; }
+
+  .issues-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+    gap: 12px;
+  }
+  .issue-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--red);
+    border-radius: 10px;
+    padding: 13px 15px;
+    font-size: 13.5px;
+  }
+  .issue-item strong { display: block; color: #fca5a5; margin-bottom: 4px; }
+  .issue-item .sol { color: #a7f3d0; margin-top: 6px; display: block; font-size: 13px; }
+
+  .takeaways {
+    background: linear-gradient(135deg, rgba(52,211,153,0.08), rgba(56,189,248,0.08));
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px 24px;
+  }
+  .takeaways ul { margin: 8px 0 0; padding-left: 20px; }
+  .takeaways li { margin-bottom: 8px; color: #dbeafe; }
+
+  .reuse-wrap { margin-top: 24px; }
+  .reuse-wrap h3 { margin: 0 0 8px; font-size: 17px; color: #f8fafc; }
+  .reuse-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+    margin: 12px 0 14px;
+  }
+  .reuse-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--green);
+    border-radius: 12px;
+    padding: 15px 17px;
+    font-size: 13.5px;
+    color: #cbd5e1;
+  }
+  .reuse-card.mid { border-top-color: var(--accent); }
+  .reuse-card.narrow { border-top-color: var(--purple); }
+  .reuse-card .rbadge {
+    display: inline-block;
+    font-size: 10.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 2px 8px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+    color: #a7f3d0;
+    background: rgba(52,211,153,0.14);
+  }
+  .reuse-card.mid .rbadge { color: #7dd3fc; background: rgba(56,189,248,0.14); }
+  .reuse-card.narrow .rbadge { color: #ddd6fe; background: rgba(167,139,250,0.16); }
+  .reuse-card h4 { margin: 0 0 6px; font-size: 15px; color: #f8fafc; }
+  .reuse-card p { margin: 0; font-size: 13.5px; color: #cbd5e1; }
+  .reuse-note {
+    background: rgba(251,191,36,0.08);
+    border: 1px solid rgba(251,191,36,0.32);
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: 13.5px;
+    color: #fef3c7;
+  }
+
+  /* Timeline */
+  .timeline-summary {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 14px 0 22px;
+  }
+  .tl-pill {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 12.5px;
+    color: #cbd5e1;
+  }
+  .tl-pill strong { color: var(--accent); }
+  .timeline {
+    position: relative;
+    margin: 10px 0 6px;
+    padding-left: 30px;
+  }
+  .timeline::before {
+    content: "";
+    position: absolute;
+    left: 11px;
+    top: 8px;
+    bottom: 8px;
+    width: 2px;
+    background: linear-gradient(180deg, var(--accent), var(--green) 42%, var(--purple) 78%, var(--amber));
+    opacity: 0.55;
+  }
+  .tl-item {
+    position: relative;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin-bottom: 14px;
+  }
+  .tl-item::before {
+    content: "";
+    position: absolute;
+    left: -25px;
+    top: 20px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid var(--bg);
+    box-shadow: 0 0 0 3px rgba(56,189,248,0.22);
+  }
+  .tl-item.phase-distill::before { background: var(--green); box-shadow: 0 0 0 3px rgba(52,211,153,0.22); }
+  .tl-item.phase-whisper::before { background: var(--purple); box-shadow: 0 0 0 3px rgba(167,139,250,0.22); }
+  .tl-item.phase-speaker::before { background: var(--amber); box-shadow: 0 0 0 3px rgba(251,191,36,0.22); }
+  .tl-item.phase-ship { border-color: rgba(52,211,153,0.45); background: linear-gradient(135deg, rgba(52,211,153,0.09), var(--surface)); }
+  .tl-item.phase-ship::before { background: var(--green); box-shadow: 0 0 0 4px rgba(52,211,153,0.35); }
+  .tl-item.pivot { border-left: 3px solid var(--amber); }
+  .tl-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .tl-time {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent);
+    background: rgba(56,189,248,0.10);
+    padding: 2px 8px;
+    border-radius: 6px;
+  }
+  .tl-phase {
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 2px 8px;
+    border-radius: 999px;
+    color: #cbd5e1;
+    background: rgba(148,163,184,0.14);
+  }
+  .tl-phase.pivot-tag { color: #fde68a; background: rgba(251,191,36,0.15); border: 1px solid rgba(251,191,36,0.35); }
+  .tl-phase.win-tag { color: #a7f3d0; background: rgba(52,211,153,0.15); border: 1px solid rgba(52,211,153,0.35); }
+  .tl-item h4 { margin: 0 0 5px; font-size: 15.5px; color: #f8fafc; }
+  .tl-item p { margin: 0; font-size: 13.5px; color: #cbd5e1; }
+  .tl-result {
+    margin-top: 8px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: #a7f3d0;
+    background: rgba(11,16,27,0.55);
+    border: 1px solid rgba(36,50,77,0.8);
+    border-radius: 8px;
+    padding: 6px 10px;
+    display: inline-block;
+  }
+
+  footer {
+    margin-top: 44px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 12.5px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  @media (max-width: 680px) {
+    .bar-row { grid-template-columns: 140px 1fr 78px; font-size: 12px; }
+    header.hero { padding: 24px 18px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header class="hero">
+    <span class="eyebrow">Engineering Case Study &bull; 100% Local &bull; Single RTX 5070 Ti (16 GB)</span>
+    <h1>Replacing Cloud Voice AI With Custom Local Models</h1>
+    <p class="subtitle">
+      How we fine-tuned Whisper, knowledge-distilled a 1.7B turn-detection classifier from an 8B NVIDIA teacher model,
+      and upgraded speaker verification into a 3&times; more accurate CPU ensemble — all trained, benchmarked, and deployed
+      locally on one consumer gaming PC with zero cloud GPUs.
+    </p>
+    <div class="pitch-box">
+      <strong>How to describe this accurately to engineers:</strong> We did not <em>pretrain</em> models from scratch (that takes data centers).
+      We <strong>LoRA fine-tuned</strong> open-weight models, <strong>knowledge-distilled</strong> an 8B teacher down to a fast 1.7B student,
+      <strong>quantized</strong> a custom Whisper checkpoint back to <code>Q8_0</code> GGML, and validated everything on strictly held-out blind benchmarks.
+    </div>
+  </header>
+
+  <nav class="toc">
+    <a href="#overview">1. Overview &amp; Pipeline</a>
+    <a href="#glossary">2. Glossary &amp; Acronyms</a>
+    <a href="#timeline">3. Project Timeline</a>
+    <a href="#breakthroughs">4. Guidance &amp; Breakthroughs</a>
+    <a href="#gate">5. Voice Gate Benchmarks</a>
+    <a href="#whisper">6. Custom Whisper Benchmarks</a>
+    <a href="#speaker">7. Speaker Guard Benchmarks</a>
+    <a href="#gotchas">8. Engineering Issues Hit</a>
+    <a href="#takeaways">9. Lessons Learned</a>
+  </nav>
+
+  <!-- 1. OVERVIEW -->
+  <section id="overview">
+    <h2>1. The System We Upgraded &amp; Headline Results</h2>
+    <p>
+      The app is a hands-free desktop voice proxy (<code>paseo-jev-stt</code>) for an AI coding assistant ("Paseo").
+      Because the user talks on Discord, talks to family in the room, and mutters at their desk while coding, the pipeline
+      has to solve three distinct ML problems in real time without hogging the GPU when idle:
+    </p>
+
+    <div class="pipeline">
+      <div class="stage">
+        <span class="num">Stage 1 &bull; Who's Talking?</span>
+        <h4>Speaker Verification Ensemble</h4>
+        <div class="meta">CPU &bull; 0 GB VRAM &bull; 66 ms</div>
+        <p>
+          Runs <strong>CAM++</strong> + <strong>NVIDIA TitaNet-Large</strong> with silence trimming &amp; centroid scoring.
+          Drops TV/room voices before Whisper even runs.
+        </p>
+      </div>
+      <div class="stage s2">
+        <span class="num">Stage 2 &bull; What Was Said?</span>
+        <h4>Fine-Tuned Whisper Turbo</h4>
+        <div class="meta">GPU &bull; 1.26 GB &bull; 0.78 s boot &bull; 71 ms</div>
+        <p>
+          Custom LoRA-trained <code>ggml-large-v3-turbo-paseo-q8_0.bin</code>. Knows domain terms
+          (<code>Paseo</code>, <code>VRAM</code>, <code>SGLang</code>, <code>LoRA</code>) and auto-unloads after 3 min silence.
+        </p>
+      </div>
+      <div class="stage s3">
+        <span class="num">Stage 3 &bull; Meant for Paseo?</span>
+        <h4>Distilled Qwen3-1.7B Gate</h4>
+        <div class="meta">GPU &bull; 3.67 GB active / 0.34 GB idle &bull; 0.72 s wakeup &bull; ~25-30 ms</div>
+        <p>
+          Classifies every turn as <code>reply</code>, <code>keep_listening</code> (mid-sentence/list), or <code>not_for_me</code>.
+          100% local — auto-unloads after 3 min silence with no cloud dependency.
+        </p>
+      </div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="label">Turn Gate Accuracy</div>
+        <div class="val">71 / 73 (97.3%)</div>
+        <div class="sub">Beat cloud Jev (70/73) &bull; 0 false drops &bull; 0 false triggers &bull; 3&times; faster (~25-30 ms)</div>
+      </div>
+      <div class="kpi cyan">
+        <div class="label">Whisper Domain Error Rate</div>
+        <div class="val">9.13% &rarr; 0.20%</div>
+        <div class="sub">46&times; fewer errors on unseen voices &bull; Real human LibriSpeech also improved (2.60% &rarr; 2.27%)</div>
+      </div>
+      <div class="kpi purple">
+        <div class="label">Speaker Detection Error (EER)</div>
+        <div class="val">1.26% &rarr; 0.42%</div>
+        <div class="sub">3&times; lower error across noise &amp; overlap &bull; 0.0% false accepts @ 98% recall &bull; 0 VRAM</div>
+      </div>
+      <div class="kpi amber">
+        <div class="label">Hardware &amp; Cloud Spend</div>
+        <div class="val">$0 Cloud</div>
+        <div class="sub">1&times; RTX 5070 Ti (16 GB VRAM) + 32 GB RAM &bull; ~5.2 GB active VRAM, ~0.34 GB idle after 3 min</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. GLOSSARY -->
+  <section id="glossary">
+    <h2>2. Plain-English Glossary &amp; Acronym Guide (For Software Engineers New to ML)</h2>
+    <p>
+      None of this requires an ML background. Every acronym, metric, and training concept used in this report is decoded below in plain
+      software-engineering terms. Filter by category or type any term (e.g., <code>ablation</code>, <code>WER</code>, <code>WDDM</code>, <code>LoRA</code>) to jump right to it.
+    </p>
+
+    <div class="glossary-controls">
+      <input id="glossarySearch" class="glossary-search" type="search" placeholder="Search acronyms or terms (e.g. WER, ablation, LoRA, WDDM, EER)..." aria-label="Filter glossary terms" />
+      <div class="glossary-tabs" role="tablist">
+        <button class="gtab active" data-cat="all" type="button">All</button>
+        <button class="gtab" data-cat="acr" type="button">Acronyms &amp; Metrics</button>
+        <button class="gtab" data-cat="ml" type="button">ML &amp; Training Concepts</button>
+        <button class="gtab" data-cat="sys" type="button">Formats &amp; Infra</button>
+      </div>
+      <span id="glossaryCount" class="glossary-count"></span>
+    </div>
+
+    <div class="glossary" id="glossaryGrid">
+      <!-- ACRONYMS & METRICS -->
+      <div class="term" data-cat="acr">
+        <div class="term-head"><strong>WER</strong><span class="tcat c-acr">Metric</span></div>
+        <div class="texpand">Word Error Rate</div>
+        <span class="tdesc">The % of words transcribed wrong (substitutions + insertions + deletions divided by total spoken words). <strong>Lower is better.</strong> Dropping from 9.13% &rarr; 0.20% means going from ~92 mistakes per 1,000 words down to 2.</span>
+      </div>
+
+      <div class="term" data-cat="acr">
+        <div class="term-head"><strong>EER</strong><span class="tcat c-acr">Metric</span></div>
+        <div class="texpand">Equal Error Rate</div>
+        <span class="tdesc">The standard accuracy score for speaker verification: the error % at the exact cutoff where False Accepts (letting someone else in) equal False Rejects (blocking you). <strong>Lower is better</strong> — 0.42% is 3&times; better than 1.26%.</span>
+      </div>
+
+      <div class="term" data-cat="acr">
+        <div class="term-head"><strong>FAR &amp; Recall</strong><span class="tcat c-acr">Metric</span></div>
+        <div class="texpand">False Accept Rate @ True Positive Recall</div>
+        <span class="tdesc"><strong>FAR</strong> = % of other people's/TV clips wrongly accepted as you. <strong>Recall</strong> = % of <em>your</em> real speech correctly accepted. <code>0.0% FAR @ 98% Recall</code> means it catches 98% of your turns while letting zero impostors through.</span>
+      </div>
+
+      <div class="term" data-cat="acr">
+        <div class="term-head"><strong>SNR (dB)</strong><span class="tcat c-acr">Metric</span></div>
+        <div class="texpand">Signal-to-Noise Ratio (Decibels)</div>
+        <span class="tdesc">How loud your voice is compared to background noise or another talker. Lower dB = harder test. <code>5&ndash;10 dB</code> is heavy desk/room noise; <code>3&ndash;8 dB</code> overlap means someone else is talking almost as loudly as you at the same time.</span>
+      </div>
+
+      <div class="term" data-cat="acr">
+        <div class="term-head"><strong>STT / TTS</strong><span class="tcat c-acr">Acronym</span></div>
+        <div class="texpand">Speech-to-Text / Text-to-Speech</div>
+        <span class="tdesc"><strong>STT</strong> turns mic audio into text (Whisper). <strong>TTS</strong> generates realistic spoken audio from text (Kokoro-82M) — we used TTS across 26 voices to create synthetic audio with guaranteed ground-truth transcripts.</span>
+      </div>
+
+      <div class="term" data-cat="acr">
+        <div class="term-head"><strong>p50 / p95</strong><span class="tcat c-acr">Metric</span></div>
+        <div class="texpand">50th &amp; 95th Percentile Latency</div>
+        <span class="tdesc"><strong>p50</strong> is the median response time (half of calls are faster). <strong>p95</strong> captures tail-latency spikes (95% of calls finish within this time). Local GPU models have tiny p95 jitter compared to cloud APIs.</span>
+      </div>
+
+      <div class="term" data-cat="acr">
+        <div class="term-head"><strong>8B / 1.7B / 395M / 36T</strong><span class="tcat c-acr">Scale</span></div>
+        <div class="texpand">Parameter &amp; Token Counts (Billion / Million / Trillion)</div>
+        <span class="tdesc"><code>8B</code> = 8 billion tunable weights inside a model; <code>1.7B</code> = 1.7 billion; <code>395M</code> = 395 million. <code>36T tokens</code> = 36 trillion word-pieces the base model read during pretraining. Smaller parameter counts boot faster and use less VRAM.</span>
+      </div>
+
+      <div class="term" data-cat="acr">
+        <div class="term-head"><strong>MLP</strong><span class="tcat c-acr">Acronym</span></div>
+        <div class="texpand">Multi-Layer Perceptron</div>
+        <span class="tdesc">A small classic neural network made of stacked dense layers. We tested training a lightweight MLP "adapter" on top of speaker embeddings, and our blind test proved it overfit on 58 speakers compared to a simple average ensemble.</span>
+      </div>
+
+      <div class="term" data-cat="acr">
+        <div class="term-head"><strong>Full FT</strong><span class="tcat c-acr">Acronym</span></div>
+        <div class="texpand">Full Fine-Tuning</div>
+        <span class="tdesc">Updating <em>every single weight</em> in a model during training (unlike LoRA). Uses far more VRAM (spilled over 16 GB on Qwen3-1.7B) and can make small models forget general English ("catastrophic forgetting").</span>
+      </div>
+
+      <div class="term" data-cat="acr">
+        <div class="term-head"><strong>HF</strong><span class="tcat c-acr">Acronym</span></div>
+        <div class="texpand">Hugging Face</div>
+        <span class="tdesc">Essentially "GitHub for ML models and datasets." Where open-weight models like NVIDIA Nemotron, Qwen3, Whisper, and Kokoro-82M are published and downloaded from.</span>
+      </div>
+
+      <!-- ML & TRAINING CONCEPTS -->
+      <div class="term" data-cat="ml">
+        <div class="term-head"><strong>Ablation (Ablation Study)</strong><span class="tcat c-ml">Concept</span></div>
+        <div class="texpand">Isolating One Change at a Time</div>
+        <span class="tdesc">A scientific sanity check: add, remove, or swap <em>one</em> component at a time while holding everything else constant so you know what actually helped. Example: testing <code>CAM++</code> alone vs. <code>CAM++</code> + silence trimming vs. <code>TitaNet</code> alone vs. the combined ensemble proved the gain came from combining both backbones.</span>
+      </div>
+
+      <div class="term" data-cat="ml">
+        <div class="term-head"><strong>Knowledge Distillation</strong><span class="tcat c-ml">Concept</span></div>
+        <div class="texpand">Teacher &rarr; Student Compression</div>
+        <span class="tdesc">Using a big, slow, smart "teacher" model (our 8B Nemotron LoRA, 65 s boot) to label thousands of examples with probability distributions, then training a tiny, fast "student" model (<code>Qwen3-1.7B</code>, 0.72 s boot) to mimic those answers. Same accuracy, 90&times; faster wakeup.</span>
+      </div>
+
+      <div class="term" data-cat="ml">
+        <div class="term-head"><strong>LoRA (Rank <code>r</code> &amp; Merging)</strong><span class="tcat c-ml">Concept</span></div>
+        <div class="texpand">Low-Rank Adaptation</div>
+        <span class="tdesc">Freezes the billions of base weights and trains tiny sidecar matrices (~1% of weights, ~43 MB). <strong>Rank (<code>r=8</code>, <code>r=16</code>)</strong> controls adapter capacity (bigger = more expressive, slightly higher overfit risk). <strong>Merging</strong> adds the adapter math straight back into the base weights so runtime speed is unchanged.</span>
+      </div>
+
+      <div class="term" data-cat="ml">
+        <div class="term-head"><strong>Pretraining vs. Post-Training / Fine-Tuning</strong><span class="tcat c-ml">Concept</span></div>
+        <div class="texpand">Building From Scratch vs. Specializing</div>
+        <span class="tdesc"><em>Pretraining</em> teaches a blank network English/speech on thousands of GPUs (millions of dollars). <em>Post-training / fine-tuning</em> takes a pretrained open-weight model and specializes it for your exact app in 2&ndash;20 minutes on one desktop GPU.</span>
+      </div>
+
+      <div class="term" data-cat="ml">
+        <div class="term-head"><strong>Zero-Shot</strong><span class="tcat c-ml">Concept</span></div>
+        <div class="texpand">Out-of-the-Box Evaluation (0 Training Examples)</div>
+        <span class="tdesc">Testing a pretrained model immediately on your task using only instructions/prompts — before showing it any custom training data. Our zero-shot baseline for Nemotron 8B was 67/73 before LoRA fine-tuning lifted it to 71/73.</span>
+      </div>
+
+      <div class="term" data-cat="ml">
+        <div class="term-head"><strong>Held-Out / Blind Test &amp; Data Leakage (4-Gram)</strong><span class="tcat c-ml">Concept</span></div>
+        <div class="texpand">Preventing Cheating on the Exam</div>
+        <span class="tdesc">Keeping test cases (and test voices/speakers) completely locked out of training and checkpoint picking. If even a 4-word sequence (<strong>4-gram</strong>) overlaps between train and test, that's <em>data leakage</em> and inflates scores. We enforced automated 0-overlap checks.</span>
+      </div>
+
+      <div class="term" data-cat="ml">
+        <div class="term-head"><strong>Overfitting &amp; Regularization</strong><span class="tcat c-ml">Concept</span></div>
+        <div class="texpand">Memorizing vs. Generalizing</div>
+        <span class="tdesc"><strong>Overfitting</strong> happens when a model memorizes training quirks and gets <em>worse</em> on new inputs (seen on 4-epoch full-FT Qwen and the 58-speaker MLP). <strong>Regularization</strong> — LoRA, fewer <em>epochs</em> (full passes over the dataset), <em>label smoothing</em> (softening 100% targets to 97%), and mixing real audio — prevents it.</span>
+      </div>
+
+      <div class="term" data-cat="ml">
+        <div class="term-head"><strong>Soft Labels vs. Hard Labels</strong><span class="tcat c-ml">Concept</span></div>
+        <div class="texpand">Nuanced Probabilities vs. Binary Answers</div>
+        <span class="tdesc">A <em>hard label</em> just says <code>reply = 100%</code>. A <em>soft label</em> from our 8B teacher says <code>reply = 88%, keep_listening = 11%, not_for_me = 1%</code> — teaching the smaller student model <em>how close</em> borderline cases are.</span>
+      </div>
+
+      <div class="term" data-cat="ml">
+        <div class="term-head"><strong>Ensembling &amp; Centroid Scoring</strong><span class="tcat c-ml">Concept</span></div>
+        <div class="texpand">Combining Models &amp; Averaging Voiceprints</div>
+        <span class="tdesc"><strong>Ensembling</strong> blends scores from two different model architectures (<code>CAM++</code> + <code>TitaNet-Large</code>) so each covers the other's blind spots. <strong>Centroid scoring</strong> averages your 3 enrollment clips into one clean center vector instead of comparing against each clip separately.</span>
+      </div>
+
+      <div class="term" data-cat="ml">
+        <div class="term-head"><strong>Embedding / Voiceprint</strong><span class="tcat c-ml">Concept</span></div>
+        <div class="texpand">Numeric Fingerprint of a Voice</div>
+        <span class="tdesc">A fixed-length list of numbers (e.g., 512 floats) capturing vocal characteristics — not a raw audio recording. Two clips from the same person point in nearly the same direction in vector space (high cosine similarity).</span>
+      </div>
+
+      <div class="term" data-cat="ml">
+        <div class="term-head"><strong>Gradient Checkpointing &amp; Accumulation</strong><span class="tcat c-ml">Concept</span></div>
+        <div class="texpand">Memory-Saving Training Tricks</div>
+        <span class="tdesc"><strong>Checkpointing</strong> trades a tiny bit of compute to recompute layer math during backprop instead of storing it in VRAM (cut Whisper training from 22.6 GB &rarr; 3.53 GB). <strong>Accumulation</strong> runs smaller micro-batches and adds up their updates before stepping weights.</span>
+      </div>
+
+      <div class="term" data-cat="ml">
+        <div class="term-head"><strong>Hallucination (in STT)</strong><span class="tcat c-ml">Concept</span></div>
+        <div class="texpand">Phantom Words During Silence</div>
+        <span class="tdesc">When an audio model like Whisper listens to dead silence or fan hum and invents phantom captions like <em>"Thank you for watching."</em> We explicitly test 5 silence clips to verify zero leaked hallucinations.</span>
+      </div>
+
+      <div class="term" data-cat="ml">
+        <div class="term-head"><strong>LibriSpeech &amp; VoxCeleb</strong><span class="tcat c-ml">Datasets</span></div>
+        <div class="texpand">Public Real-Human Speech Benchmarks</div>
+        <span class="tdesc"><strong>LibriSpeech</strong> = clean real-human audiobook recordings (used to verify our custom Whisper improved on real humans, not just TTS). <strong>VoxCeleb</strong> = thousands of celebrity interview voices used to pretrain speaker-ID backbones like <code>CAM++</code>.</span>
+      </div>
+
+      <!-- FORMATS & INFRA -->
+      <div class="term" data-cat="sys">
+        <div class="term-head"><strong>Quantization (BF16 / FP8 / NVFP4 / Q8_0)</strong><span class="tcat c-sys">Format</span></div>
+        <div class="texpand">Shrinking Weight Precision</div>
+        <span class="tdesc">Storing weights in fewer bits: <strong>BF16</strong> (16-bit training default), <strong>FP8</strong> (8-bit float), <strong>NVFP4</strong> (NVIDIA's 4-bit format accelerated natively on RTX 50-series Blackwell GPUs — fits an 8B model in ~7 GB), and <strong>Q8_0</strong> (8-bit integer format shrinking Whisper to 874 MB).</span>
+      </div>
+
+      <div class="term" data-cat="sys">
+        <div class="term-head"><strong>On-the-Fly Dequantization</strong><span class="tcat c-sys">Infra</span></div>
+        <div class="texpand">Layer-by-Layer Unpacking During Training</div>
+        <span class="tdesc">How we LoRA-trained an 8B model in 9.22 GB VRAM: keep all 34 layers compressed in 4-bit/8-bit on the GPU, unpack only <em>one layer at a time</em> to BF16 while math runs through it, then immediately drop the unpacked copy.</span>
+      </div>
+
+      <div class="term" data-cat="sys">
+        <div class="term-head"><strong>GGML</strong><span class="tcat c-sys">Format</span></div>
+        <div class="texpand">Georgi Gerganov Machine Learning Format</div>
+        <span class="tdesc">The compact single-file binary format used by <code>whisper.cpp</code> / <code>whisper-server.exe</code> for blazing-fast native C++ inference without Python overhead (0.78 s boot, 71 ms transcription).</span>
+      </div>
+
+      <div class="term" data-cat="sys">
+        <div class="term-head"><strong>ONNX</strong><span class="tcat c-sys">Format</span></div>
+        <div class="texpand">Open Neural Network Exchange</div>
+        <span class="tdesc">A portable compiled model format that runs anywhere without PyTorch. Our speaker-ID models (<code>CAM++</code> &amp; <code>TitaNet-Large</code>) run as ONNX files inside <code>sherpa-onnx</code> on CPU with 0 VRAM.</span>
+      </div>
+
+      <div class="term" data-cat="sys">
+        <div class="term-head"><strong>SGLang</strong><span class="tcat c-sys">Infra</span></div>
+        <div class="texpand">Structured Generation Language Server</div>
+        <span class="tdesc">An open-source high-throughput GPU inference server (Dockerized). Required to serve NVIDIA's Nemotron 3.5 Decision 8B NVFP4 checkpoint with its <code>/v1/systemone</code> API and native LoRA adapters.</span>
+      </div>
+
+      <div class="term" data-cat="sys">
+        <div class="term-head"><strong>VRAM / CUDA / OOM</strong><span class="tcat c-sys">Infra</span></div>
+        <div class="texpand">GPU Memory, Compute Runtime &amp; Out-of-Memory</div>
+        <span class="tdesc"><strong>VRAM</strong> is the GPU's dedicated high-speed memory (16 GB on an RTX 5070 Ti). <strong>CUDA</strong> is NVIDIA's GPU programming runtime (<code>cu13</code> = CUDA 13). <strong>OOM</strong> = Out of Memory when a model + batch exceeds VRAM.</span>
+      </div>
+
+      <div class="term" data-cat="sys">
+        <div class="term-head"><strong>WSL2 &amp; WDDM</strong><span class="tcat c-sys">Infra</span></div>
+        <div class="texpand">Windows Subsystem for Linux &amp; Windows GPU Driver</div>
+        <span class="tdesc"><strong>WSL2</strong> runs a lightweight Ubuntu Linux VM inside Windows with CUDA GPU passthrough (needed for Docker + SGLang). <strong>WDDM</strong> is Windows' display driver model — instead of cleanly crashing on VRAM OOM, it silently spills GPU memory into slow system RAM, causing 20&times; slowdowns.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. TIMELINE -->
+  <section id="timeline">
+    <h2>3. Project Timeline — From Idea to All-Local Production in ~6 Hours</h2>
+    <p>
+      After an initial 20-minute baseline sweep on Dec 15, the entire local ML build — Docker/CUDA setup, 8B LoRA fine-tuning,
+      1.7B knowledge distillation, custom Whisper fine-tuning + GGML quantization, speaker verification stress testing, and live
+      production rollout — happened in one continuous <strong>6-hour evening/overnight session</strong> on a single desktop PC.
+    </p>
+
+    <div class="timeline-summary">
+      <span class="tl-pill"><strong>Prelude:</strong> Dec 15, 9:22–9:41 PM (baseline benchmark suite)</span>
+      <span class="tl-pill"><strong>Main Sprint:</strong> Dec 16, 9:07 PM &rarr; Dec 17, 3:02 AM (~6 hrs total)</span>
+      <span class="tl-pill"><strong>Models Trained / Benchmarked:</strong> 15+ variants across 3 stages</span>
+      <span class="tl-pill"><strong>GPU Cost:</strong> $0 cloud</span>
+    </div>
+
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-meta">
+          <span class="tl-time">Dec 15 &bull; 9:22 – 9:41 PM</span>
+          <span class="tl-phase">Prelude &bull; Evaluation Harness</span>
+        </div>
+        <h4>Built the 65-Step Voice Gate Benchmark Suite</h4>
+        <p>
+          Synthesized realistic voice-assistant conversations (requests, mid-sentence pauses, multi-step lists, Discord side-talk,
+          desk muttering), cached live Whisper STT transcripts, and established the cloud Jev baseline. This suite later became
+          our strictly untouched blind test set.
+        </p>
+        <div class="tl-result">Baseline locked: Cloud Jev = 70 / 73 (95.9%), 77–82 ms</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-meta">
+          <span class="tl-time">Dec 16 &bull; ~9:05 – 9:25 PM</span>
+          <span class="tl-phase">Phase 1 &bull; Nemotron 8B Setup</span>
+        </div>
+        <h4>Downloaded 5-Hour-Old NVIDIA Nemotron-3.5-Decision-8B-NVFP4 &amp; Ran Zero-Shot Benchmark</h4>
+        <p>
+          Installed Docker Engine + NVIDIA Container Toolkit in Ubuntu 24.04 WSL, pulled SGLang cu13, downloaded the 7.09 GB NVFP4 weights,
+          and hit our first infra snag (WSL2 auto-killing containers after 10 s &rarr; fixed with a background keepalive). Verified drop-in
+          <code>/v1/systemone</code> compatibility on the RTX 5070 Ti.
+        </p>
+        <div class="tl-result">Zero-shot Nemotron 8B = 67 / 73 (91.8%), ~60 ms prod / 29 ms compact, 65 s cold boot</div>
+      </div>
+
+      <div class="tl-item pivot">
+        <div class="tl-meta">
+          <span class="tl-time">Dec 16 &bull; 10:00 – 10:56 PM</span>
+          <span class="tl-phase">Phase 1 &bull; Local 8B LoRA</span>
+          <span class="tl-phase pivot-tag">Human Guidance Pivot</span>
+        </div>
+        <h4>Zero-Leakage Dataset + On-the-Fly NVFP4 LoRA Fine-Tuning Beat Cloud Jev</h4>
+        <p>
+          Following strict train/test separation and fixing an initial 100/8 ratio, we generated 476 strictly disjoint examples
+          (0 exact / 0 4-gram overlap with the 73 blind cases), wrote a mixed NVFP4/FP8 on-the-fly dequant PyTorch LoRA trainer
+          (20.4 min, 9.22 GB peak VRAM), caught a synthetic label bug in v1, and shipped a 43 MB v2 LoRA adapter served natively in SGLang.
+        </p>
+        <div class="tl-result">Nemotron 8B + LoRA v2 = 71 / 73 (97.3%) &bull; 0 false drops, 0 false triggers (beat Jev!)</div>
+      </div>
+
+      <div class="tl-item phase-distill pivot">
+        <div class="tl-meta">
+          <span class="tl-time">Dec 16 &bull; 11:32 – 11:58 PM</span>
+          <span class="tl-phase">Phase 2 &bull; Knowledge Distillation</span>
+          <span class="tl-phase pivot-tag">Human Guidance Pivot</span>
+        </div>
+        <h4>Solved the 65 s Boot Wall via Teacher &rarr; Student Distillation (Qwen3-1.7B)</h4>
+        <p>
+          You flagged that a 65-second cold boot breaks 3-minute idle unloading. We soft-labeled 1,603 disjoint examples using our 8B LoRA model
+          as the teacher, tested ModernBERT-large (61/73, too weak) and Qwen3-0.6B (70/73, 0.38 s boot), hit WDDM VRAM spilling on full FT,
+          and switched to merged LoRA on <strong>Qwen3-1.7B</strong> with an auto-unloading FastAPI server.
+        </p>
+        <div class="tl-result">Distilled Qwen3-1.7B = 71 / 73 (97.3%) &bull; 0.72 s wakeup &bull; 3.67 GB active / 0.34 GB idle &bull; ~25–30 ms</div>
+      </div>
+
+      <div class="tl-item phase-whisper pivot">
+        <div class="tl-meta">
+          <span class="tl-time">Dec 17 &bull; 1:40 – 2:28 AM</span>
+          <span class="tl-phase">Phase 3 &bull; Custom Whisper STT</span>
+          <span class="tl-phase pivot-tag">Human Guidance Pivot</span>
+        </div>
+        <h4>Multi-Voice Synthetic + Real Speech LoRA Fine-Tune of Whisper Turbo &rarr; GGML Q8_0</h4>
+        <p>
+          After your insight to synthesize multiple voices instead of recording studio audio, we generated 1,140 clips with Kokoro-82M
+          (18 train voices + mic/noise augmentation + 200 real LibriSpeech clips; 8 unseen voices &amp; 100 real clips held out),
+          enabled gradient checkpointing to drop training VRAM from 22.6 GB &rarr; 3.53 GB (9.3 min train), converted to <code>ggml-q8_0.bin</code>,
+          and verified live inside <code>whisper-server.exe</code>.
+        </p>
+        <div class="tl-result">Domain WER: 9.13% &rarr; 0.20% (46&times; fewer errors) &bull; "Paseo": 48% &rarr; 100% &bull; LibriSpeech: 2.60% &rarr; 2.27%</div>
+      </div>
+
+      <div class="tl-item phase-speaker pivot">
+        <div class="tl-meta">
+          <span class="tl-time">Dec 17 &bull; 2:41 – 2:57 AM</span>
+          <span class="tl-phase">Phase 4 &bull; Speaker Verification</span>
+          <span class="tl-phase pivot-tag">Human Guidance Pivot</span>
+        </div>
+        <h4>476-Trial Speaker Stress Test &amp; CPU Ensemble Upgrade</h4>
+        <p>
+          Using your suggestion to build arbitrary speaker identities from our audio corpus + 3 enrollment clips per speaker, we stress-tested
+          7 setups across 28 strictly unseen speakers (clean, 1.2 s short, 5–10 dB noise, 3–8 dB overlapping speech). We caught and rejected an
+          overfit MLP adapter (2.31% EER) and weak WavLM (11.14% EER), proving a <strong>CAM++ + NVIDIA TitaNet-Large</strong> ensemble +
+          silence trimming crushed everything at 0 VRAM.
+        </p>
+        <div class="tl-result">Overall EER: 1.26% &rarr; 0.42% (3&times; lower) &bull; 0.0% FAR @ 98% recall &bull; 66 ms CPU, 0 VRAM</div>
+      </div>
+
+      <div class="tl-item phase-ship">
+        <div class="tl-meta">
+          <span class="tl-time">Dec 17 &bull; 2:58 – 3:02 AM</span>
+          <span class="tl-phase win-tag">Production Rollout</span>
+        </div>
+        <h4>Wired All Three Winning Models as Live Defaults &amp; Verified End-to-End</h4>
+        <p>
+          Fixed a broken Paseo desktop <code>sherpa-onnx</code> dependency by installing <code>sherpa-onnx-node</code> locally, wired
+          auto-bootstrapping TitaNet voiceprint upgrade (zero manual re-enrollment), updated <code>server.mjs</code> / <code>gate.mjs</code> /
+          <code>speaker.mjs</code>, ran live <code>/health</code> and <code>/v1/decide-text</code> checks, and confirmed GPU returns to idle (~678 MiB).
+        </p>
+        <div class="tl-result">Live on http://127.0.0.1:8093 &bull; All 3 stages upgraded &bull; 100% local (zero cloud fallback)</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. BREAKTHROUGHS -->
+  <section id="breakthroughs">
+    <h2>4. The Real Story: Guidance &amp; Decisions That Caused Breakthroughs</h2>
+    <p>
+      The best results didn't come from running one script on the first try — they came from hitting real engineering walls,
+      applying practical product constraints, and iterating honestly based on test data.
+    </p>
+
+    <div class="story-card">
+      <div class="story-head">
+        <h3>Breakthrough 1: Training an 8B Decision Model Inside 16 GB VRAM (Zero Cloud)</h3>
+        <span class="tag guidance">Constraint: Local Only</span>
+        <span class="tag win">9.22 GB Peak VRAM &bull; Beat Cloud Jev</span>
+      </div>
+      <div class="story-grid">
+        <div class="sblock guide">
+          <div class="stitle">Human Guidance</div>
+          <div class="quote">"I'm not renting anything in the cloud, this all must be done on my machine."</div>
+        </div>
+        <div class="sblock prob">
+          <div class="stitle">The Wall We Hit</div>
+          NVIDIA's official fine-tuning recipe for Nemotron 3.5 Decision 8B requires the 17 GB BF16 checkpoint (~18 GB peak VRAM — won't fit on a 16 GB 5070 Ti). Base Nemotron NVFP4 scored 67/73 vs Jev's 70/73 and had 2 false triggers on third-person sentences like <em>"If I ask Paseo to check the logs..."</em>
+        </div>
+        <div class="sblock fix">
+          <div class="stitle">What Unlocked It</div>
+          We kept the 7.09 GB mixed NVFP4/FP8 weights packed and frozen on GPU, dequantized <strong>one layer at a time</strong> to BF16 during forward/backward with gradient checkpointing, and trained a 43 MB LoRA (<code>r=8</code>) at <strong>9.22 GB peak VRAM</strong> in 20 min. Even better: SGLang natively served that LoRA directly on top of the NVFP4 weights, jumping accuracy to <strong>71/73 (beating Jev)</strong>.
+        </div>
+      </div>
+    </div>
+
+    <div class="story-card">
+      <div class="story-head">
+        <h3>Breakthrough 2: Enforcing Strict Zero-Contamination Training Hygiene</h3>
+        <span class="tag guidance">Constraint: Honest Benchmarks</span>
+        <span class="tag win">0 Exact &amp; 0 4-Gram Overlaps</span>
+      </div>
+      <div class="story-grid">
+        <div class="sblock guide">
+          <div class="stitle">Human Guidance</div>
+          <div class="quote">"Make sure we are following good training practices — our training data shouldn't be the data we test the model on, right?"</div>
+        </div>
+        <div class="sblock prob">
+          <div class="stitle">The Wall We Hit</div>
+          When writing synthetic training data, it's surprisingly easy to accidentally reuse phrasing from your benchmark. Our first automated audit caught <strong>23 accidental 4-gram overlaps</strong> (and 37 more when scaling to 1,533 examples).
+        </div>
+        <div class="sblock fix">
+          <div class="stitle">What Unlocked It</div>
+          We built a hard programmatic gate that fails the dataset build if <em>any</em> training or validation utterance shares an exact match or even a 4-word substring with any of the 84 held-out test strings. Checkpoints were selected solely on a separate internal validation split, then evaluated blind once.
+        </div>
+      </div>
+    </div>
+
+    <div class="story-card">
+      <div class="story-head">
+        <h3>Breakthrough 3: The 65-Second Boot Wake-Up Call &rarr; Knowledge Distillation</h3>
+        <span class="tag guidance">Constraint: On-Demand UX</span>
+        <span class="tag win">65 s &rarr; 0.72 s Wakeup &bull; 9.4 GB &rarr; 3.7 GB</span>
+      </div>
+      <div class="story-grid">
+        <div class="sblock guide">
+          <div class="stitle">Human Guidance</div>
+          <div class="quote">"Whoa, 65 seconds to boot isn't going to work — it loads and unloads on demand after 3 minutes of silence. Let's test lower VRAM if it's just as accurate and faster to load."</div>
+        </div>
+        <div class="sblock prob">
+          <div class="stitle">The Wall We Hit</div>
+          Even though 8B Nemotron + LoRA beat Jev on accuracy, SGLang took 65 seconds to load 7 GB weights + capture CUDA graphs and held 9.4 GB VRAM. Our first small candidate (<code>ModernBERT-large</code>, 395M) booted in 2 s but dropped to 61/73 accuracy; full fine-tuning <code>Qwen3-1.7B</code> spilled into Windows shared memory (15.95 GB) and crawled.
+        </div>
+        <div class="sblock fix">
+          <div class="stitle">What Unlocked It</div>
+          We used our fine-tuned 8B Nemotron as a <strong>local teacher</strong> to soft-label 1,603 disjoint examples, then <strong>LoRA-distilled <code>Qwen3-1.7B</code> and <code>Qwen3-0.6B</code></strong> (keeping their 36T-token general English intact) and merged the LoRA back. Wrapped in an auto-unload FastAPI server: <strong><code>Qwen3-1.7B</code> matched the 8B teacher (71/73), wakes up in 0.72 s after 3 min silence, runs in ~25-30 ms, and drops to 0.34 GB idle.</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="story-card">
+      <div class="story-head">
+        <h3>Breakthrough 4: Multi-Voice Synthetic + Real Speech Whisper Fine-Tuning</h3>
+        <span class="tag guidance">Insight: Any-Voice Generalization</span>
+        <span class="tag win">46&times; Fewer Domain Errors &bull; Better Real Speech</span>
+      </div>
+      <div class="story-grid">
+        <div class="sblock guide">
+          <div class="stitle">Human Guidance</div>
+          <div class="quote">"Whisper works with any voice — I don't understand why you can't generate multiple voices on your own to benchmark its transcription, you know what your voices are saying."</div>
+        </div>
+        <div class="sblock prob">
+          <div class="stitle">The Wall We Hit</div>
+          Stock Whisper Turbo misheard domain words across voices (<code>Paseo</code> 48% exact, <code>jargon</code> &rarr; <code>bathroom</code>, <code>bed</code> &rarr; <code>need</code>, <code>Git Work Tree</code>). Pure TTS training risks overfitting to clean studio audio and breaking real microphones.
+        </div>
+        <div class="sblock fix">
+          <div class="stitle">What Unlocked It</div>
+          Used local <strong>Kokoro-82M</strong> across <strong>18 distinct training voices</strong> (feeding spoken phonetics like <em>"S G Lang"</em> / <em>"pah-say-oh"</em> mapped to exact written spellings <code>SGLang</code> / <code>Paseo</code>, plus realistic room noise, mic bandpass &amp; speed jitter) <strong>mixed with 200 real human LibriSpeech clips</strong>. Tested on <strong>8 unseen voices + 100 real LibriSpeech clips</strong>, then quantized back to <code>Q8_0</code> GGML: domain WER fell <strong>9.13% &rarr; 0.20%</strong> AND real human WER improved <strong>2.60% &rarr; 2.27%</strong>!
+        </div>
+      </div>
+    </div>
+
+    <div class="story-card">
+      <div class="story-head">
+        <h3>Breakthrough 5: Knowing When <em>Not</em> to Ship a Trained Model (Speaker Detection)</h3>
+        <span class="tag guidance">Lesson: Follow the Data</span>
+        <span class="tag win">3&times; Lower EER &bull; 0 VRAM &bull; Zero Re-Enrollment</span>
+      </div>
+      <div class="story-grid">
+        <div class="sblock guide">
+          <div class="stitle">Human Guidance</div>
+          <div class="quote">"Train up another model that might be better at target-person voice detection to help with background noises and other people talking."</div>
+        </div>
+        <div class="sblock prob">
+          <div class="stitle">The Wall We Hit</div>
+          We built a 476-trial unseen-speaker stress suite (clean, 1.2 s short, heavy 5-10 dB noise, and 3-8 dB overlapping speakers). Stock <code>WavLM-SV</code> scored poorly (11.14% EER), and our locally trained MLP metric adapter on 58 speakers <strong>overfit</strong> (2.31% EER on unseen speakers).
+        </div>
+        <div class="sblock fix">
+          <div class="stitle">What Unlocked It</div>
+          Instead of forcing a trained model that scored worse, we followed the blind benchmark: combining existing <code>CAM++</code> + <strong>NVIDIA <code>TitaNet-Large</code></strong> on CPU with silence trimming and centroid scoring cut EER 3&times; (<strong>1.26% &rarr; 0.42%</strong>, <strong>0.0% false accepts @ 98% recall</strong>, 0 VRAM), and auto-bootstraps TitaNet from the user's next 3 high-confidence turns with zero manual re-enrollment.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. VOICE GATE BENCHMARKS -->
+  <section id="gate">
+    <h2>5. Benchmark Track 1 — Turn &amp; Addressee Gate (73 Blind Cases)</h2>
+    <p>
+      Evaluated on <strong>65 held-out WAV conversation steps</strong> (<code>benchmark-v2</code> + <code>benchmark-v3</code>, covering garbled names,
+      multi-step lists, mid-sentence pauses, Discord/family side-talk, and third-person mentions of Paseo) plus <strong>8 real logged historical utterances</strong>.
+      Zero training overlap with any test sentence.
+    </p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Model</th>
+            <th>Wakeup (After 3m Idle)</th>
+            <th><abbr title="Video RAM (GPU memory)">VRAM</abbr> (Active / Idle)</th>
+            <th>Latency (<abbr title="Median (50th percentile) response time">p50</abbr>)</th>
+            <th>Held-Out (65)</th>
+            <th>Real-8</th>
+            <th>Combined (73)</th>
+            <th>False Drop / Trig</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="baseline">
+            <td>Jev (<code>jev-latest</code>, Cloud API)</td>
+            <td>0 s</td>
+            <td>0 GB / 0 GB</td>
+            <td>77&ndash;82 ms <span class="badge-bad">p95 121 ms</span></td>
+            <td>63/65 (96.9%)</td>
+            <td>7/8</td>
+            <td>70/73 (95.9%)</td>
+            <td>0 / 0</td>
+          </tr>
+          <tr>
+            <td>Nemotron 3.5 Decision 8B NVFP4 (Base)</td>
+            <td>~65 s</td>
+            <td>9.4 GB / 9.4 GB</td>
+            <td>60 ms</td>
+            <td>60/65 (92.3%)</td>
+            <td>7/8</td>
+            <td>67/73 (91.8%)</td>
+            <td>0 / 2</td>
+          </tr>
+          <tr>
+            <td>Nemotron 8B NVFP4 + Local LoRA v2 (Compact)</td>
+            <td>~65 s</td>
+            <td>9.4 GB / 9.4 GB</td>
+            <td>32 ms</td>
+            <td>63/65 (96.9%)</td>
+            <td>7/8</td>
+            <td>70/73 (95.9%)</td>
+            <td>0 / 0</td>
+          </tr>
+          <tr>
+            <td>Nemotron 8B NVFP4 + Local LoRA v2 (Prod &bull; Teacher)</td>
+            <td>~65 s <span class="badge-bad">Too Slow</span></td>
+            <td>9.4 GB / 9.4 GB</td>
+            <td>73 ms</td>
+            <td>63/65 (96.9%)</td>
+            <td>8/8</td>
+            <td>71/73 (97.3%)</td>
+            <td>0 / 0</td>
+          </tr>
+          <tr>
+            <td>ModernBERT-large (395M, Distilled)</td>
+            <td>~0.5 s</td>
+            <td>0.8 GB / 0.3 GB</td>
+            <td>15&ndash;28 ms</td>
+            <td>53/65 (81.5%)</td>
+            <td>8/8</td>
+            <td>61/73 (83.6%) <span class="badge-bad">Weak</span></td>
+            <td>5 / 0</td>
+          </tr>
+          <tr>
+            <td>Qwen3-0.6B (Distilled LoRA, Merged)</td>
+            <td><strong>0.38 s</strong></td>
+            <td><strong>1.5 GB</strong> / 0.34 GB</td>
+            <td>~25&ndash;30 ms</td>
+            <td>62/65 (95.4%)</td>
+            <td>8/8</td>
+            <td>70/73 (95.9%)</td>
+            <td>0 / 0</td>
+          </tr>
+          <tr class="winner">
+            <td>Qwen3-1.7B (Distilled LoRA, Merged) <span class="badge-win">NEW DEFAULT</span></td>
+            <td>0.72 s</td>
+            <td>3.7 GB / 0.34 GB</td>
+            <td>~25&ndash;30 ms</td>
+            <td>63/65 (96.9%)</td>
+            <td>8/8 (100%)</td>
+            <td>71/73 (97.3%)</td>
+            <td>0 / 0</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="chart-card">
+      <div class="chart-title">On-Demand Wakeup Time After 3-Minute Idle Unload (Lower Is Better)</div>
+      <div class="bar-row">
+        <div>Nemotron 8B (SGLang Docker)</div>
+        <div class="bar-track"><div class="bar-fill" style="width:100%; background:var(--red);"></div></div>
+        <div class="bar-val">65.0 s</div>
+      </div>
+      <div class="bar-row">
+        <div><strong>Qwen3-1.7B (New Default)</strong></div>
+        <div class="bar-track"><div class="bar-fill" style="width:2.5%; min-width:8px; background:var(--green);"></div></div>
+        <div class="bar-val">0.72 s (90&times;)</div>
+      </div>
+      <div class="bar-row">
+        <div>Qwen3-0.6B (Ultra-Light)</div>
+        <div class="bar-track"><div class="bar-fill" style="width:1.4%; min-width:6px; background:var(--accent);"></div></div>
+        <div class="bar-val">0.38 s (170&times;)</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. WHISPER BENCHMARKS -->
+  <section id="whisper">
+    <h2>6. Benchmark Track 2 — Custom Fine-Tuned Whisper STT (Live <code>whisper-server.exe</code>)</h2>
+    <p>
+      Trained <code>openai/whisper-large-v3-turbo</code> LoRA (<code>r=16</code>, 6.55M trainable params, <strong>9.3 min</strong>, <strong>3.53 GB peak VRAM</strong>)
+      on <strong>18 Kokoro voices</strong> (760 mic-augmented domain clips) + <strong>200 real human LibriSpeech clips</strong>, merged, converted to GGML,
+      and quantized to <code>Q8_0</code> (exact same <code>874 MB</code> size as stock). Evaluated on <strong>8 strictly unseen voices &times; 80 unseen sentences</strong>
+      plus <strong>100 completely separate real human LibriSpeech <code>test.clean</code> recordings</strong>.
+    </p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Whisper Model</th>
+            <th>Boot / <abbr title="Video RAM (GPU memory)">VRAM</abbr> / <abbr title="Median (50th percentile) latency">p50</abbr></th>
+            <th>Unseen-Voice Domain <abbr title="Word Error Rate: % of words wrong (lower is better)">WER</abbr> (80 clips)</th>
+            <th>Domain Keywords Exact (87)</th>
+            <th>"Paseo" Exact (23)</th>
+            <th>Real Human LibriSpeech <abbr title="Word Error Rate: % of words wrong (lower is better)">WER</abbr> (100 clips)</th>
+            <th>Silence Hallucinations</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="baseline">
+            <td>Stock <code>large-v3-turbo-q8_0</code> (<code>prompt="Paseo."</code>, live)</td>
+            <td>0.69 s &bull; 1.26 GB &bull; 70 ms</td>
+            <td>9.13% (92 errors)</td>
+            <td>64 / 87 (73.6%)</td>
+            <td>11 / 23 (48%)</td>
+            <td>2.60% (47 errors)</td>
+            <td>0 / 5 leaked</td>
+          </tr>
+          <tr>
+            <td>Stock <code>whisper-large-v3</code> FULL (32-layer, HF BF16)</td>
+            <td>&mdash; &bull; 3.09 GB &bull; ~490 ms <span class="badge-bad">4&times; Slower</span></td>
+            <td>7.14% (72 errors)</td>
+            <td>70 / 87 (80.5%)</td>
+            <td>14 / 23 (61%)</td>
+            <td>2.49% (45 errors)</td>
+            <td>&mdash;</td>
+          </tr>
+          <tr class="winner">
+            <td>Fine-Tuned <code>large-v3-turbo-paseo-q8_0</code> (live, no prompt needed) <span class="badge-win">NEW DEFAULT</span></td>
+            <td>0.78 s &bull; 1.26 GB &bull; 71 ms</td>
+            <td><strong>0.20%</strong> (2 errors &bull; 46&times; fewer!)</td>
+            <td><strong>86 / 87 (98.9%)</strong></td>
+            <td><strong>23 / 23 (100%)</strong></td>
+            <td><strong>2.27%</strong> (41 errors &bull; 13% better!)</td>
+            <td>0 / 5 leaked</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="chart-card">
+      <div class="chart-title">Word Error Rate Comparison (Lower Is Better)</div>
+      <div class="bar-row">
+        <div>Stock Turbo (Unseen Domain)</div>
+        <div class="bar-track"><div class="bar-fill" style="width:91%; background:var(--red);"></div></div>
+        <div class="bar-val">9.13%</div>
+      </div>
+      <div class="bar-row">
+        <div>Stock Large-v3 FULL (Unseen Domain)</div>
+        <div class="bar-track"><div class="bar-fill" style="width:71%; background:var(--amber);"></div></div>
+        <div class="bar-val">7.14%</div>
+      </div>
+      <div class="bar-row">
+        <div><strong>Fine-Tuned Turbo Q8_0 (Unseen Domain)</strong></div>
+        <div class="bar-track"><div class="bar-fill" style="width:2.5%; min-width:8px; background:var(--green);"></div></div>
+        <div class="bar-val">0.20%</div>
+      </div>
+      <div class="bar-row" style="margin-top:14px;">
+        <div>Stock Turbo (Real Human LibriSpeech)</div>
+        <div class="bar-track"><div class="bar-fill" style="width:26%; background:var(--muted);"></div></div>
+        <div class="bar-val">2.60%</div>
+      </div>
+      <div class="bar-row">
+        <div><strong>Fine-Tuned Turbo Q8_0 (Real Human)</strong></div>
+        <div class="bar-track"><div class="bar-fill" style="width:22.7%; background:var(--accent);"></div></div>
+        <div class="bar-val">2.27%</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. SPEAKER BENCHMARKS -->
+  <section id="speaker">
+    <h2>7. Benchmark Track 3 — Speaker Verification Stress Test (476 Trials, 28 Unseen Speakers)</h2>
+    <p>
+      Each of <strong>28 completely unseen speakers</strong> (8 unseen Kokoro voices + 20 unseen real human LibriSpeech speakers) was enrolled with
+      <strong>3 clips</strong> (matching Paseo's 3-clip enrollment), then tested against clean speech, short 1.2 s utterances,
+      heavy desk/keyboard noise (5&ndash;10 dB <abbr title="Signal-to-Noise Ratio: lower dB means louder noise relative to speech">SNR</abbr>), <strong>another person talking directly over them (3&ndash;8 dB SNR)</strong>, impostors, and pure background noise.
+      The rows below also form an <strong>ablation study</strong> — isolating silence trimming + centroid scoring vs. each standalone backbone vs. the combined ensemble.
+    </p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Speaker Model (CPU, 0 VRAM)</th>
+            <th>Size</th>
+            <th>CPU <abbr title="Median (50th percentile) latency">p50</abbr></th>
+            <th>Overall <abbr title="Equal Error Rate: point where false accepts equal false rejects (lower is better)">EER</abbr></th>
+            <th>Clean</th>
+            <th>Short 1.2 s</th>
+            <th>Noisy (5&ndash;10 dB <abbr title="Signal-to-Noise Ratio">SNR</abbr>)</th>
+            <th>Overlap (3&ndash;8 dB <abbr title="Signal-to-Noise Ratio">SNR</abbr>)</th>
+            <th><abbr title="False Accept Rate: % of other people wrongly accepted as you">FAR</abbr> @ 98% Recall</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="baseline">
+            <td>Old <code>CAM++_LM</code> (raw maxScore, no trim)</td>
+            <td>28 MB</td>
+            <td>20 ms</td>
+            <td>1.26%</td>
+            <td>0.0%</td>
+            <td>0.2%</td>
+            <td>1.49%</td>
+            <td>3.17%</td>
+            <td>&mdash;</td>
+          </tr>
+          <tr>
+            <td><code>CAM++_LM</code> (centroid + silence trim)</td>
+            <td>28 MB</td>
+            <td>20 ms</td>
+            <td>1.26%</td>
+            <td>0.0%</td>
+            <td>1.29%</td>
+            <td>1.88%</td>
+            <td>1.88%</td>
+            <td>&mdash;</td>
+          </tr>
+          <tr>
+            <td>NVIDIA <code>TitaNet-Large</code> ONNX</td>
+            <td>97 MB</td>
+            <td>42 ms</td>
+            <td>1.88%</td>
+            <td>0.0%</td>
+            <td>0.0%</td>
+            <td><strong>0.0%</strong></td>
+            <td>3.17%</td>
+            <td>&mdash;</td>
+          </tr>
+          <tr>
+            <td>WeSpeaker <code>ResNet293_LM</code> ONNX</td>
+            <td>109 MB</td>
+            <td>211 ms <span class="badge-bad">10&times; Slower</span></td>
+            <td>1.04%</td>
+            <td>0.0%</td>
+            <td>0.0%</td>
+            <td>1.88%</td>
+            <td>1.88%</td>
+            <td>&mdash;</td>
+          </tr>
+          <tr>
+            <td>Stock <code>WavLM-base-plus-sv</code> (GPU)</td>
+            <td>380 MB</td>
+            <td>11 ms GPU</td>
+            <td>11.14% <span class="badge-bad">Weak</span></td>
+            <td>3.57%</td>
+            <td>10.71%</td>
+            <td>8.63%</td>
+            <td>22.72%</td>
+            <td>&mdash;</td>
+          </tr>
+          <tr>
+            <td>Locally Trained MLP Metric Adapter (58 train spk)</td>
+            <td>125 MB</td>
+            <td>66 ms</td>
+            <td>2.31% <span class="badge-bad">Overfit</span></td>
+            <td>0.0%</td>
+            <td>1.88%</td>
+            <td>0.2%</td>
+            <td>6.75%</td>
+            <td>3.57%</td>
+          </tr>
+          <tr class="winner">
+            <td>0.5&times;CAM++ + 0.5&times;TitaNet-Large (centroid + trim) <span class="badge-win">NEW DEFAULT</span></td>
+            <td>125 MB</td>
+            <td>66 ms</td>
+            <td><strong>0.42%</strong> (3&times; better)</td>
+            <td><strong>0.0%</strong></td>
+            <td><strong>0.0%</strong></td>
+            <td><strong>0.0%</strong></td>
+            <td><strong>1.88%</strong></td>
+            <td><strong>0.0%</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 8. ENGINEERING ISSUES -->
+  <section id="gotchas">
+    <h2>8. Real-World Engineering Issues We Hit (and How We Fixed Them)</h2>
+    <p>Half the battle in local ML isn't math — it's systems engineering, Windows/WSL quirks, and memory management:</p>
+    <div class="issues-list">
+      <div class="issue-item">
+        <strong>1. WSL2 Auto-Shutdown Killed Docker Containers After 8 Seconds</strong>
+        Even with <code>systemd=true</code>, Windows terminates Ubuntu WSL ~8&ndash;10 s after the last <code>wsl.exe</code> client exits, sending SIGTERM to running GPU containers.
+        <span class="sol">Fix: Spawn a hidden lightweight <code>wsl.exe sleep infinity</code> keepalive handle managed by our launcher script.</span>
+      </div>
+      <div class="issue-item">
+        <strong>2. Windows WDDM Shared Memory Spilling (Silent 20&times; Slowdowns)</strong>
+        Instead of throwing a clean CUDA OOM, Windows silently spills over-allocated VRAM across PCIe into system RAM — turning 1-minute runs into 10-minute stalls (hit on full-FT <code>Qwen3-1.7B</code> at 15.95 GB and Whisper <code>batch=8</code> at 22.63 GB).
+        <span class="sol">Fix: Always monitor step-1 VRAM; use LoRA + <code>gradient_checkpointing_enable()</code> + gradient accumulation (dropped Whisper training from 22.6 GB &rarr; 3.53 GB!).</span>
+      </div>
+      <div class="issue-item">
+        <strong>3. PyTorch <code>DataLoader(num_workers=2)</code> Fork Deadlock in Docker</strong>
+        Using multiprocessing workers with CUDA + <code>soundfile</code> inside <code>--shm-size=1g</code> deadlocked silently on batch 1.
+        <span class="sol">Fix: Set <code>num_workers=0</code> (loading short WAVs from Linux page cache takes &lt;1 ms in-process).</span>
+      </div>
+      <div class="issue-item">
+        <strong>4. Node.js <code>spawn()</code> Stderr Pipe Deadlock After 85 Clips</strong>
+        Benchmarking <code>whisper-server.exe</code> hung mysteriously on clip #86 every single time — because its unread 64 KB stderr OS pipe filled up and blocked <code>fprintf()</code>.
+        <span class="sol">Fix: Pass <code>stdio: "ignore"</code> (or drain the stream) when spawning local inference servers.</span>
+      </div>
+      <div class="issue-item">
+        <strong>5. Subtle Label Bug in Synthetic Training Data</strong>
+        In LoRA v1, one synthetic example (<code>"Okay Posseo, ready?"</code>) was accidentally labeled <code>keep_listening</code>, causing the model to hold on <code>"Hey Pacio, are you listening?"</code>.
+        <span class="sol">Fix: Error-analyzed v1 misses, fixed the label, added standalone engineering-feedback turns, and trained regularized LoRA v2 (<code>r=8</code>, label smoothing 0.03) &rarr; jumped to 71/73.</span>
+      </div>
+      <div class="issue-item">
+        <strong>6. Upstream App Update Broke Shared <code>sherpa-onnx</code> Dependency</strong>
+        A Paseo desktop update removed <code>app.asar.unpacked\node_modules\sherpa-onnx-win-x64</code>, which would have silently broken speaker detection on restart.
+        <span class="sol">Fix: Installed <code>sherpa-onnx-node</code> directly inside <code>paseo-jev-stt</code> so the proxy is completely self-contained.</span>
+      </div>
+      <div class="issue-item">
+        <strong>7. Hugging Face <code>transformers 5.x</code> vs <code>whisper.cpp</code> Converter</strong>
+        <code>processor.save_pretrained()</code> saved modern <code>tokenizer.json</code> instead of legacy <code>vocab.json</code> + <code>added_tokens.json</code> expected by <code>convert-h5-to-ggml.py</code>.
+        <span class="sol">Fix: Copied those two static JSON files from the base repo &rarr; converted cleanly to exact <code>874,188,075</code>-byte <code>Q8_0</code> GGML.</span>
+      </div>
+      <div class="issue-item">
+        <strong>8. Overfitting Trap: When More Training Hurts</strong>
+        Full fine-tuning <code>Qwen3-0.6B</code> for 4 epochs forgot general English, and training a speaker MLP on 58 speakers overfit compared to VoxCeleb pretrained backbones.
+        <span class="sol">Fix: Freeze pretrained backbones via LoRA, mix real human speech (LibriSpeech) into synthetic audio, and trust blind unseen-speaker tests over training loss!</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. TAKEAWAYS -->
+  <section id="takeaways">
+    <h2>9. Practical Takeaways for Software Engineers Trying This First Time</h2>
+    <div class="takeaways">
+      <ul>
+        <li><strong>A single 16 GB consumer GPU is plenty for real ML post-training</strong> if you use LoRA, gradient checkpointing, and knowledge distillation instead of brute-force full fine-tuning.</li>
+        <li><strong>Distillation is the production superpower:</strong> big models (8B) are easy to fine-tune quickly, and then make fantastic local teachers to distill tiny models (1.7B / 0.6B) that actually fit real-world latency, VRAM, and wakeup budgets.</li>
+        <li><strong>Synthetic data works shockingly well when grounded:</strong> multi-voice TTS + spoken-to-written mappings + realistic mic noise + 20% real human speech cut Whisper errors 46&times; without recording a single studio clip — while actually <em>improving</em> real human speech accuracy.</li>
+        <li><strong>Data hygiene beats hyperparameter tweaking:</strong> automating 0-overlap checks and keeping speakers/sentences strictly disjoint caught bugs immediately and saved us from shipping an overfit speaker adapter.</li>
+        <li><strong>Not every problem wants a newly trained model:</strong> sometimes a 0-VRAM CPU ensemble of two complementary pretrained models + a 25-line silence trimmer beats everything you can train on a small dataset.</li>
+      </ul>
+    </div>
+
+    <div class="reuse-wrap">
+      <h3>How Reusable Are These Models Beyond This Specific Use Case?</h3>
+      <p>
+        A common follow-up question from engineers is whether these models only work for one person's workflow or generalize broadly.
+        The three stages actually sit across a clear spectrum:
+      </p>
+      <div class="reuse-grid">
+        <div class="reuse-card">
+          <span class="rbadge">100% Generic</span>
+          <h4>Stage 1: Speaker Verification Ensemble</h4>
+          <p>
+            The weights of <code>CAM++</code> and <code>TitaNet-Large</code> were <strong>not</strong> retrained to one voice — the user's
+            voice only lives in <code>voiceprint.json</code> as numeric embeddings. Anyone can drop in 3 clips of their own voice and
+            reuse this exact 0-VRAM setup for any voice-gated app.
+          </p>
+        </div>
+        <div class="reuse-card mid">
+          <span class="rbadge">General English + Dev Domain</span>
+          <h4>Stage 2: Fine-Tuned Whisper Turbo</h4>
+          <p>
+            Works on <strong>any voice</strong> (trained on 18 synthetic + 200 real voices; actually <em>improved</em> unrelated real-human
+            LibriSpeech WER from 2.60% &rarr; 2.27%). Directly reusable by other developers for coding/AI dictation, though biased toward
+            terms like <code>Paseo</code>, <code>SGLang</code>, and <code>LoRA</code> (not ideal for unrelated fields like medical dictation).
+          </p>
+        </div>
+        <div class="reuse-card narrow">
+          <span class="rbadge">Narrowly Task-Specific</span>
+          <h4>Stage 3: Distilled Qwen3-1.7B Gate</h4>
+          <p>
+            No longer a general chatbot — its text-generation head was replaced with a 3-class classifier
+            (<code>reply</code> / <code>keep_listening</code> / <code>not_for_me</code>) distilled specifically for hands-free coding-assistant
+            turn gating. Reusable for other devs using Paseo, but not for unrelated classification tasks.
+          </p>
+        </div>
+      </div>
+      <div class="reuse-note">
+        <strong>Model weights vs. engineering recipe:</strong> Even where the final weights are specialized (like the 1.7B turn gate),
+        the <em>training pipeline itself</em> is 100% generic — any team can swap in their own labeled examples and distill or LoRA-tune a
+        fast, local, domain-specific model on a single consumer GPU in under an hour.
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>Generated 2026-12-17 &bull; Hardware: Ryzen 9 7900X, RTX 5070 Ti 16 GB, 32 GB RAM, Windows 11 + WSL2 Ubuntu 24.04</span>
+    <span>Project: <code>C:\Users\brian\paseo-jev-stt</code></span>
+  </footer>
+
+</div>
+<script>
+  (function () {
+    const searchInput = document.getElementById("glossarySearch");
+    const tabs = Array.from(document.querySelectorAll(".gtab"));
+    const cards = Array.from(document.querySelectorAll("#glossaryGrid .term"));
+    const countEl = document.getElementById("glossaryCount");
+    let activeCat = "all";
+
+    function applyFilter() {
+      const q = (searchInput.value || "").trim().toLowerCase();
+      let shown = 0;
+      for (const card of cards) {
+        const catOk = activeCat === "all" || card.dataset.cat === activeCat;
+        const textOk = !q || card.textContent.toLowerCase().includes(q);
+        const visible = catOk && textOk;
+        card.classList.toggle("hidden", !visible);
+        if (visible) shown++;
+      }
+      countEl.textContent = shown + " / " + cards.length + " terms";
+    }
+
+    tabs.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        tabs.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeCat = btn.dataset.cat;
+        applyFilter();
+      });
+    });
+    searchInput.addEventListener("input", applyFilter);
+    applyFilter();
+  })();
+</script>
+</body>
+</html>

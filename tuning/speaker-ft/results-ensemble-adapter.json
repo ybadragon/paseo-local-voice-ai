@@ -1,0 +1,53 @@
+[
+  {
+    "label": "Ensemble: 0.5*CAM++ + 0.5*TitaNet-Large (centroid+trim)",
+    "overall": {
+      "eer_pct": 0.42,
+      "eer_thr": 0.348,
+      "far_at_95_pct": 0.0,
+      "thr_95": 0.504,
+      "far_at_98_pct": 0.0,
+      "thr_98": 0.396
+    },
+    "cond_eer": {
+      "clean_target": 0.0,
+      "short_1.2s_target": 0.0,
+      "noisy_target_5_10db": 0.0,
+      "overlap_target_3_8db": 1.88
+    }
+  },
+  {
+    "label": "Ensemble: 0.4*CAM++ + 0.6*TitaNet-Large (centroid+trim)",
+    "overall": {
+      "eer_pct": 0.42,
+      "eer_thr": 0.344,
+      "far_at_95_pct": 0.0,
+      "thr_95": 0.505,
+      "far_at_98_pct": 0.0,
+      "thr_98": 0.403
+    },
+    "cond_eer": {
+      "clean_target": 0.0,
+      "short_1.2s_target": 0.0,
+      "noisy_target_5_10db": 0.0,
+      "overlap_target_3_8db": 1.88
+    }
+  },
+  {
+    "label": "Locally Trained Noise+Overlap Metric Adapter (CAM++ + TitaNet)",
+    "overall": {
+      "eer_pct": 2.31,
+      "eer_thr": 0.286,
+      "far_at_95_pct": 0.0,
+      "thr_95": 0.446,
+      "far_at_98_pct": 3.57,
+      "thr_98": 0.277
+    },
+    "cond_eer": {
+      "clean_target": 0.0,
+      "short_1.2s_target": 1.88,
+      "noisy_target_5_10db": 0.2,
+      "overlap_target_3_8db": 6.75
+    }
+  }
+]
